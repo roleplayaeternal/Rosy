@@ -1,0 +1,277 @@
+{
+  "_meta": {
+    "source": "Approved monthly art prompts and community art trend list from project conversation",
+    "note": "Trend names, descriptions, monthly prompts, and option prompts are stored as static source content; no runtime generation is used."
+  },
+  "months": {
+    "january": {
+      "id": "art-january",
+      "trends": [
+        {
+          "name": "Creatuanary",
+          "description": "Creature and monster design throughout January.",
+          "prompt": "Design a creature from a setting you write, play in, or enjoy. Give it at least one physical feature that exists specifically because of its environment or lifestyle."
+        },
+        {
+          "name": "Bird Art Week",
+          "description": "Bird-focused drawing and painting challenge.",
+          "prompt": "Draw a bird associated with one of your characters, cultures, factions, or locations. It can be a real species, fictional species, heraldic animal, pet, monster, deity, or anything else avian."
+        }
+      ],
+      "monthly_prompt_title": "New Beginnings",
+      "monthly_prompt": "Draw a character taking part in a New Year’s custom from their own culture. Include something they do because tradition expects it and something they do because the beginning of a new year genuinely means something to them."
+    },
+    "february": {
+      "id": "art-february",
+      "trends": [
+        {
+          "name": "FIGUARY",
+          "description": "Figure-drawing and anatomy practice throughout February.",
+          "prompt": "Draw a character doing something that forces you away from a neutral standing pose: climbing, dancing, fighting, lounging, carrying something heavy, crawling, falling, or otherwise putting their whole body into the action."
+        },
+        {
+          "name": "Funguary",
+          "description": "Mushroom and fungus-inspired character and creature designs.",
+          "prompt": "Turn a fungus into a character, creature, outfit, monster, building, vehicle, or piece of equipment while preserving recognizable traits from the real fungus that inspired it."
+        },
+        {
+          "name": "Fairyary",
+          "description": "Fairies, fae, and fairy-inspired designs.",
+          "prompt": "Design a fae being without defaulting to “tiny human with butterfly wings.” Decide what makes the creature unmistakably fae within its own setting."
+        }
+      ],
+      "monthly_prompt_title": "Love in All Its Forms",
+      "monthly_prompt": "Draw affection without limiting yourself to romance. Show a character expressing love toward a partner, friend, relative, mentor, child, community, pet, deity, homeland, or anything else they genuinely cherish."
+    },
+    "march": {
+      "id": "art-march",
+      "trends": [
+        {
+          "name": "March of Robots",
+          "description": "Robots, machines, androids, and mechanical design.",
+          "prompt": "Design a machine whose appearance communicates what it was originally built to do. Show how years of repairs, modifications, damage, or repurposing have changed it."
+        },
+        {
+          "name": "Magical March",
+          "description": "Magical-girl and transformation-inspired artwork.",
+          "prompt": "Give a character a magical transformation. Let the transformed design reveal something about their personality, fears, values, allegiance, powers, or the source of their magic."
+        }
+      ],
+      "monthly_prompt_title": "Renewal",
+      "monthly_prompt": "Draw a character or location surrounded by symbols of renewal, growth, luck, spring, or cultural pride that actually belong to their own world."
+    },
+    "april": {
+      "id": "art-april",
+      "trends": [
+        {
+          "name": "PleinAirpril",
+          "description": "Plein-air painting, landscapes, and observational environment art.",
+          "prompt": "Illustrate a location from a setting you write, play in, or enjoy as though you were physically sitting there painting what you could actually see."
+        },
+        {
+          "name": "Gold Week",
+          "description": "Golden Week-inspired art trend involving gold-colored fashion and character designs.",
+          "prompt": "Give a character a completely gold-themed look. Interpret gold however you want: ceremonial clothing, armor, jewelry, divine imagery, street fashion, vacation wear, gilded prosthetics, royal excess, or something stranger."
+        }
+      ],
+      "monthly_prompt_title": "Death and Renewal",
+      "monthly_prompt": "Create an image around something ending so that something else can begin: resurrection, hatching, blooming, liberation, reconciliation, rebuilding, returning home, or a ruined place becoming inhabited again."
+    },
+    "may": {
+      "id": "art-may",
+      "trends": [
+        {
+          "name": "MerMay",
+          "description": "Mermaids, merfolk, aquatic characters, and underwater designs.",
+          "prompt": "Reimagine a character as an aquatic person or creature. Adapt their anatomy, clothing, equipment, powers, and lifestyle to the body of water they would actually inhabit rather than simply giving them a fish tail."
+        },
+        {
+          "name": "MerMay — Worldbuilding Variant",
+          "description": "Aquatic worldbuilding and environment-specific merfolk design.",
+          "prompt": "Design merfolk specifically adapted to an environment such as an abyssal trench, tropical reef, frozen sea, muddy river, open ocean, flooded ruins, subterranean lake, or stranger waters."
+        },
+        {
+          "name": "Golden Week / Gold Week",
+          "description": "May continue into early May depending on how people participate.",
+          "prompt": "Give a character a completely gold-themed look. Interpret gold however you want: ceremonial clothing, armor, jewelry, divine imagery, street fashion, vacation wear, gilded prosthetics, royal excess, or something stranger."
+        }
+      ],
+      "monthly_prompt_title": "Celebration",
+      "monthly_prompt": "Draw a character dressed for a major public celebration in their culture. Go excessive: ceremonial clothes, flowers, gold, banners, ribbons, jewelry, festival makeup, uniforms, masks, elaborate hairstyles, or whatever their society uses when ordinary dress is not enough."
+    },
+    "june": {
+      "id": "art-june",
+      "trends": [
+        {
+          "name": "Kaijune",
+          "description": "Kaiju and giant-monster designs.",
+          "prompt": "Design something enormous enough that merely existing would alter the lives of people around it. Consider the settlements, religions, industries, ecosystems, legends, or defenses that might develop around it."
+        },
+        {
+          "name": "Junicorn",
+          "description": "Unicorns and unicorn-inspired creatures.",
+          "prompt": "Design a unicorn for a setting where “white horse with a spiral horn” is only one culture’s interpretation of what a unicorn is."
+        },
+        {
+          "name": "JuneFae",
+          "description": "Fairies, elves, nature spirits, and fae subjects.",
+          "prompt": "Design a nature spirit around one highly specific environment rather than generic flowers and leaves."
+        },
+        {
+          "name": "Junebug",
+          "description": "Insects and insect-inspired designs.",
+          "prompt": "Use an insect as the basis for a character, monster, costume, armor set, machine, or architectural design without hiding the traits that make the insect recognizable."
+        }
+      ],
+      "monthly_prompt_title": "Seen and Celebrated",
+      "monthly_prompt": "Draw characters celebrating openly together. Use summer light, music, dance, bonfires, banners, color, nightlife, or crowds to make the image feel like a public declaration that these people and their community are allowed to be seen."
+    },
+    "july": {
+      "id": "art-july",
+      "trends": [
+        {
+          "name": "Art Fight",
+          "description": "Community art-gifting event centered on drawing other people’s original characters.",
+          "prompt": "Draw another community member’s character in your own style while following their character-use rules."
+        },
+        {
+          "name": "Art Fight — Interaction Variant",
+          "description": "Community character interaction artwork.",
+          "prompt": "Draw your character interacting with another member’s character. The scene can be friendly, hostile, awkward, romantic, competitive, comedic, or completely mundane."
+        },
+        {
+          "name": "Julycanthropy",
+          "description": "Werewolves, were-creatures, and transformations.",
+          "prompt": "Design a were-creature whose transformation changes more than fur, teeth, and size. Consider posture, senses, hands, speech, locomotion, instincts, clothing, and how their surroundings accommodate them."
+        },
+        {
+          "name": "Kaijuly",
+          "description": "Kaiju and giant-monster artwork continuing into July.",
+          "prompt": "Take something normally tiny and redesign it at a scale large enough to alter a skyline."
+        }
+      ],
+      "monthly_prompt_title": "Revolution and Celebration",
+      "monthly_prompt": "Draw a national, revolutionary, or independence celebration from inside the crowd rather than as a heroic historical tableau. Show what ordinary people wear, eat, wave, paint on themselves, reenact, destroy, celebrate, or argue about."
+    },
+    "august": {
+      "id": "art-august",
+      "trends": [
+        {
+          "name": "Smaugust",
+          "description": "Dragons throughout August.",
+          "prompt": "Design a dragon around something other than an element. Base it on a profession, ecosystem, historical period, emotion, social role, architectural style, disease, musical genre, or another unexpected concept."
+        },
+        {
+          "name": "Doggust",
+          "description": "Dogs and canine subjects.",
+          "prompt": "Draw a character with the dog—or doglike creature—they would actually choose as a companion. Let the choice tell us something about the character."
+        },
+        {
+          "name": "AuGhost / Aughost",
+          "description": "Ghosts, spirits, and hauntings.",
+          "prompt": "Design a ghost whose appearance reveals something about who they were, how they died, what they want, or why they have not moved on."
+        }
+      ],
+      "monthly_prompt_title": "Summer Night",
+      "monthly_prompt": "Draw a warm summer night where celebration and remembrance overlap: lanterns, ancestors, ghosts, fireworks, candles, offerings, dancing, crowded streets, or people remembering someone who is missing."
+    },
+    "september": {
+      "id": "art-september",
+      "trends": [
+        {
+          "name": "Swordtember",
+          "description": "Swords, weapons, and fantasy weapon design.",
+          "prompt": "Design a weapon that could only have come from one particular culture, religion, historical period, organization, or character. Someone should be able to learn something about its maker by looking at it."
+        },
+        {
+          "name": "Sketchtember",
+          "description": "Daily sketching and low-pressure idea exploration.",
+          "prompt": "Take an idea you have avoided because it feels too difficult and give yourself permission to make a rough, unfinished exploratory sketch of it instead of a polished piece."
+        }
+      ],
+      "monthly_prompt_title": "Harvest",
+      "monthly_prompt": "Draw abundance at the point where summer begins turning into autumn: a harvest feast, crowded market, overflowing table, preserved food, ceremonial offerings, changing leaves, exhausted workers, or the last warm evening before colder weather."
+    },
+    "october": {
+      "id": "art-october",
+      "trends": [
+        {
+          "name": "Inktober",
+          "description": "Ink drawing and ink-inspired digital artwork.",
+          "prompt": "Draw something you normally depict using only ink or an ink-like digital limitation. Focus on deliberate marks, silhouettes, shadow, and texture."
+        },
+        {
+          "name": "Drawtober",
+          "description": "Autumn, fantasy, horror, and Halloween illustration.",
+          "prompt": "Draw a scene that feels unmistakably like October without relying on pumpkins or generic Halloween decorations."
+        },
+        {
+          "name": "Witchtober",
+          "description": "Witches and magical practitioners.",
+          "prompt": "Design a witch whose clothing, tools, home, and physical appearance tell us what kind of magic they actually practice."
+        },
+        {
+          "name": "OCtober",
+          "description": "Original-character-focused art.",
+          "prompt": "Draw one of your characters doing something completely unrelated to their main plot: shopping, cooking, doing laundry, fixing something, visiting a friend, wasting time, getting ready for bed, or simply existing."
+        },
+        {
+          "name": "Drawlloween",
+          "description": "Halloween monsters and spooky subjects.",
+          "prompt": "Take something ordinarily harmless and redesign it as a Halloween monster without simply adding blood, glowing eyes, or fangs."
+        },
+        {
+          "name": "Goretober",
+          "description": "Horror and gore-oriented art.",
+          "prompt": "Make a horror image where the disturbing part comes from the idea or situation rather than simply the amount of gore shown."
+        }
+      ],
+      "monthly_prompt_title": "Halloween",
+      "monthly_prompt": "Put your characters in costumes they would actually choose for themselves. Decide who takes the assignment seriously, who chooses something lazy, who spends weeks constructing something elaborate, and who uses the excuse to become completely unrecognizable."
+    },
+    "november": {
+      "id": "art-november",
+      "trends": [
+        {
+          "name": "Huevember",
+          "description": "Color-focused artwork using a different dominant hue or palette.",
+          "prompt": "Pick one dominant hue you rarely use and build an illustration where that color controls the atmosphere of the entire piece."
+        },
+        {
+          "name": "Dinovember",
+          "description": "Dinosaurs and prehistoric life.",
+          "prompt": "Draw a dinosaur as an animal rather than a movie monster. Show it feeding, resting, nesting, playing, grooming, caring for young, or interacting socially."
+        },
+        {
+          "name": "Posevember",
+          "description": "Gesture, figure, and pose practice.",
+          "prompt": "Draw the same character in three poses communicating three completely different emotional states without changing their facial expression."
+        },
+        {
+          "name": "Folktale November challenges",
+          "description": "Various community challenges centered on folklore, mythology, and storybook illustration.",
+          "prompt": "Illustrate a folk tale from a setting you write, play in, or enjoy as though the image came from an old storybook whose original audience already knew the tale."
+        }
+      ],
+      "monthly_prompt_title": "Light Against Darkness",
+      "monthly_prompt": "Draw light being used against darkness, literally or metaphorically. Interpret it through candles, lamps, fire, family, memory, hospitality, faith, resistance, celebration, storytelling, or someone refusing to let something valuable disappear."
+    },
+    "december": {
+      "id": "art-december",
+      "trends": [
+        {
+          "name": "Drawcember",
+          "description": "December drawing challenge, often incorporating winter and holiday subjects.",
+          "prompt": "Draw a quiet winter moment: an empty street, frozen window, late-night kitchen, exhausted traveler arriving home, someone making gifts, or another small scene that feels distinctly seasonal."
+        },
+        {
+          "name": "Talecember",
+          "description": "Worldbuilding challenge that can include art, writing, maps, artifacts, and other creative media.",
+          "prompt": "Create one visual artifact from a fictional culture—a religious icon, poster, coin, warning sign, menu, advertisement, book cover, map, package, propaganda piece, children’s illustration, or similar object—and make the artifact itself teach us something about its world."
+        }
+      ],
+      "monthly_prompt_title": "Holiday Chaos",
+      "monthly_prompt": "Draw the messy middle of a major winter celebration rather than the perfect posed moment: decorating, cooking, traveling, wrapping gifts badly, arguing with relatives, preparing for worship, entertaining guests, falling asleep somewhere inconvenient, cleaning up, or desperately trying to keep a tradition alive."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+services:
+  rosehaven-amity-bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./publication_state:/app/publication_state
+      - ./exports:/app/exports
+      - ./amity_engagement/state:/app/amity_engagement/state

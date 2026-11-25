@@ -1,0 +1,15 @@
+ROSEHAVEN DISCORD BOT - SOURCE PROJECT
+
+1. Read README.md, then docs/DEPLOYMENT.md for server setup.
+2. Use Python 3.12+ or Docker Compose.
+3. Copy .env.example to .env and set your own DISCORD_BOT_TOKEN.
+4. Restore your locally configured publication JSON/tag IDs before publishing.
+5. Preserve publication_state/ and amity_engagement/state/ when moving the bot.
+6. Check the plan with: python scripts/check_publication.py
+7. Test first with /publish_preview in Discord.
+8. To reset the publisher safely: /publish_reset confirm: RESET
+
+The repository must remain PRIVATE and never contain .env, webhook secrets,
+Discord bot tokens, or real publication/runtime state files.
+
+GitHub stores the source; a VPS/worker process must run the Discord bot.

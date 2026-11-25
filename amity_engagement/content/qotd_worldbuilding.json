@@ -1,0 +1,2200 @@
+{
+  "_meta": {
+    "title": "365 Questions of the Day for Worldbuilding and Roleplay Settings",
+    "category": "worldbuilding",
+    "source": "Approved conversation content; wording preserved.",
+    "priority_rule": "Prompts whose approved text begins with a named holiday, observance, Pride Month, or Indigenous History/Awareness Month label are priority prompts and override normal character/worldbuilding alternation on that date."
+  },
+  "prompts": {
+    "01-01": {
+      "id": "qotd-01-01",
+      "text": "New Year’s Day: In a setting you write, run, or play in, what custom marks the beginning of a new year, and what does it reveal about what people hope to leave behind or carry forward?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "01-02": {
+      "id": "qotd-01-02",
+      "text": "In a setting you write, run, or play in, what historical event is treated as an obvious turning point even though the people living through it probably had no idea how important it would become?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-03": {
+      "id": "qotd-01-03",
+      "text": "In a setting you write, run, or play in, what piece of accepted history would change dramatically if the losing side’s records suddenly became public?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-04": {
+      "id": "qotd-01-04",
+      "text": "In a setting you write, run, or play in, what does society consider proof that something is a person rather than an animal, machine, spirit, monster, construct, or piece of property?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-05": {
+      "id": "qotd-01-05",
+      "text": "In a setting you write, run, or play in, what widely available technology or magic has changed relationships between people more than it has changed warfare or industry?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-06": {
+      "id": "qotd-01-06",
+      "text": "In a setting you write, run, or play in, what explanation for the origin of the world is treated as common sense by ordinary people but fiercely disputed by scholars?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-07": {
+      "id": "qotd-01-07",
+      "text": "In a setting you write, run, or play in, what seemingly minor custom would immediately expose someone as an outsider if they failed to follow it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-08": {
+      "id": "qotd-01-08",
+      "text": "In a setting you write, run, or play in, what social problem is widely recognized but remains unsolved because every serious solution creates another major problem?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-09": {
+      "id": "qotd-01-09",
+      "text": "In a setting you write, run, or play in, what invention was created for one purpose and became much more important for something its inventor never intended?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-10": {
+      "id": "qotd-01-10",
+      "text": "In a setting you write, run, or play in, what civilization is remembered mostly through the accounts of the people who conquered, replaced, or inherited from it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-11": {
+      "id": "qotd-01-11",
+      "text": "In a setting you write, run, or play in, what law is widely considered unfair but remains difficult to abolish because too many ordinary people benefit from it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-12": {
+      "id": "qotd-01-12",
+      "text": "In a setting you write, run, or play in, what supernatural, scientific, or historical fact would cause the greatest religious upheaval if it were proven beyond dispute?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-13": {
+      "id": "qotd-01-13",
+      "text": "Thinking about settings you write, run, or play in, what kind of mystery becomes less interesting once an official answer is given?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-14": {
+      "id": "qotd-01-14",
+      "text": "In a setting you write, run, or play in, what group is technically protected by law but still excluded from ordinary social life?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-15": {
+      "id": "qotd-01-15",
+      "text": "In a setting you write, run, or play in, what old enemy influenced a culture so deeply that defeating or outliving that enemy created an identity crisis?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-16": {
+      "id": "qotd-01-16",
+      "text": "In a setting you write, run, or play in, what can a wealthy person possess that money alone cannot buy?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-17": {
+      "id": "qotd-01-17",
+      "text": "In a setting you write, run, or play in, what scientific or magical practice is accepted because it reliably works even though nobody fully understands why?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-18": {
+      "id": "qotd-01-18",
+      "text": "In a setting you write, run, or play in, what everyday behavior immediately identifies someone as belonging to a particular class, region, religion, profession, or subculture?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-19": {
+      "id": "qotd-01-19",
+      "text": "In a setting you write, run, or play in, what historical figure is almost universally admired despite evidence that the real person was deeply unpleasant or morally complicated?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-20": {
+      "id": "qotd-01-20",
+      "text": "In a setting you write, run, or play in, what part of ordinary life would be hardest for someone from our world to adjust to?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-21": {
+      "id": "qotd-01-21",
+      "text": "In a setting you write, run, or play in, what form of prejudice is so normalized that otherwise decent people rarely recognize it as prejudice?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-22": {
+      "id": "qotd-01-22",
+      "text": "Thinking about settings you write, run, or play in, what detail becomes more believable when different cultures, regions, or sources contradict one another about it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-23": {
+      "id": "qotd-01-23",
+      "text": "In a setting you write, run, or play in, what profession has access to information that makes its members see society very differently from everyone else?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-24": {
+      "id": "qotd-01-24",
+      "text": "In a setting you write, run, or play in, what historical disaster produced at least one genuinely positive long-term consequence that people feel uncomfortable acknowledging?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-25": {
+      "id": "qotd-01-25",
+      "text": "In a setting you write, run, or play in, what apparently irrational taboo becomes understandable once someone learns how it originated?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-26": {
+      "id": "qotd-01-26",
+      "text": "Australia Day: In a setting you write, run, or play in, what national celebration inspires genuine pride in some people while others associate the same day with conquest, displacement, or injustice?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "01-27": {
+      "id": "qotd-01-27",
+      "text": "In a setting you write, run, or play in, what technology or magical ability would destabilize society if it suddenly became cheap enough for almost everyone to use?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-28": {
+      "id": "qotd-01-28",
+      "text": "In a setting you write, run, or play in, what institution is constantly mocked or distrusted despite society being unable to function without it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-29": {
+      "id": "qotd-01-29",
+      "text": "In a setting you write, run, or play in, what vanished culture, species, religion, or civilization still shapes daily life through things it left behind?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-30": {
+      "id": "qotd-01-30",
+      "text": "Thinking about settings you write, run, or play in, what piece of lore works better as rumor, disputed history, or conflicting testimony than as objective fact?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "01-31": {
+      "id": "qotd-01-31",
+      "text": "In a setting you write, run, or play in, what question about the world could two well-informed people argue about for hours without either side being obviously wrong?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-01": {
+      "id": "qotd-02-01",
+      "text": "In a setting you write, run, or play in, what social status is extremely difficult to gain but surprisingly easy to lose?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-02": {
+      "id": "qotd-02-02",
+      "text": "In a setting you write, run, or play in, what famous historical event is remembered as inevitable even though a few small changes could easily have prevented it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-03": {
+      "id": "qotd-02-03",
+      "text": "In a setting you write, run, or play in, what form of medicine raises the most difficult ethical questions?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-04": {
+      "id": "qotd-02-04",
+      "text": "In a setting you write, run, or play in, what language, accent, or dialect causes people to make assumptions about someone before they know anything else about them?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-05": {
+      "id": "qotd-02-05",
+      "text": "In a setting you write, run, or play in, what crime is considered especially shameful even though more tolerated crimes often cause greater harm?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-06": {
+      "id": "qotd-02-06",
+      "text": "Thinking about settings you write, run, or play in, what worldbuilding trope do you think people are too eager to subvert when it can still work perfectly well played straight?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-07": {
+      "id": "qotd-02-07",
+      "text": "In a setting you write, run, or play in, what institution was founded to solve one problem and gradually became responsible for something completely different?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-08": {
+      "id": "qotd-02-08",
+      "text": "In a setting you write, run, or play in, what everyday object has enough cultural meaning that publicly destroying one could be interpreted as a political or religious statement?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-09": {
+      "id": "qotd-02-09",
+      "text": "In a setting you write, run, or play in, what kind of person is stereotyped as dangerous despite reality doing little to justify that reputation?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-10": {
+      "id": "qotd-02-10",
+      "text": "In a setting you write, run, or play in, what ancient text, recording, ruin, artifact, or lost database would scholars do almost anything to study firsthand?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-11": {
+      "id": "qotd-02-11",
+      "text": "National Foundation Day in Japan: In a setting you write, run, or play in, what founding story does a nation tell about itself, and which parts of that story matter more culturally than whether they literally happened?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "02-12": {
+      "id": "qotd-02-12",
+      "text": "In a setting you write, run, or play in, what does an ordinary citizen misunderstand about how their government actually works?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-13": {
+      "id": "qotd-02-13",
+      "text": "In a setting you write, run, or play in, what harmless-seeming magical ability or technology would become horrifying in the hands of a competent authoritarian government?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-14": {
+      "id": "qotd-02-14",
+      "text": "Valentine’s Day: In a setting you write, run, or play in, what custom, gift, ritual, or celebration is associated with romantic love, and what kinds of love does the tradition overlook?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "02-15": {
+      "id": "qotd-02-15",
+      "text": "In a setting you write, run, or play in, what technology is controversial less because of what it currently does than because of what people fear it will eventually become?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-16": {
+      "id": "qotd-02-16",
+      "text": "In a setting you write, run, or play in, what historical villain is remembered so simplistically that learning their actual motives makes the story more uncomfortable rather than more sympathetic?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-17": {
+      "id": "qotd-02-17",
+      "text": "Lunar New Year: In a setting you write, run, or play in, what festival brings together ideas of family reunion, luck, ancestors, feasting, cleansing the old year, or welcoming a new cycle?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "02-18": {
+      "id": "qotd-02-18",
+      "text": "In a setting you write, run, or play in, what group is commonly described as one culture even though its members would consider that description absurdly broad?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-19": {
+      "id": "qotd-02-19",
+      "text": "In a setting you write, run, or play in, what moral rule is treated as universal while powerful people receive obvious exceptions?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-20": {
+      "id": "qotd-02-20",
+      "text": "Thinking about settings you write, run, or play in, what part of a fictional culture needs to be shown through characters and behavior rather than explained in lore?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-21": {
+      "id": "qotd-02-21",
+      "text": "International Mother Language Day: In a setting you write, run, or play in, what language is endangered, suppressed, or slowly disappearing, and what cultural ideas would become harder to preserve if it vanished?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "02-22": {
+      "id": "qotd-02-22",
+      "text": "In a setting you write, run, or play in, what group has gained legal equality much faster than it has gained ordinary social acceptance?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-23": {
+      "id": "qotd-02-23",
+      "text": "In a setting you write, run, or play in, what historical source is trusted far more than it deserves to be?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-24": {
+      "id": "qotd-02-24",
+      "text": "In a setting you write, run, or play in, what substance sits uncomfortably between medicine, recreation, enhancement, ritual, and addiction?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-25": {
+      "id": "qotd-02-25",
+      "text": "In a setting you write, run, or play in, what political issue creates an unlikely alliance between groups that disagree on almost everything else?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-26": {
+      "id": "qotd-02-26",
+      "text": "In a setting you write, run, or play in, what part of society operates more through reputation, favors, custom, or unwritten agreements than through formal law?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-27": {
+      "id": "qotd-02-27",
+      "text": "Thinking about settings you write, run, or play in, what is one subject fictional societies are too often made unrealistically uniform about?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "02-28": {
+      "id": "qotd-02-28",
+      "text": "In a setting you write, run, or play in, what custom might outsiders initially condemn but become much more sympathetic to after understanding why it exists?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-01": {
+      "id": "qotd-03-01",
+      "text": "St. David’s Day: In a setting you write, run, or play in, what regional patron, folk hero, saint, ancestor, animal, or symbol has become inseparable from a particular people’s identity?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "03-02": {
+      "id": "qotd-03-02",
+      "text": "In a setting you write, run, or play in, what unanswered question about the universe divides religion, science, and philosophy?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-03": {
+      "id": "qotd-03-03",
+      "text": "In a setting you write, run, or play in, what historical period is heavily romanticized by people who would probably hate actually living through it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-04": {
+      "id": "qotd-03-04",
+      "text": "In a setting you write, run, or play in, what social role exists because society needs someone to do something everyone else considers morally uncomfortable?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-05": {
+      "id": "qotd-03-05",
+      "text": "In a setting you write, run, or play in, what idea about childhood or adulthood would seem strange to someone from another culture?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-06": {
+      "id": "qotd-03-06",
+      "text": "In a setting you write, run, or play in, what supposedly objective field of scholarship is heavily shaped by politics, ideology, religion, or class?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-07": {
+      "id": "qotd-03-07",
+      "text": "In a setting you write, run, or play in, what intelligent nonhuman people understand about life differently because of their lifespan, biology, senses, reproduction, or memory?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-08": {
+      "id": "qotd-03-08",
+      "text": "International Women’s Day: In a setting you write, run, or play in, how has gender shaped access to power, work, inheritance, education, religion, or military service—and where are those expectations being challenged?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "03-09": {
+      "id": "qotd-03-09",
+      "text": "In a setting you write, run, or play in, what supernatural being is worshipped in one place, feared in another, and dismissed as folklore somewhere else?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-10": {
+      "id": "qotd-03-10",
+      "text": "In a setting you write, run, or play in, what invention made life genuinely better while also destroying a way of life people still mourn?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-11": {
+      "id": "qotd-03-11",
+      "text": "Thinking about settings you write, run, or play in, how much of a magic system actually needs firm rules before uncertainty becomes more interesting than explanation?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-12": {
+      "id": "qotd-03-12",
+      "text": "In a setting you write, run, or play in, what social movement began with one goal and evolved into something its founders might barely recognize?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-13": {
+      "id": "qotd-03-13",
+      "text": "In a setting you write, run, or play in, what everyday privilege is nearly invisible to the people who possess it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-14": {
+      "id": "qotd-03-14",
+      "text": "In a setting you write, run, or play in, what scientific theory is technically wrong but useful enough that people continue teaching or using it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-15": {
+      "id": "qotd-03-15",
+      "text": "In a setting you write, run, or play in, what piece of history has become almost impossible to separate from later mythmaking and propaganda?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-16": {
+      "id": "qotd-03-16",
+      "text": "In a setting you write, run, or play in, what group is still judged because of something its ancestors did generations ago?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-17": {
+      "id": "qotd-03-17",
+      "text": "St. Patrick’s Day: In a setting you write, run, or play in, what cultural celebration has become popular far beyond its homeland through music, food, clothing, parades, or diaspora communities—and how do people from that culture feel about the global version?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "03-18": {
+      "id": "qotd-03-18",
+      "text": "In a setting you write, run, or play in, what moral question becomes much harder because resurrection, immortality, reincarnation, cloning, artificial life, or some other impossible phenomenon exists?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-19": {
+      "id": "qotd-03-19",
+      "text": "In a setting you write, run, or play in, what conspiracy theory is wrong about almost everything except one disturbing fact?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-20": {
+      "id": "qotd-03-20",
+      "text": "Nowruz: In a setting you write, run, or play in, what spring or new-year tradition uses cleaning, fire, food, visiting, renewal, or symbolic objects to mark the world becoming new again?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "03-21": {
+      "id": "qotd-03-21",
+      "text": "In a setting you write, run, or play in, what concept has no clean translation between two major cultures because they divide the underlying idea differently?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-22": {
+      "id": "qotd-03-22",
+      "text": "Thinking about settings you write, run, or play in, what information should players or readers know before the characters do, and what information is better discovered alongside them?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-23": {
+      "id": "qotd-03-23",
+      "text": "In a setting you write, run, or play in, what does society consider a legitimate reason to overthrow a government?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-24": {
+      "id": "qotd-03-24",
+      "text": "In a setting you write, run, or play in, what religious commandment or philosophical principle has produced consequences its original teacher probably never intended?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-25": {
+      "id": "qotd-03-25",
+      "text": "Greek Independence Day: In a setting you write, run, or play in, what independence struggle is remembered differently by the people who won, lost, or were caught between both sides?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "03-26": {
+      "id": "qotd-03-26",
+      "text": "In a setting you write, run, or play in, what piece of “common knowledge” would experts desperately like everyone to stop repeating?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-27": {
+      "id": "qotd-03-27",
+      "text": "In a setting you write, run, or play in, what group has a terrible reputation largely because outsiders control how its history is recorded?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-28": {
+      "id": "qotd-03-28",
+      "text": "In a setting you write, run, or play in, what technology or magical practice creates a serious privacy problem that society has not figured out how to handle?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-29": {
+      "id": "qotd-03-29",
+      "text": "In a setting you write, run, or play in, what social norm is changing fast enough that different generations openly disagree about what counts as acceptable behavior?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-30": {
+      "id": "qotd-03-30",
+      "text": "Thinking about settings you write, run, or play in, what part of a world should be allowed to remain contradictory because real cultures rarely agree completely with themselves?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "03-31": {
+      "id": "qotd-03-31",
+      "text": "In a setting you write, run, or play in, what historical mystery has several plausible explanations and would become less interesting if one were definitively confirmed?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-01": {
+      "id": "qotd-04-01",
+      "text": "April Fools’ Day: In a setting you write, run, or play in, what custom gives people temporary permission to lie, prank, impersonate, mock authority, or deliberately make fools of themselves?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "04-02": {
+      "id": "qotd-04-02",
+      "text": "In a setting you write, run, or play in, what law is obeyed more because people think it is legitimate than because anyone fears punishment?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-03": {
+      "id": "qotd-04-03",
+      "text": "In a setting you write, run, or play in, what species, nation, religion, or culture is usually discussed by outsiders rather than allowed to define itself?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-04": {
+      "id": "qotd-04-04",
+      "text": "In a setting you write, run, or play in, what kind of knowledge is legal to possess but dangerous to admit knowing?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-05": {
+      "id": "qotd-04-05",
+      "text": "Easter Sunday: In a setting you write, run, or play in, what religious festival centers on themes like death and return, sacrifice, liberation, salvation, spring, or renewal—and what does it mean to people who are only culturally connected to the faith?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "04-06": {
+      "id": "qotd-04-06",
+      "text": "In a setting you write, run, or play in, what popular belief about magic, technology, or nature is completely backwards?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-07": {
+      "id": "qotd-04-07",
+      "text": "In a setting you write, run, or play in, what famous work of art became politically important for reasons its creator never intended?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-08": {
+      "id": "qotd-04-08",
+      "text": "Thinking about settings you write, run, or play in, what detail makes a fictional religion feel like something people actually live rather than a list of gods and doctrines?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-09": {
+      "id": "qotd-04-09",
+      "text": "In a setting you write, run, or play in, what kind of person is allowed to criticize powerful institutions more freely than everyone else?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-10": {
+      "id": "qotd-04-10",
+      "text": "In a setting you write, run, or play in, what historical compromise prevented a catastrophe but created a problem that still exists?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-11": {
+      "id": "qotd-04-11",
+      "text": "In a setting you write, run, or play in, what seemingly benevolent institution would become frightening if someone malicious gained control of it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-12": {
+      "id": "qotd-04-12",
+      "text": "Pascha / Orthodox Easter: In a setting you write, run, or play in, what ancient religious celebration has remained recognizably itself across centuries even while different cultures developed dramatically different ways of observing it?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "04-13": {
+      "id": "qotd-04-13",
+      "text": "In a setting you write, run, or play in, what form of art or entertainment has caused genuine moral panic?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-14": {
+      "id": "qotd-04-14",
+      "text": "In a setting you write, run, or play in, what social practice survives mostly because everyone assumes everyone else still believes in it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-15": {
+      "id": "qotd-04-15",
+      "text": "In a setting you write, run, or play in, what supposedly apolitical organization is deeply political in practice?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-16": {
+      "id": "qotd-04-16",
+      "text": "In a setting you write, run, or play in, what resource, talent, office, or magical gift can legally belong to an individual but is culturally considered something they owe to their family or community?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-17": {
+      "id": "qotd-04-17",
+      "text": "In a setting you write, run, or play in, what old-fashioned belief is unexpectedly becoming fashionable again?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-18": {
+      "id": "qotd-04-18",
+      "text": "Thinking about settings you write, run, or play in, when does realism strengthen a fictional world, and when does it only add tedious detail?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-19": {
+      "id": "qotd-04-19",
+      "text": "In a setting you write, run, or play in, what public institution treats one group noticeably better than another without officially admitting it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-20": {
+      "id": "qotd-04-20",
+      "text": "In a setting you write, run, or play in, what historical figure is claimed by several modern groups that would probably disagree with the person themselves?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-21": {
+      "id": "qotd-04-21",
+      "text": "In a setting you write, run, or play in, what technology or magic has made an old moral rule much harder to apply consistently?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-22": {
+      "id": "qotd-04-22",
+      "text": "Earth Day: In a setting you write, run, or play in, what environmental problem forces people to choose between protecting the natural world and maintaining a way of life they genuinely depend on?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "04-23": {
+      "id": "qotd-04-23",
+      "text": "In a setting you write, run, or play in, what supposedly universal right is recognized in one society but considered dangerous or absurd in another?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-24": {
+      "id": "qotd-04-24",
+      "text": "In a setting you write, run, or play in, what lie do authorities tell because they sincerely believe the truth would make society worse?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-25": {
+      "id": "qotd-04-25",
+      "text": "ANZAC Day: In a setting you write, run, or play in, how does a culture honor courage, sacrifice, or military service while still allowing people to question whether the war itself was justified?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "04-26": {
+      "id": "qotd-04-26",
+      "text": "In a setting you write, run, or play in, what everyday activity becomes politically charged because of who traditionally participates in it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-27": {
+      "id": "qotd-04-27",
+      "text": "In a setting you write, run, or play in, what criminal organization, rebel group, guild, cult, or unofficial institution provides something the legitimate government has failed to provide?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-28": {
+      "id": "qotd-04-28",
+      "text": "In a setting you write, run, or play in, what serious social problem is made worse because acknowledging it publicly would damage a powerful group’s reputation?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-29": {
+      "id": "qotd-04-29",
+      "text": "Thinking about settings you write, run, or play in, what is one thing a fictional government should be noticeably bad at if you want it to feel believable?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "04-30": {
+      "id": "qotd-04-30",
+      "text": "In a setting you write, run, or play in, what controversial practice would you genuinely struggle to decide whether to outlaw if you lived there?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-01": {
+      "id": "qotd-05-01",
+      "text": "May Day / International Workers’ Day: In a setting you write, run, or play in, what labor movement, guild struggle, strike, workers’ revolt, or workplace tradition permanently changed the relationship between ordinary workers and those who employ them?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "05-02": {
+      "id": "qotd-05-02",
+      "text": "In a setting you write, run, or play in, what form of wealth matters enormously even though it cannot easily be bought, sold, or inherited?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-03": {
+      "id": "qotd-05-03",
+      "text": "In a setting you write, run, or play in, what national hero is much more popular with ordinary people than with historians?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-04": {
+      "id": "qotd-05-04",
+      "text": "In a setting you write, run, or play in, what supposedly ancient tradition was actually invented relatively recently?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-05": {
+      "id": "qotd-05-05",
+      "text": "Children’s Day in Japan: In a setting you write, run, or play in, what does a society believe children are entitled to simply because they are children, and where does reality fall short of that ideal?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "05-06": {
+      "id": "qotd-05-06",
+      "text": "In a setting you write, run, or play in, what supernatural creature has been domesticated, commercialized, or normalized enough that people forget how dangerous its wild relatives are?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-07": {
+      "id": "qotd-05-07",
+      "text": "In a setting you write, run, or play in, what legal punishment is designed primarily to rehabilitate someone rather than frighten, hurt, or remove them?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-08": {
+      "id": "qotd-05-08",
+      "text": "In a setting you write, run, or play in, what hobby, game, or fandom has a social scene intense enough to affect careers, relationships, or politics?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-09": {
+      "id": "qotd-05-09",
+      "text": "Europe Day: In a setting you write, run, or play in, what alliance or union asks very different peoples to share institutions without giving up their separate identities?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "05-10": {
+      "id": "qotd-05-10",
+      "text": "In a setting you write, run, or play in, what major invention is controlled by an institution that insists ordinary people cannot be trusted with it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-11": {
+      "id": "qotd-05-11",
+      "text": "Thinking about settings you write, run, or play in, what makes a fictional culture feel internally diverse instead of like every member shares one personality?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-12": {
+      "id": "qotd-05-12",
+      "text": "In a setting you write, run, or play in, what historical atrocity is acknowledged openly but still interpreted very differently depending on who is speaking?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-13": {
+      "id": "qotd-05-13",
+      "text": "In a setting you write, run, or play in, what does society assume an educated person should know that is actually irrelevant to most people’s lives?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-14": {
+      "id": "qotd-05-14",
+      "text": "In a setting you write, run, or play in, what magical, technological, biological, or inherited advantage has created a class divide?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-15": {
+      "id": "qotd-05-15",
+      "text": "In a setting you write, run, or play in, what admired physical trait is really valued because people associate it with ancestry, class, profession, morality, or divine favor?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-16": {
+      "id": "qotd-05-16",
+      "text": "In a setting you write, run, or play in, what supposedly harmless luxury depends on something exploitative, dangerous, or environmentally destructive?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-17": {
+      "id": "qotd-05-17",
+      "text": "Norwegian Constitution Day: In a setting you write, run, or play in, what founding charter, constitution, covenant, or code is treated almost like a sacred text, and how closely does society actually follow its principles?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "05-18": {
+      "id": "qotd-05-18",
+      "text": "In a setting you write, run, or play in, what historical dynasty, family, order, or institution survives largely because of the power of its name?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-19": {
+      "id": "qotd-05-19",
+      "text": "In a setting you write, run, or play in, what important profession is dominated by people from a surprisingly narrow background?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-20": {
+      "id": "qotd-05-20",
+      "text": "In a setting you write, run, or play in, what everyday technology has created the largest generation gap?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-21": {
+      "id": "qotd-05-21",
+      "text": "In a setting you write, run, or play in, what stigma causes people to hide a problem that would be easier to solve if they could discuss it openly?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-22": {
+      "id": "qotd-05-22",
+      "text": "Thinking about settings you write, run, or play in, what subject do worldbuilders often explain in far more detail than the audience actually needs?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-23": {
+      "id": "qotd-05-23",
+      "text": "In a setting you write, run, or play in, what historical monument has become more controversial as society’s values changed?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-24": {
+      "id": "qotd-05-24",
+      "text": "In a setting you write, run, or play in, what kind of person can become famous there who would have almost no path to fame in our world?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-25": {
+      "id": "qotd-05-25",
+      "text": "In a setting you write, run, or play in, what scientific, magical, or philosophical debate has direct implications for how people believe they should live?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-26": {
+      "id": "qotd-05-26",
+      "text": "In a setting you write, run, or play in, what custom is followed mainly because breaking it would embarrass other people rather than because anyone truly believes in it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-27": {
+      "id": "qotd-05-27",
+      "text": "In a setting you write, run, or play in, what ordinary consumer product reveals an enormous amount about someone’s identity or status?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-28": {
+      "id": "qotd-05-28",
+      "text": "In a setting you write, run, or play in, what political reform sounded radical when proposed but became so normal that younger people barely think about it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-29": {
+      "id": "qotd-05-29",
+      "text": "Thinking about settings you write, run, or play in, what part of a fictional society becomes more interesting when characters are allowed to disagree with their own culture?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-30": {
+      "id": "qotd-05-30",
+      "text": "In a setting you write, run, or play in, what event from the distant past still shapes ordinary behavior even though most people no longer remember why?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "05-31": {
+      "id": "qotd-05-31",
+      "text": "If you could import one custom, institution, technology, or idea from a setting you write, run, or play in into the real world, what would you choose—and what unintended consequence would concern you most?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-01": {
+      "id": "qotd-06-01",
+      "text": "Pride Month: In a setting you write, run, or play in, what symbol, place, celebration, or custom has become associated with queer community or solidarity, and how did it gain that meaning?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-02": {
+      "id": "qotd-06-02",
+      "text": "In a setting you write, run, or play in, what form of technology or magic has most dramatically changed the meaning of privacy?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-03": {
+      "id": "qotd-06-03",
+      "text": "Indigenous History/Awareness Month: In a setting you write, run, or play in, what Indigenous or native people are commonly spoken about as though they belong to the past even though their communities are active, changing, and politically relevant in the present?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-04": {
+      "id": "qotd-06-04",
+      "text": "In a setting you write, run, or play in, what ordinary profession would have the strangest understanding of how the world actually works?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-05": {
+      "id": "qotd-06-05",
+      "text": "World Environment Day: In a setting you write, run, or play in, what environmental damage is everyone aware of but unwilling to stop because too much prosperity depends on it?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-06": {
+      "id": "qotd-06-06",
+      "text": "In a setting you write, run, or play in, what belief about another species, culture, religion, or nation persists mainly because most people never interact with them directly?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-07": {
+      "id": "qotd-06-07",
+      "text": "Pride Month: In a setting you write, run, or play in, what form of chosen family developed because some people could not rely on the families or institutions they were born into?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-08": {
+      "id": "qotd-06-08",
+      "text": "Indigenous History/Awareness Month: In a setting you write, run, or play in, what culture has a relationship with land, territory, or stewardship that does not fit neatly into another society’s idea of private property?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-09": {
+      "id": "qotd-06-09",
+      "text": "In a setting you write, run, or play in, what crime is almost impossible to investigate using ordinary methods?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-10": {
+      "id": "qotd-06-10",
+      "text": "In a setting you write, run, or play in, what historical event has several different names depending on who is telling the story?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-11": {
+      "id": "qotd-06-11",
+      "text": "In a setting you write, run, or play in, what popular form of entertainment accidentally teaches people a distorted version of history?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-12": {
+      "id": "qotd-06-12",
+      "text": "Pride Month: In a setting you write, run, or play in, what gender role, identity, relationship structure, or social category exists there that would be difficult to translate cleanly into modern real-world terminology?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-13": {
+      "id": "qotd-06-13",
+      "text": "In a setting you write, run, or play in, what part of society runs on an assumption that is beginning to stop being true?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-14": {
+      "id": "qotd-06-14",
+      "text": "Indigenous History/Awareness Month: In a setting you write, run, or play in, what language, ceremony, craft, legal tradition, or body of knowledge is being actively revived after an earlier attempt to suppress or erase it?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-15": {
+      "id": "qotd-06-15",
+      "text": "In a setting you write, run, or play in, what form of status is inherited even though society insists success is based on merit?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-16": {
+      "id": "qotd-06-16",
+      "text": "Pride Month: In a setting you write, run, or play in, what famous queer person, couple, movement, or community has been remembered very differently by later generations than by people who knew them at the time?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-17": {
+      "id": "qotd-06-17",
+      "text": "In a setting you write, run, or play in, what once-common profession is disappearing because society has changed?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-18": {
+      "id": "qotd-06-18",
+      "text": "Indigenous History/Awareness Month: In a setting you write, run, or play in, what important institution, technology, medicine, survival practice, or cultural habit was adopted from Indigenous peoples without those peoples receiving much credit for it?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-19": {
+      "id": "qotd-06-19",
+      "text": "Juneteenth: In a setting you write, run, or play in, what people endured generations of oppression, displacement, enslavement, persecution, or exclusion and built a culture that celebrates not only what they survived, but what they created afterward?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-20": {
+      "id": "qotd-06-20",
+      "text": "In a setting you write, run, or play in, what scientific or magical breakthrough forced society into an ethical debate nobody was prepared to have?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-21": {
+      "id": "qotd-06-21",
+      "text": "Fête de la Musique / World Music Day: In a setting you write, run, or play in, what style of music carries enough cultural, religious, or political meaning that simply performing it can make a statement?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-22": {
+      "id": "qotd-06-22",
+      "text": "In a setting you write, run, or play in, what ancient civilization is known mainly through objects whose actual purpose people still argue about?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-23": {
+      "id": "qotd-06-23",
+      "text": "Indigenous History/Awareness Month: In a setting you write, run, or play in, what treaty, compact, promise, or agreement with an Indigenous people is still a living political issue rather than merely a historical document?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-24": {
+      "id": "qotd-06-24",
+      "text": "Midsummer / St. John’s Day: In a setting you write, run, or play in, what midsummer bonfire, feast, pilgrimage, dance, or supernatural belief gives the longest days of the year special meaning?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-25": {
+      "id": "qotd-06-25",
+      "text": "In a setting you write, run, or play in, what supposedly supernatural event has a mundane explanation that is actually more interesting?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-26": {
+      "id": "qotd-06-26",
+      "text": "Pride Month: In a setting you write, run, or play in, what city, district, institution, or social space became a refuge where queer people could build community more openly than elsewhere?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-27": {
+      "id": "qotd-06-27",
+      "text": "In a setting you write, run, or play in, what historic reform failed in its original goal but unexpectedly improved society in another way?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-28": {
+      "id": "qotd-06-28",
+      "text": "Indigenous History/Awareness Month: In a setting you write, run, or play in, what stereotype about an Indigenous or native culture collapses almost immediately once the world is viewed from inside that community rather than from an outsider’s perspective?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "06-29": {
+      "id": "qotd-06-29",
+      "text": "Thinking about settings you write, run, or play in, what should a creator deliberately avoid defining so that players, readers, or collaborators have room to interpret or add to the world?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "06-30": {
+      "id": "qotd-06-30",
+      "text": "Pride Month: In a setting you write, run, or play in, what social change made queer lives more visible without necessarily making them safer, simpler, or more accepted?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "07-01": {
+      "id": "qotd-07-01",
+      "text": "Canada Day: In a setting you write, run, or play in, what national day celebrates a shared identity even though different regions or peoples disagree strongly about what that identity actually means?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "07-02": {
+      "id": "qotd-07-02",
+      "text": "In a setting you write, run, or play in, what country looks unified on a map but feels culturally like several different societies?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-03": {
+      "id": "qotd-07-03",
+      "text": "In a setting you write, run, or play in, what border exists mainly because of a war, treaty, inheritance dispute, or colonial decision rather than geography or culture?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-04": {
+      "id": "qotd-07-04",
+      "text": "United States Independence Day: In a setting you write, run, or play in, what declaration of independence, revolution, or founding revolt became central to national identity—and which promises made during that struggle remain unfinished?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "07-05": {
+      "id": "qotd-07-05",
+      "text": "In a setting you write, run, or play in, what historical figure has become a symbol for causes they never personally supported?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-06": {
+      "id": "qotd-07-06",
+      "text": "In a setting you write, run, or play in, what prestigious institution is quietly much less competent than its reputation suggests?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-07": {
+      "id": "qotd-07-07",
+      "text": "In a setting you write, run, or play in, what region or people wants greater independence without necessarily agreeing on what independence should look like?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-08": {
+      "id": "qotd-07-08",
+      "text": "Thinking about settings you write, run, or play in, what makes fictional politics interesting beyond simply inventing countries, rulers, elections, and wars?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-09": {
+      "id": "qotd-07-09",
+      "text": "In a setting you write, run, or play in, what military victory is celebrated even though historians now question whether it was actually worth winning?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-10": {
+      "id": "qotd-07-10",
+      "text": "In a setting you write, run, or play in, what political ideology contains factions that disagree so strongly they barely seem part of the same movement?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-11": {
+      "id": "qotd-07-11",
+      "text": "In a setting you write, run, or play in, what invention permanently changed warfare but had an even larger effect on civilian life?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-12": {
+      "id": "qotd-07-12",
+      "text": "In a setting you write, run, or play in, what group is privileged in one part of society while being disadvantaged in another?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-13": {
+      "id": "qotd-07-13",
+      "text": "In a setting you write, run, or play in, what powerful state or empire is commonly misunderstood by outsiders who mostly encounter its military or political influence?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-14": {
+      "id": "qotd-07-14",
+      "text": "Bastille Day: In a setting you write, run, or play in, what revolution is celebrated as a clean heroic turning point even though the actual revolution was chaotic, divided, and full of people who wanted very different futures?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "07-15": {
+      "id": "qotd-07-15",
+      "text": "In a setting you write, run, or play in, what failed rebellion had a greater long-term influence than many rebellions that actually succeeded?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-16": {
+      "id": "qotd-07-16",
+      "text": "In a setting you write, run, or play in, what everyday freedom would someone only notice after traveling somewhere it is restricted?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-17": {
+      "id": "qotd-07-17",
+      "text": "In a setting you write, run, or play in, what military tradition survives because of prestige even though experts increasingly consider it obsolete?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-18": {
+      "id": "qotd-07-18",
+      "text": "Nelson Mandela International Day: In a setting you write, run, or play in, what former prisoner, dissident, exile, rebel, or persecuted figure later became a symbol of reconciliation, political change, or national rebuilding?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "07-19": {
+      "id": "qotd-07-19",
+      "text": "Thinking about settings you write, run, or play in, when is a political conflict more interesting because no faction possesses a completely clean solution?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-20": {
+      "id": "qotd-07-20",
+      "text": "In a setting you write, run, or play in, what ordinary citizen has far more political influence than their official position would suggest?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-21": {
+      "id": "qotd-07-21",
+      "text": "In a setting you write, run, or play in, what weapon, spell, tactic, or technology is considered too dishonorable to use even when doing so might save lives?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-22": {
+      "id": "qotd-07-22",
+      "text": "In a setting you write, run, or play in, what society has dramatically changed its values without changing many of its institutions?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-23": {
+      "id": "qotd-07-23",
+      "text": "In a setting you write, run, or play in, what old alliance survives even though the threat that originally created it no longer exists?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-24": {
+      "id": "qotd-07-24",
+      "text": "In a setting you write, run, or play in, what two politically hostile cultures still share enough language, food, religion, ancestry, or history that separating them cleanly is impossible?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-25": {
+      "id": "qotd-07-25",
+      "text": "In a setting you write, run, or play in, what belief is considered patriotic even though plenty of people from that country quietly disagree with it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-26": {
+      "id": "qotd-07-26",
+      "text": "In a setting you write, run, or play in, what law is defended as necessary for national security but criticized as an excuse for state overreach?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-27": {
+      "id": "qotd-07-27",
+      "text": "In a setting you write, run, or play in, what territory is claimed by multiple groups that each have genuinely defensible historical arguments?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-28": {
+      "id": "qotd-07-28",
+      "text": "In a setting you write, run, or play in, what revolution succeeded at taking power but failed to create the society its supporters imagined?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-29": {
+      "id": "qotd-07-29",
+      "text": "Thinking about settings you write, run, or play in, what is the difference between making a fictional culture morally flawed and simply making it unpleasant to engage with?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "07-30": {
+      "id": "qotd-07-30",
+      "text": "International Friendship Day: In a setting you write, run, or play in, what friendship between peoples, nations, species, or factions would be unusual enough to carry political meaning?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "07-31": {
+      "id": "qotd-07-31",
+      "text": "In a setting you write, run, or play in, what political question would you genuinely struggle to take a side on if you lived there?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-01": {
+      "id": "qotd-08-01",
+      "text": "Swiss National Day: In a setting you write, run, or play in, what country holds together despite strong regional identities, languages, religions, or local traditions that could easily pull it apart?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "08-02": {
+      "id": "qotd-08-02",
+      "text": "In a setting you write, run, or play in, what famous city has a public reputation that people who actually live there consider completely inaccurate?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-03": {
+      "id": "qotd-08-03",
+      "text": "In a setting you write, run, or play in, what ruined place still matters emotionally to people who never personally knew it before its destruction?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-04": {
+      "id": "qotd-08-04",
+      "text": "In a setting you write, run, or play in, what species or intelligent people experience time, memory, or aging so differently that ordinary social institutions have to adapt around them?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-05": {
+      "id": "qotd-08-05",
+      "text": "In a setting you write, run, or play in, what historical monument means pride to one community and humiliation to another?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-06": {
+      "id": "qotd-08-06",
+      "text": "Thinking about settings you write, run, or play in, what makes an invented species feel genuinely different without reducing it to a single gimmick or personality trait?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-07": {
+      "id": "qotd-08-07",
+      "text": "In a setting you write, run, or play in, what place is geographically close to major population centers but culturally feels extremely remote?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-08": {
+      "id": "qotd-08-08",
+      "text": "In a setting you write, run, or play in, what location became famous because people believe something happened there even though historians doubt that it did?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-09": {
+      "id": "qotd-08-09",
+      "text": "In a setting you write, run, or play in, what city would be fascinating to visit but miserable to live in permanently?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-10": {
+      "id": "qotd-08-10",
+      "text": "In a setting you write, run, or play in, what supposedly dangerous or unpleasant place would actually be surprisingly comfortable to live in?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-11": {
+      "id": "qotd-08-11",
+      "text": "In a setting you write, run, or play in, what cultural distinction do outsiders constantly mistake for a biological or species difference?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-12": {
+      "id": "qotd-08-12",
+      "text": "International Youth Day: In a setting you write, run, or play in, what does the younger generation want from society that older generations consistently underestimate or misunderstand?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "08-13": {
+      "id": "qotd-08-13",
+      "text": "In a setting you write, run, or play in, what building or monument was intended to symbolize greatness but eventually became associated with failure?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-14": {
+      "id": "qotd-08-14",
+      "text": "In a setting you write, run, or play in, what historical capital, sacred city, homeland, or cultural center is currently controlled by people other than those who identify most strongly with it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-15": {
+      "id": "qotd-08-15",
+      "text": "Assumption Day / Ferragosto: In a setting you write, run, or play in, what religious holiday has also become a largely secular day of feasting, travel, rest, family gatherings, or public celebration?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "08-16": {
+      "id": "qotd-08-16",
+      "text": "In a setting you write, run, or play in, what intelligent species or group is legally recognized as equal but still treated as exotic, suspicious, or fundamentally foreign?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-17": {
+      "id": "qotd-08-17",
+      "text": "Thinking about settings you write, run, or play in, what location became memorable because of what characters did there rather than because it had extensive lore beforehand?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-18": {
+      "id": "qotd-08-18",
+      "text": "In a setting you write, run, or play in, what city neighborhood has a reputation that the people living there think is completely unfair?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-19": {
+      "id": "qotd-08-19",
+      "text": "In a setting you write, run, or play in, what local identity matters far more to residents than the broader national identity outsiders assume they care about?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-20": {
+      "id": "qotd-08-20",
+      "text": "In a setting you write, run, or play in, what place has changed hands so many times that several cultures can reasonably claim it as part of their heritage?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-21": {
+      "id": "qotd-08-21",
+      "text": "In a setting you write, run, or play in, what nonhuman people are constantly interpreted through assumptions that do not really fit them?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-22": {
+      "id": "qotd-08-22",
+      "text": "In a setting you write, run, or play in, what group is considered indigenous, native, or original even though the deeper history is more complicated?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-23": {
+      "id": "qotd-08-23",
+      "text": "In a setting you write, run, or play in, what extinct or vanished people have become romanticized by cultures that once mistreated them?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-24": {
+      "id": "qotd-08-24",
+      "text": "In a setting you write, run, or play in, what geographical feature shaped political borders in a way that culture and ethnicity stubbornly refuse to follow?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-25": {
+      "id": "qotd-08-25",
+      "text": "In a setting you write, run, or play in, what place immediately feels culturally different the moment someone crosses into it even without a visible border?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-26": {
+      "id": "qotd-08-26",
+      "text": "Thinking about settings you write, run, or play in, when does inventing another nation, species, religion, or faction genuinely add something instead of simply making the world busier?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-27": {
+      "id": "qotd-08-27",
+      "text": "In a setting you write, run, or play in, what city or region reinvented itself so aggressively that older residents barely recognize what it has become?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-28": {
+      "id": "qotd-08-28",
+      "text": "In a setting you write, run, or play in, what remote place has enormous cultural influence despite possessing little political or economic power?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-29": {
+      "id": "qotd-08-29",
+      "text": "In a setting you write, run, or play in, what supposedly cosmopolitan place is much less tolerant of outsiders than its reputation suggests?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-30": {
+      "id": "qotd-08-30",
+      "text": "In a setting you write, run, or play in, what region is stereotyped as backward even though it handles at least one important issue better than wealthier or more prestigious places?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "08-31": {
+      "id": "qotd-08-31",
+      "text": "Malaysia’s Independence Day: In a setting you write, run, or play in, what country gained independence from outside rule only to discover that deciding what the new nation should become was a second struggle of its own?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "09-01": {
+      "id": "qotd-09-01",
+      "text": "In a setting you write, run, or play in, what historical source would completely reshape current scholarship if it were rediscovered?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-02": {
+      "id": "qotd-09-02",
+      "text": "In a setting you write, run, or play in, what part of childhood education teaches loyalty to society more than it teaches practical knowledge?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-03": {
+      "id": "qotd-09-03",
+      "text": "In a setting you write, run, or play in, what fact do ordinary people understand through lived experience that scholars repeatedly get wrong?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-04": {
+      "id": "qotd-09-04",
+      "text": "Thinking about settings you write, run, or play in, how much fictional history needs to exist before additional dates, rulers, and wars stop adding meaningful depth?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-05": {
+      "id": "qotd-09-05",
+      "text": "In a setting you write, run, or play in, what profession passes down crucial knowledge through apprenticeship, oral teaching, or family tradition instead of books?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-06": {
+      "id": "qotd-09-06",
+      "text": "In a setting you write, run, or play in, what historical era is constantly used as a political comparison even though the comparison is usually terrible?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-07": {
+      "id": "qotd-09-07",
+      "text": "In a setting you write, run, or play in, what school, university, monastery, guild, or academy has produced enough influential people to shape society far beyond education?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-08": {
+      "id": "qotd-09-08",
+      "text": "In a setting you write, run, or play in, what subject is considered inappropriate or dangerous for children to learn?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-09": {
+      "id": "qotd-09-09",
+      "text": "In a setting you write, run, or play in, what belief taught to children becomes much more complicated once they become adults?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-10": {
+      "id": "qotd-09-10",
+      "text": "In a setting you write, run, or play in, what form of literacy or education matters more socially than simply being able to read and write?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-11": {
+      "id": "qotd-09-11",
+      "text": "In a setting you write, run, or play in, what historical mystery would scholars love to solve but politicians would prefer remain unresolved?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-12": {
+      "id": "qotd-09-12",
+      "text": "In a setting you write, run, or play in, what valuable skill is disappearing because society no longer values the people who know how to perform it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-13": {
+      "id": "qotd-09-13",
+      "text": "Thinking about settings you write, run, or play in, what kind of lore is more rewarding when discovered through investigation rather than given to participants upfront?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-14": {
+      "id": "qotd-09-14",
+      "text": "In a setting you write, run, or play in, what profession requires people to learn a version of history different from the one taught to ordinary citizens?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-15": {
+      "id": "qotd-09-15",
+      "text": "In a setting you write, run, or play in, what cultural tradition is preserved almost entirely through memory, performance, or ritual rather than written records?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-16": {
+      "id": "qotd-09-16",
+      "text": "Mexican Independence Day: In a setting you write, run, or play in, what famous uprising is popularly remembered through one dramatic moment even though the actual struggle lasted much longer?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "09-17": {
+      "id": "qotd-09-17",
+      "text": "In a setting you write, run, or play in, what historical figure is remembered more accurately by folk songs, jokes, family stories, or oral tradition than by official monuments?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-18": {
+      "id": "qotd-09-18",
+      "text": "In a setting you write, run, or play in, what educational institution has a prestigious reputation that its actual students would strongly dispute?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-19": {
+      "id": "qotd-09-19",
+      "text": "In a setting you write, run, or play in, what historical event was renamed because society’s interpretation of it changed?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-20": {
+      "id": "qotd-09-20",
+      "text": "In a setting you write, run, or play in, what old intellectual debate has suddenly become politically relevant again?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-21": {
+      "id": "qotd-09-21",
+      "text": "International Day of Peace: In a setting you write, run, or play in, what peace exists because former enemies genuinely reconciled, and what peace exists only because everyone is afraid to restart the war?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "09-22": {
+      "id": "qotd-09-22",
+      "text": "In a setting you write, run, or play in, what part of a country’s history is emphasized so heavily that other equally important periods are almost forgotten?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-23": {
+      "id": "qotd-09-23",
+      "text": "In a setting you write, run, or play in, what source of knowledge is considered unreliable by scholars but trusted by ordinary people?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-24": {
+      "id": "qotd-09-24",
+      "text": "Heritage Day in South Africa: In a setting you write, run, or play in, how does a diverse society celebrate cultural heritage without reducing its many peoples to costumes, food, and stereotypes?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "09-25": {
+      "id": "qotd-09-25",
+      "text": "In a setting you write, run, or play in, what old political slogan, song, or symbol still has enough emotional power to provoke people generations later?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-26": {
+      "id": "qotd-09-26",
+      "text": "Thinking about settings you write, run, or play in, what historical mystery should probably never receive an official answer?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-27": {
+      "id": "qotd-09-27",
+      "text": "In a setting you write, run, or play in, what commonly accepted historical timeline contains an inconsistency scholars cannot explain?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-28": {
+      "id": "qotd-09-28",
+      "text": "In a setting you write, run, or play in, what past event is repeatedly used to justify modern policies that have little to do with the original event?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-29": {
+      "id": "qotd-09-29",
+      "text": "In a setting you write, run, or play in, what society is currently rewriting how it teaches its own history?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "09-30": {
+      "id": "qotd-09-30",
+      "text": "If you could recover one lost archive, library, recording, memory, or historical account from a setting you write, run, or play in, what would you choose?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-01": {
+      "id": "qotd-10-01",
+      "text": "National Day of China: In a setting you write, run, or play in, what massive public celebration is designed to project national unity even though the country contains major internal disagreements?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "10-02": {
+      "id": "qotd-10-02",
+      "text": "In a setting you write, run, or play in, what scientific, magical, or philosophical question has become impossible to separate from politics?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-03": {
+      "id": "qotd-10-03",
+      "text": "German Unity Day: In a setting you write, run, or play in, what society was reunited after a long political division, and what differences persisted after the border disappeared?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "10-04": {
+      "id": "qotd-10-04",
+      "text": "In a setting you write, run, or play in, what ordinary job gives someone unusual access to the private lives of powerful people?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-05": {
+      "id": "qotd-10-05",
+      "text": "In a setting you write, run, or play in, what valuable resource is plentiful enough that outsiders assume it is unimportant but locals understand how much depends on it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-06": {
+      "id": "qotd-10-06",
+      "text": "In a setting you write, run, or play in, what supposedly neutral tradition quietly favors one culture, religion, class, or species over others?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-07": {
+      "id": "qotd-10-07",
+      "text": "In a setting you write, run, or play in, what political reform failed because the people implementing it misunderstood the problem they were trying to solve?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-08": {
+      "id": "qotd-10-08",
+      "text": "In a setting you write, run, or play in, what concept of honor makes perfect sense inside one culture and looks completely irrational from outside it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-09": {
+      "id": "qotd-10-09",
+      "text": "In a setting you write, run, or play in, what institution deals with problems so unpleasant that ordinary people prefer not to know how it actually operates?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-10": {
+      "id": "qotd-10-10",
+      "text": "Thinking about settings you write, run, or play in, what makes a fictional ideology feel like a genuine worldview rather than an excuse for a faction to exist?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-11": {
+      "id": "qotd-10-11",
+      "text": "In a setting you write, run, or play in, what object would an experienced person refuse to touch even though it appears completely harmless?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-12": {
+      "id": "qotd-10-12",
+      "text": "In a setting you write, run, or play in, what historical leader genuinely improved society while also doing things later generations find difficult to excuse?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-13": {
+      "id": "qotd-10-13",
+      "text": "In a setting you write, run, or play in, what creature, species, or people are dangerous mainly because others consistently misunderstand their behavior?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-14": {
+      "id": "qotd-10-14",
+      "text": "In a setting you write, run, or play in, what feared enemy is exactly as dangerous as people say and does not need a secret sympathetic explanation?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-15": {
+      "id": "qotd-10-15",
+      "text": "In a setting you write, run, or play in, what phenomenon once seemed supernatural but has become understood well enough that people no longer think of it that way?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-16": {
+      "id": "qotd-10-16",
+      "text": "In a setting you write, run, or play in, what widely dismissed superstition is actually completely correct?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-17": {
+      "id": "qotd-10-17",
+      "text": "In a setting you write, run, or play in, what supposedly haunted, cursed, or forbidden place has an explanation more disturbing than the supernatural rumors?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-18": {
+      "id": "qotd-10-18",
+      "text": "In a setting you write, run, or play in, what form of knowledge changes someone merely by being learned, even if they never act on it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-19": {
+      "id": "qotd-10-19",
+      "text": "Thinking about settings you write, run, or play in, when does explaining a mysterious creature, force, or phenomenon make it more interesting, and when does explanation ruin it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-20": {
+      "id": "qotd-10-20",
+      "text": "In a setting you write, run, or play in, what ritual exists specifically because people are afraid of what might happen if nobody performs it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-21": {
+      "id": "qotd-10-21",
+      "text": "In a setting you write, run, or play in, what intelligent being is considered a legal person somewhere and property, vermin, or a monster somewhere else?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-22": {
+      "id": "qotd-10-22",
+      "text": "In a setting you write, run, or play in, what secret would cause widespread panic if ordinary people learned it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-23": {
+      "id": "qotd-10-23",
+      "text": "In a setting you write, run, or play in, what truth is kept hidden because revealing it would genuinely make an existing danger worse?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-24": {
+      "id": "qotd-10-24",
+      "text": "In a setting you write, run, or play in, what form of horror could occur entirely through ordinary people, institutions, or social systems without any supernatural involvement?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-25": {
+      "id": "qotd-10-25",
+      "text": "In a setting you write, run, or play in, what magical or technological object has become so mundane that people barely think about its disturbing implications?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-26": {
+      "id": "qotd-10-26",
+      "text": "In a setting you write, run, or play in, what dangerous phenomenon has somehow become a tourist attraction?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-27": {
+      "id": "qotd-10-27",
+      "text": "In a setting you write, run, or play in, what scary folk story is told to children to enforce a rule that originally existed for practical reasons?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-28": {
+      "id": "qotd-10-28",
+      "text": "In a setting you write, run, or play in, what place is perfectly normal by day but avoided after dark?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-29": {
+      "id": "qotd-10-29",
+      "text": "In a setting you write, run, or play in, what profession benefits financially or politically from people remaining afraid of a particular danger?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-30": {
+      "id": "qotd-10-30",
+      "text": "Thinking about settings you write, run, or play in, what mystery or horror should remain completely unexplained even if the rest of the setting is heavily documented?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "10-31": {
+      "id": "qotd-10-31",
+      "text": "Halloween: In a setting you write, run, or play in, what festival, night, or tradition lets people play with death, disguise, fear, monsters, or the supernatural—and what happens when something stops pretending?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "11-01": {
+      "id": "qotd-11-01",
+      "text": "All Saints’ Day / Día de Muertos observances: In a setting you write, run, or play in, how are revered ancestors, saints, heroes, or beloved dead invited back into ordinary life through ritual, memory, food, or celebration?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "11-02": {
+      "id": "qotd-11-02",
+      "text": "All Souls’ Day / Día de Muertos: In a setting you write, run, or play in, what does a family do to keep a dead person from becoming forgotten, restless, or culturally erased?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "11-03": {
+      "id": "qotd-11-03",
+      "text": "In a setting you write, run, or play in, what historical injustice has been acknowledged symbolically but never meaningfully repaired?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-04": {
+      "id": "qotd-11-04",
+      "text": "In a setting you write, run, or play in, what prestigious family, dynasty, or institution is living largely on achievements accomplished generations ago?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-05": {
+      "id": "qotd-11-05",
+      "text": "Guy Fawkes Night: In a setting you write, run, or play in, what failed conspiracy, assassination, coup, or rebellion became more culturally famous than many plots that actually succeeded?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "11-06": {
+      "id": "qotd-11-06",
+      "text": "In a setting you write, run, or play in, what group is constantly told to “move on” from a historical wrong that still materially affects them?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-07": {
+      "id": "qotd-11-07",
+      "text": "In a setting you write, run, or play in, what inheritance carries more responsibility than privilege?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-08": {
+      "id": "qotd-11-08",
+      "text": "Diwali: In a setting you write, run, or play in, what festival of light celebrates the defeat of darkness, the return of prosperity, spiritual renewal, family, or a sacred story—and how do different communities give the celebration different meanings?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "11-09": {
+      "id": "qotd-11-09",
+      "text": "In a setting you write, run, or play in, what tradition deserves to survive even though its original purpose no longer exists?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-10": {
+      "id": "qotd-11-10",
+      "text": "In a setting you write, run, or play in, what historical person is honored publicly despite modern people knowing they committed serious wrongs?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-11": {
+      "id": "qotd-11-11",
+      "text": "Armistice / Remembrance Day: In a setting you write, run, or play in, how does a society remember those who died in war without automatically glorifying the war itself?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "11-12": {
+      "id": "qotd-11-12",
+      "text": "Thinking about settings you write, run, or play in, what makes historical depth feel meaningful instead of like a timeline padded with names and dates?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-13": {
+      "id": "qotd-11-13",
+      "text": "In a setting you write, run, or play in, what old cultural wound is invisible to outsiders but immediately recognizable to locals?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-14": {
+      "id": "qotd-11-14",
+      "text": "In a setting you write, run, or play in, what inherited object, title, name, debt, or responsibility has caused generations of problems?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-15": {
+      "id": "qotd-11-15",
+      "text": "In a setting you write, run, or play in, what does forgiveness mean when everyone directly responsible for an old injustice is already dead?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-16": {
+      "id": "qotd-11-16",
+      "text": "In a setting you write, run, or play in, what reconciliation effort, apology, reparations program, or peace process created new arguments instead of ending old ones?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-17": {
+      "id": "qotd-11-17",
+      "text": "In a setting you write, run, or play in, what version of history is preserved mainly because admitting the truth would threaten a modern institution’s legitimacy?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-18": {
+      "id": "qotd-11-18",
+      "text": "In a setting you write, run, or play in, what ancient grievance still shapes who people marry, trade with, vote for, worship beside, or trust?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-19": {
+      "id": "qotd-11-19",
+      "text": "In a setting you write, run, or play in, what family secret would matter far beyond the family if it became public?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-20": {
+      "id": "qotd-11-20",
+      "text": "World Children’s Day: In a setting you write, run, or play in, what rights does society claim every child deserves, and which children are routinely excluded from that promise?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "11-21": {
+      "id": "qotd-11-21",
+      "text": "In a setting you write, run, or play in, what community has turned surviving hardship into a point of pride even though that pride sometimes makes asking for help more difficult?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-22": {
+      "id": "qotd-11-22",
+      "text": "In a setting you write, run, or play in, what institution is visibly declining while powerful people insist civilization cannot survive without it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-23": {
+      "id": "qotd-11-23",
+      "text": "In a setting you write, run, or play in, what monument, holiday, institution, or historical site has become the center of a fight over how the past should be remembered?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-24": {
+      "id": "qotd-11-24",
+      "text": "In a setting you write, run, or play in, what historical figure was condemned during their lifetime but is widely admired now?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-25": {
+      "id": "qotd-11-25",
+      "text": "In a setting you write, run, or play in, what culture treats remembering the past as a moral responsibility rather than simply an academic concern?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-26": {
+      "id": "qotd-11-26",
+      "text": "In a setting you write, run, or play in, what culture deliberately chooses not to preserve certain painful parts of its history?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-27": {
+      "id": "qotd-11-27",
+      "text": "Thinking about settings you write, run, or play in, when does giving a culture a long history actually change how its people behave in the present?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-28": {
+      "id": "qotd-11-28",
+      "text": "In a setting you write, run, or play in, what publicly generous institution or tradition also functions as a way to buy loyalty, prestige, or influence?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-29": {
+      "id": "qotd-11-29",
+      "text": "In a setting you write, run, or play in, what historical argument has continued for so long that the argument itself has become part of cultural identity?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "11-30": {
+      "id": "qotd-11-30",
+      "text": "If you could ask one dead historical figure from a setting you write, run, or play in a single question and force an honest answer, who would you choose and what would you ask?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-01": {
+      "id": "qotd-12-01",
+      "text": "In a setting you write, run, or play in, what social problem has actually been solved better than our world has managed—and what new problem did the solution create?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-02": {
+      "id": "qotd-12-02",
+      "text": "In a setting you write, run, or play in, what ordinary fact of life there would sound completely absurd to someone from our world?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-03": {
+      "id": "qotd-12-03",
+      "text": "Thinking about settings you write, run, or play in, what aspect of a world becomes more interesting when different creators, players, or characters are allowed to interpret it differently?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-04": {
+      "id": "qotd-12-04",
+      "text": "In a setting you write, run, or play in, what kind of being forces society to reconsider what consciousness, citizenship, or personhood means?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-05": {
+      "id": "qotd-12-05",
+      "text": "In a setting you write, run, or play in, what apparently utopian feature has an uncomfortable downside?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-06": {
+      "id": "qotd-12-06",
+      "text": "St. Nicholas Day: In a setting you write, run, or play in, what saint, spirit, folk hero, deity, or legendary figure became associated with secretly rewarding generosity or punishing selfishness?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "12-07": {
+      "id": "qotd-12-07",
+      "text": "In a setting you write, run, or play in, what supposedly dystopian institution makes much more sense once someone understands why it was originally created?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-08": {
+      "id": "qotd-12-08",
+      "text": "In a setting you write, run, or play in, what moral issue exists there that has no close equivalent in our world?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-09": {
+      "id": "qotd-12-09",
+      "text": "In a setting you write, run, or play in, what practice would you personally oppose even if most people living there considered it completely normal?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-10": {
+      "id": "qotd-12-10",
+      "text": "In a setting you write, run, or play in, what practice initially seems immoral but becomes much harder to condemn once its context is understood?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-11": {
+      "id": "qotd-12-11",
+      "text": "In a setting you write, run, or play in, what assumption do outsiders almost always make that locals immediately recognize as wrong?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-12": {
+      "id": "qotd-12-12",
+      "text": "In a setting you write, run, or play in, what institution is closest to accomplishing the seemingly impossible goal it was created for?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-13": {
+      "id": "qotd-12-13",
+      "text": "St. Lucia’s Day: In a setting you write, run, or play in, what winter tradition uses light, candles, fire, stars, or another symbol to push back against darkness, fear, or despair?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "12-14": {
+      "id": "qotd-12-14",
+      "text": "Thinking about settings you write, run, or play in, what worldbuilding choice tells you immediately that the creator thought seriously about the consequences of the setting’s premise?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-15": {
+      "id": "qotd-12-15",
+      "text": "In a setting you write, run, or play in, what magical, technological, religious, or political development is making an old moral framework obsolete?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-16": {
+      "id": "qotd-12-16",
+      "text": "In a setting you write, run, or play in, what social issue would people there find bafflingly easy to solve compared with us?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-17": {
+      "id": "qotd-12-17",
+      "text": "In a setting you write, run, or play in, what social issue would be much harder there than in our world because of some feature of the setting?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-18": {
+      "id": "qotd-12-18",
+      "text": "In a setting you write, run, or play in, what historical event would ordinary people be shocked to learn was largely caused by accident, misunderstanding, or incompetence?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-19": {
+      "id": "qotd-12-19",
+      "text": "In a setting you write, run, or play in, what part of society functions surprisingly well despite looking dysfunctional from the outside?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-20": {
+      "id": "qotd-12-20",
+      "text": "In a setting you write, run, or play in, what system appears fair in theory but consistently produces unfair outcomes?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-21": {
+      "id": "qotd-12-21",
+      "text": "In a setting you write, run, or play in, what piece of lore has fascinating consequences that the setting itself has barely explored?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-22": {
+      "id": "qotd-12-22",
+      "text": "Thinking about settings you write, run, or play in, what is one worldbuilding question you think creators should ask themselves more often?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-23": {
+      "id": "qotd-12-23",
+      "text": "In a setting you write, run, or play in, what major problem would remain difficult even if the most powerful magic or technology available were applied to it?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-24": {
+      "id": "qotd-12-24",
+      "text": "Christmas Eve: In a setting you write, run, or play in, what tradition belongs specifically to the night before a major religious or cultural celebration, and why is the anticipation as important as the celebration itself?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "12-25": {
+      "id": "qotd-12-25",
+      "text": "Christmas Day: In a setting you write, run, or play in, what midwinter holiday fills a role similar to Christmas as a major religious, family, cultural, or commercial event—and what does it mean to people who do not share its religion?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "12-26": {
+      "id": "qotd-12-26",
+      "text": "Boxing Day / St. Stephen’s Day: In a setting you write, run, or play in, what custom turns the day after a major celebration toward charity, workers, servants, visiting, sport, or people who were overlooked during the feast itself?",
+      "category": "worldbuilding",
+      "priority": true
+    },
+    "12-27": {
+      "id": "qotd-12-27",
+      "text": "In a setting you write, run, or play in, what major institution would collapse fastest if ordinary people simply stopped believing in its legitimacy?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-28": {
+      "id": "qotd-12-28",
+      "text": "In a setting you write, run, or play in, what question about the nature of reality has an answer known only to beings ordinary people cannot reliably communicate with?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-29": {
+      "id": "qotd-12-29",
+      "text": "Thinking about settings you write, run, or play in, what single detail makes one fictional world feel more alive to you than another?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-30": {
+      "id": "qotd-12-30",
+      "text": "In a setting you write, run, or play in, what unresolved issue is most likely to define the next generation?",
+      "category": "worldbuilding",
+      "priority": false
+    },
+    "12-31": {
+      "id": "qotd-12-31",
+      "text": "New Year’s Eve: Looking back on a setting you wrote, ran, or played in this year, what event, revelation, character decision, or piece of lore most changed the way you understood its world?",
+      "category": "worldbuilding",
+      "priority": true
+    }
+  }
+}

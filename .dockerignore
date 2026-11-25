@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.git
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+exports
+publication_state
+amity_engagement/state/*.json
+amity_engagement/state/*.tmp
+*.zip
+
+publication/rosehaven_publication_full_from_live_policies.json
+publication/rosehaven_publication_publish_order.txt

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "guild_id": "123456789012345678",
+  "settings": {
+    "message_character_limit": 1900,
+    "message_delay_seconds": 3
+  },
+  "assets": {
+    "red_banner": "https://example.com/rosehaven-banner.png",
+    "red_divider": "https://example.com/rosehaven-divider.png"
+  },
+  "external_links": {
+    "ban_appeal_form": "https://example.com/ban-appeal"
+  },
+  "manual_links": ["yagpdb_roleplay_post"],
+  "destinations": {
+    "policies": {
+      "type": "channel",
+      "channel_id": "234567890123456789"
+    },
+    "roleplay_rules": {
+      "type": "forum",
+      "forum_id": "345678901234567890",
+      "create_thread": {
+        "name": "Roleplay Rules and Guide",
+        "pin": true,
+        "tag_ids": []
+      }
+    },
+    "server_info": {
+      "type": "channel",
+      "channel_id": "456789012345678901"
+    }
+  },
+  "resources": [
+    {
+      "id": "moderation-tiers",
+      "title": "Moderation Tiers and Forgiveness",
+      "destination": "policies",
+      "audience": "public",
+      "make_index": true,
+      "index_title": "# > :rhredrose: ***__`INDEX`__***",
+      "blocks": [
+        {
+          "type": "title",
+          "id": "title",
+          "text": "# > :rhredrose: ***__[𝙈𝙤𝙙𝙚𝙧𝙖𝙩𝙞𝙤𝙣 𝙏𝙞𝙚𝙧𝙨]({{asset:red_banner}})__*** :rhredrose:"
+        },
+        {
+          "type": "image",
+          "id": "banner",
+          "asset": "red_banner"
+        },
+        {
+          "type": "heading",
+          "id": "tier-zero",
+          "text": "## > :rhredrose: ***__`TIER 0 — CORRECTION`__***",
+          "index_label": "TIER 0 — CORRECTION"
+        },
+        {
+          "type": "body",
+          "id": "tier-zero-body",
+          "text": "Put the exact original Discord Markdown for this section here.\n\nUse two newlines to delimit paragraphs. The bot moves a whole paragraph to the next message if needed."
+        },
+        {
+          "type": "divider",
+          "id": "divider-one",
+          "asset": "red_divider"
+        },
+        {
+          "type": "heading",
+          "id": "tier-one",
+          "text": "## > :rhredrose: ***__`TIER 1 — NON-BANNABLE MISCONDUCT`__***",
+          "index_label": "TIER 1 — NON-BANNABLE MISCONDUCT"
+        },
+        {
+          "type": "body",
+          "id": "tier-one-body",
+          "text": "A canonical reference to the first section: [Tier 0]({{url:moderation-tiers.tier-zero}})."
+        }
+      ],
+      "footer": [
+        {
+          "id": "return-to-index",
+          "type": "text",
+          "text": "[Back to this document's index]({{url:moderation-tiers.index}})\n\n***Banner art and dividers credited to their original artists.***"
+        }
+      ]
+    },
+    {
+      "id": "roleplay-rules",
+      "title": "Roleplay Rules and Guide",
+      "destination": "roleplay_rules",
+      "audience": "public",
+      "make_index": true,
+      "blocks": [
+        {
+          "type": "title",
+          "id": "title",
+          "text": "# > :rhredrose: ***__`ROLEPLAY RULES`__***"
+        },
+        {
+          "type": "heading",
+          "id": "overview",
+          "index_label": "OVERVIEW",
+          "text": "## > :rhredrose: ***__`OVERVIEW`__***"
+        },
+        {
+          "type": "body",
+          "id": "overview-body",
+          "text": "Place the original policy wording here, without changing its Discord Markdown."
+        },
+        {
+          "type": "pause",
+          "id": "yagpdb-checkpoint",
+          "message": "Run the relevant YAGPDB command in the roleplay channel. Then register its message URL with /publish_bind key:yagpdb_roleplay_post and resume this job.",
+          "binds": ["yagpdb_roleplay_post"]
+        },
+        {
+          "type": "body",
+          "id": "post-yagpdb-body",
+          "text": "[Open the message created by YAGPDB]({{manual:yagpdb_roleplay_post}})."
+        }
+      ],
+      "footer": [
+        {
+          "id": "return-to-index",
+          "type": "text",
+          "text": "[Roleplay rules index]({{url:roleplay-rules.index}})"
+        }
+      ]
+    }
+  ],
+  "master_index": {
+    "destination": "server_info",
+    "title": "# > :rhredrose: ***__`SERVER DOCUMENTATION DIRECTORY`__***",
+    "include_staff": false
+  }
+}

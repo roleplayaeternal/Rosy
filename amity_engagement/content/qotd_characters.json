@@ -1,0 +1,1469 @@
+{
+  "_meta": {
+    "title": "365 Questions of the Day for Character Writers and Roleplayers",
+    "category": "character",
+    "source": "Approved conversation content; wording preserved."
+  },
+  "prompts": {
+    "01-01": {
+      "id": "character-qotd-01-01",
+      "text": "How would your character handle being stranded somewhere during a snowstorm?"
+    },
+    "01-02": {
+      "id": "character-qotd-01-02",
+      "text": "Which of your characters is best equipped to survive a brutal winter, and which is the least prepared?"
+    },
+    "01-03": {
+      "id": "character-qotd-01-03",
+      "text": "What does the first snowfall remind your character of?"
+    },
+    "01-04": {
+      "id": "character-qotd-01-04",
+      "text": "How does your character behave when they have to share limited food with other people?"
+    },
+    "01-05": {
+      "id": "character-qotd-01-05",
+      "text": "What would your character wear in winter if practicality and cost were not concerns?"
+    },
+    "01-06": {
+      "id": "character-qotd-01-06",
+      "text": "Does your character enjoy cold weather, tolerate it, or hate every second of it?"
+    },
+    "01-07": {
+      "id": "character-qotd-01-07",
+      "text": "Could your character start a fire without proper tools?"
+    },
+    "01-08": {
+      "id": "character-qotd-01-08",
+      "text": "Who would your character trust to keep them alive in the wilderness?"
+    },
+    "01-09": {
+      "id": "character-qotd-01-09",
+      "text": "How does cold and exhaustion affect your character’s patience?"
+    },
+    "01-10": {
+      "id": "character-qotd-01-10",
+      "text": "What is your character’s warmest memory of winter?"
+    },
+    "01-11": {
+      "id": "character-qotd-01-11",
+      "text": "Would your character give their coat to someone who needed it more?"
+    },
+    "01-12": {
+      "id": "character-qotd-01-12",
+      "text": "How well does your character sleep when they know the temperature may become dangerous overnight?"
+    },
+    "01-13": {
+      "id": "character-qotd-01-13",
+      "text": "What winter activity would your character be surprisingly good at?"
+    },
+    "01-14": {
+      "id": "character-qotd-01-14",
+      "text": "What winter activity would your character refuse to try?"
+    },
+    "01-15": {
+      "id": "character-qotd-01-15",
+      "text": "How does your character handle being trapped indoors with someone they dislike?"
+    },
+    "01-16": {
+      "id": "character-qotd-01-16",
+      "text": "What would your character consider essential for a long winter journey?"
+    },
+    "01-17": {
+      "id": "character-qotd-01-17",
+      "text": "Would your character cross a frozen lake or take a much longer route around it?"
+    },
+    "01-18": {
+      "id": "character-qotd-01-18",
+      "text": "How does your character react when they realize they can no longer feel their hands?"
+    },
+    "01-19": {
+      "id": "character-qotd-01-19",
+      "text": "Who would your character most want beside them during a winter emergency?"
+    },
+    "01-20": {
+      "id": "character-qotd-01-20",
+      "text": "How does your character respond when someone else panics during a survival situation?"
+    },
+    "01-21": {
+      "id": "character-qotd-01-21",
+      "text": "What food does your character crave when they are cold?"
+    },
+    "01-22": {
+      "id": "character-qotd-01-22",
+      "text": "Would your character recognize the warning signs of frostbite or hypothermia?"
+    },
+    "01-23": {
+      "id": "character-qotd-01-23",
+      "text": "What valued possession would your character burn if it were their only source of warmth?"
+    },
+    "01-24": {
+      "id": "character-qotd-01-24",
+      "text": "How does your character feel when looking across a quiet, snow-covered landscape?"
+    },
+    "01-25": {
+      "id": "character-qotd-01-25",
+      "text": "What mistake would your character be most likely to make during a winter expedition?"
+    },
+    "01-26": {
+      "id": "character-qotd-01-26",
+      "text": "Has your character ever experienced a winter they thought they might not survive?"
+    },
+    "01-27": {
+      "id": "character-qotd-01-27",
+      "text": "How does your character react when warmth hurts after they have been cold for too long?"
+    },
+    "01-28": {
+      "id": "character-qotd-01-28",
+      "text": "Would your character travel through a blizzard to help someone?"
+    },
+    "01-29": {
+      "id": "character-qotd-01-29",
+      "text": "What does your character do to keep other people’s spirits up during a long period of isolation?"
+    },
+    "01-30": {
+      "id": "character-qotd-01-30",
+      "text": "What promise did your character make during a difficult winter?"
+    },
+    "01-31": {
+      "id": "character-qotd-01-31",
+      "text": "What gives your character hope when their situation feels as bleak as midwinter?"
+    },
+    "02-01": {
+      "id": "character-qotd-02-01",
+      "text": "What does love mean to your character?"
+    },
+    "02-02": {
+      "id": "character-qotd-02-02",
+      "text": "How does your character realize they are attracted to someone?"
+    },
+    "02-03": {
+      "id": "character-qotd-02-03",
+      "text": "Is your character comfortable admitting romantic feelings?"
+    },
+    "02-04": {
+      "id": "character-qotd-02-04",
+      "text": "What quality is your character most likely to fall in love with?"
+    },
+    "02-05": {
+      "id": "character-qotd-02-05",
+      "text": "What romantic gesture would deeply move your character?"
+    },
+    "02-06": {
+      "id": "character-qotd-02-06",
+      "text": "What romantic gesture would make your character uncomfortable?"
+    },
+    "02-07": {
+      "id": "character-qotd-02-07",
+      "text": "How does your character behave around someone they have a crush on?"
+    },
+    "02-08": {
+      "id": "character-qotd-02-08",
+      "text": "Does your character believe that everyone has one ideal partner?"
+    },
+    "02-09": {
+      "id": "character-qotd-02-09",
+      "text": "What would make your character stop pursuing someone they loved?"
+    },
+    "02-10": {
+      "id": "character-qotd-02-10",
+      "text": "How does your character react to romantic rejection?"
+    },
+    "02-11": {
+      "id": "character-qotd-02-11",
+      "text": "What does jealousy look like for your character?"
+    },
+    "02-12": {
+      "id": "character-qotd-02-12",
+      "text": "What insecurity becomes most obvious when your character is in a relationship?"
+    },
+    "02-13": {
+      "id": "character-qotd-02-13",
+      "text": "Would your character confess their feelings first or wait for the other person to do it?"
+    },
+    "02-14": {
+      "id": "character-qotd-02-14",
+      "text": "What does your character need most from a romantic partner?"
+    },
+    "02-15": {
+      "id": "character-qotd-02-15",
+      "text": "What does your character struggle to give in a relationship?"
+    },
+    "02-16": {
+      "id": "character-qotd-02-16",
+      "text": "How does your character show affection without using words?"
+    },
+    "02-17": {
+      "id": "character-qotd-02-17",
+      "text": "What kind of date would your character genuinely enjoy?"
+    },
+    "02-18": {
+      "id": "character-qotd-02-18",
+      "text": "Has your character ever mistaken admiration, loyalty, or obsession for love?"
+    },
+    "02-19": {
+      "id": "character-qotd-02-19",
+      "text": "Would your character choose love over duty?"
+    },
+    "02-20": {
+      "id": "character-qotd-02-20",
+      "text": "What would make your character stay and work through a difficult relationship?"
+    },
+    "02-21": {
+      "id": "character-qotd-02-21",
+      "text": "What would make your character end a difficult relationship even if they still loved the other person?"
+    },
+    "02-22": {
+      "id": "character-qotd-02-22",
+      "text": "How does your character feel about public displays of affection?"
+    },
+    "02-23": {
+      "id": "character-qotd-02-23",
+      "text": "What is your character’s greatest fear about romantic intimacy?"
+    },
+    "02-24": {
+      "id": "character-qotd-02-24",
+      "text": "How does your character act after a painful breakup?"
+    },
+    "02-25": {
+      "id": "character-qotd-02-25",
+      "text": "Could your character remain friends with a former partner?"
+    },
+    "02-26": {
+      "id": "character-qotd-02-26",
+      "text": "What would your character consider an unforgivable romantic betrayal?"
+    },
+    "02-27": {
+      "id": "character-qotd-02-27",
+      "text": "Who taught your character what love was supposed to look like?"
+    },
+    "02-28": {
+      "id": "character-qotd-02-28",
+      "text": "What has your character misunderstood about love?"
+    },
+    "03-01": {
+      "id": "character-qotd-03-01",
+      "text": "What belief does your character need to outgrow?"
+    },
+    "03-02": {
+      "id": "character-qotd-03-02",
+      "text": "Which of your character’s flaws once helped them survive?"
+    },
+    "03-03": {
+      "id": "character-qotd-03-03",
+      "text": "What lesson does your character understand intellectually but still resist emotionally?"
+    },
+    "03-04": {
+      "id": "character-qotd-03-04",
+      "text": "Who was your character before the events of their current story changed them?"
+    },
+    "03-05": {
+      "id": "character-qotd-03-05",
+      "text": "What kind of person does your character want to become?"
+    },
+    "03-06": {
+      "id": "character-qotd-03-06",
+      "text": "What kind of person is your character becoming instead?"
+    },
+    "03-07": {
+      "id": "character-qotd-03-07",
+      "text": "What part of your character’s identity was chosen for them?"
+    },
+    "03-08": {
+      "id": "character-qotd-03-08",
+      "text": "What part of your character’s identity did they choose for themselves?"
+    },
+    "03-09": {
+      "id": "character-qotd-03-09",
+      "text": "What could make your character question their faith?"
+    },
+    "03-10": {
+      "id": "character-qotd-03-10",
+      "text": "What could bring your character back to a faith they had abandoned?"
+    },
+    "03-11": {
+      "id": "character-qotd-03-11",
+      "text": "Does your character pray, meditate, perform rituals, or seek guidance in some other way?"
+    },
+    "03-12": {
+      "id": "character-qotd-03-12",
+      "text": "How does your character react when someone respectfully challenges their beliefs?"
+    },
+    "03-13": {
+      "id": "character-qotd-03-13",
+      "text": "How does your character react when someone mocks their beliefs?"
+    },
+    "03-14": {
+      "id": "character-qotd-03-14",
+      "text": "What does your character think redemption requires?"
+    },
+    "03-15": {
+      "id": "character-qotd-03-15",
+      "text": "Does your character believe they deserve redemption?"
+    },
+    "03-16": {
+      "id": "character-qotd-03-16",
+      "text": "What mistake has your character allowed to define them?"
+    },
+    "03-17": {
+      "id": "character-qotd-03-17",
+      "text": "What would it take for your character to stop defining themselves by a past mistake?"
+    },
+    "03-18": {
+      "id": "character-qotd-03-18",
+      "text": "How does your character react when someone they dislike genuinely changes for the better?"
+    },
+    "03-19": {
+      "id": "character-qotd-03-19",
+      "text": "What part of your character’s upbringing do they still carry with them?"
+    },
+    "03-20": {
+      "id": "character-qotd-03-20",
+      "text": "What personal value would your character refuse to compromise?"
+    },
+    "03-21": {
+      "id": "character-qotd-03-21",
+      "text": "What personal value has your character already compromised?"
+    },
+    "03-22": {
+      "id": "character-qotd-03-22",
+      "text": "What does your character mistake for maturity?"
+    },
+    "03-23": {
+      "id": "character-qotd-03-23",
+      "text": "What behavior does your character need to unlearn?"
+    },
+    "03-24": {
+      "id": "character-qotd-03-24",
+      "text": "Who brings out the best in your character, and why?"
+    },
+    "03-25": {
+      "id": "character-qotd-03-25",
+      "text": "Who brings out the worst in your character, and what side of them does that person draw out?"
+    },
+    "03-26": {
+      "id": "character-qotd-03-26",
+      "text": "What truth about themselves can your character only recognize after seeing it in someone else?"
+    },
+    "03-27": {
+      "id": "character-qotd-03-27",
+      "text": "Which earlier version of your character would be disappointed in who they are now?"
+    },
+    "03-28": {
+      "id": "character-qotd-03-28",
+      "text": "Which earlier version of your character would be proud of who they have become?"
+    },
+    "03-29": {
+      "id": "character-qotd-03-29",
+      "text": "What is your character afraid will happen if they allow themselves to change?"
+    },
+    "03-30": {
+      "id": "character-qotd-03-30",
+      "text": "What part of your character should remain unchanged throughout their story?"
+    },
+    "03-31": {
+      "id": "character-qotd-03-31",
+      "text": "What question about themselves should your character be able to answer by the end of their arc?"
+    },
+    "04-01": {
+      "id": "character-qotd-04-01",
+      "text": "How does your character feel about rainy days?"
+    },
+    "04-02": {
+      "id": "character-qotd-04-02",
+      "text": "What would your character confess if they believed the rain would hide their voice?"
+    },
+    "04-03": {
+      "id": "character-qotd-04-03",
+      "text": "How does your character choose when every available option feels wrong?"
+    },
+    "04-04": {
+      "id": "character-qotd-04-04",
+      "text": "Is your character good at adapting when plans fall apart?"
+    },
+    "04-05": {
+      "id": "character-qotd-04-05",
+      "text": "What harmless lie told by your character could grow into a serious problem?"
+    },
+    "04-06": {
+      "id": "character-qotd-04-06",
+      "text": "How does your character react when they discover they have been fooled?"
+    },
+    "04-07": {
+      "id": "character-qotd-04-07",
+      "text": "Would your character enjoy taking part in a prank?"
+    },
+    "04-08": {
+      "id": "character-qotd-04-08",
+      "text": "How far would your character take a joke before deciding it had gone too far?"
+    },
+    "04-09": {
+      "id": "character-qotd-04-09",
+      "text": "What does your character do when they realize they have completely misunderstood a situation?"
+    },
+    "04-10": {
+      "id": "character-qotd-04-10",
+      "text": "Is your character willing to admit when they are wrong?"
+    },
+    "04-11": {
+      "id": "character-qotd-04-11",
+      "text": "How does your character recover after embarrassing themselves in public?"
+    },
+    "04-12": {
+      "id": "character-qotd-04-12",
+      "text": "How does your character react when other people laugh at them?"
+    },
+    "04-13": {
+      "id": "character-qotd-04-13",
+      "text": "What part of your character’s life needs to be rebuilt rather than repaired?"
+    },
+    "04-14": {
+      "id": "character-qotd-04-14",
+      "text": "How does your character handle uncertainty about the future?"
+    },
+    "04-15": {
+      "id": "character-qotd-04-15",
+      "text": "Does your character plan for every possibility or improvise as they go?"
+    },
+    "04-16": {
+      "id": "character-qotd-04-16",
+      "text": "What bad habit returns whenever your character becomes stressed?"
+    },
+    "04-17": {
+      "id": "character-qotd-04-17",
+      "text": "What would make your character decide to start over?"
+    },
+    "04-18": {
+      "id": "character-qotd-04-18",
+      "text": "How does your character react when someone deceives them for a defensible reason?"
+    },
+    "04-19": {
+      "id": "character-qotd-04-19",
+      "text": "Where does your character draw the line between dishonesty and privacy?"
+    },
+    "04-20": {
+      "id": "character-qotd-04-20",
+      "text": "What is your character pretending not to notice?"
+    },
+    "04-21": {
+      "id": "character-qotd-04-21",
+      "text": "What mistake is your character too embarrassed to admit?"
+    },
+    "04-22": {
+      "id": "character-qotd-04-22",
+      "text": "How does your character behave when they are caught outside in terrible weather?"
+    },
+    "04-23": {
+      "id": "character-qotd-04-23",
+      "text": "Would your character offer shelter to a stranger during a storm?"
+    },
+    "04-24": {
+      "id": "character-qotd-04-24",
+      "text": "What memory does the smell of rain bring back for your character?"
+    },
+    "04-25": {
+      "id": "character-qotd-04-25",
+      "text": "How does your character respond when they cannot tell whether someone is joking?"
+    },
+    "04-26": {
+      "id": "character-qotd-04-26",
+      "text": "What does your character do when an old problem suddenly returns?"
+    },
+    "04-27": {
+      "id": "character-qotd-04-27",
+      "text": "What does your character need to let go of before they can begin again?"
+    },
+    "04-28": {
+      "id": "character-qotd-04-28",
+      "text": "How would your character handle receiving several contradictory warnings about the same danger?"
+    },
+    "04-29": {
+      "id": "character-qotd-04-29",
+      "text": "What truth has your character hidden inside a joke?"
+    },
+    "04-30": {
+      "id": "character-qotd-04-30",
+      "text": "What unavoidable change is approaching your character?"
+    },
+    "05-01": {
+      "id": "character-qotd-05-01",
+      "text": "What does your character consider beautiful?"
+    },
+    "05-02": {
+      "id": "character-qotd-05-02",
+      "text": "What does your character find beautiful but feel embarrassed to admit?"
+    },
+    "05-03": {
+      "id": "character-qotd-05-03",
+      "text": "Does your character enjoy flowers, gardens, or growing things?"
+    },
+    "05-04": {
+      "id": "character-qotd-05-04",
+      "text": "What would your character plant if they knew it would outlive them?"
+    },
+    "05-05": {
+      "id": "character-qotd-05-05",
+      "text": "What does your character create when they have time to themselves?"
+    },
+    "05-06": {
+      "id": "character-qotd-05-06",
+      "text": "Is your character proud of the work they do?"
+    },
+    "05-07": {
+      "id": "character-qotd-05-07",
+      "text": "What kind of work would your character refuse to perform?"
+    },
+    "05-08": {
+      "id": "character-qotd-05-08",
+      "text": "What skill does your character make look easier than it really is?"
+    },
+    "05-09": {
+      "id": "character-qotd-05-09",
+      "text": "What ordinary skill does your character struggle with?"
+    },
+    "05-10": {
+      "id": "character-qotd-05-10",
+      "text": "What does your character believe they must accomplish before they are allowed to rest?"
+    },
+    "05-11": {
+      "id": "character-qotd-05-11",
+      "text": "How does your character respond when their hard work goes unnoticed?"
+    },
+    "05-12": {
+      "id": "character-qotd-05-12",
+      "text": "What compliment would mean the most to your character?"
+    },
+    "05-13": {
+      "id": "character-qotd-05-13",
+      "text": "What kind of compliment would your character distrust, and what would make it seem insincere?"
+    },
+    "05-14": {
+      "id": "character-qotd-05-14",
+      "text": "How does your character react when something they nurtured grows beyond their control?"
+    },
+    "05-15": {
+      "id": "character-qotd-05-15",
+      "text": "Who taught your character their most useful practical skill?"
+    },
+    "05-16": {
+      "id": "character-qotd-05-16",
+      "text": "What can your character make with their own hands?"
+    },
+    "05-17": {
+      "id": "character-qotd-05-17",
+      "text": "Does your character prefer creating something new or repairing something old?"
+    },
+    "05-18": {
+      "id": "character-qotd-05-18",
+      "text": "What place makes your character feel most at peace?"
+    },
+    "05-19": {
+      "id": "character-qotd-05-19",
+      "text": "What kind of beauty does your character associate with danger?"
+    },
+    "05-20": {
+      "id": "character-qotd-05-20",
+      "text": "What does your character envy about people who live ordinary lives?"
+    },
+    "05-21": {
+      "id": "character-qotd-05-21",
+      "text": "How does your character respond when someone else takes credit for their work?"
+    },
+    "05-22": {
+      "id": "character-qotd-05-22",
+      "text": "What possession did your character work hardest to obtain?"
+    },
+    "05-23": {
+      "id": "character-qotd-05-23",
+      "text": "What personal project has your character never finished?"
+    },
+    "05-24": {
+      "id": "character-qotd-05-24",
+      "text": "Does your character work better alone or with other people?"
+    },
+    "05-25": {
+      "id": "character-qotd-05-25",
+      "text": "What does your character contribute to a group that nobody else can?"
+    },
+    "05-26": {
+      "id": "character-qotd-05-26",
+      "text": "What does your character believe a community owes its hardest workers?"
+    },
+    "05-27": {
+      "id": "character-qotd-05-27",
+      "text": "How does your character handle being responsible for something fragile?"
+    },
+    "05-28": {
+      "id": "character-qotd-05-28",
+      "text": "What hobby would your character pursue if time and money were not concerns?"
+    },
+    "05-29": {
+      "id": "character-qotd-05-29",
+      "text": "What relationship in your character’s life needs patience and attention?"
+    },
+    "05-30": {
+      "id": "character-qotd-05-30",
+      "text": "What does your character do when they finally have nothing urgent to accomplish?"
+    },
+    "05-31": {
+      "id": "character-qotd-05-31",
+      "text": "What would your character build for people they may never meet?"
+    },
+    "06-01": {
+      "id": "character-qotd-06-01",
+      "text": "Where would your character travel if they could go anywhere?"
+    },
+    "06-02": {
+      "id": "character-qotd-06-02",
+      "text": "Does your character enjoy long journeys?"
+    },
+    "06-03": {
+      "id": "character-qotd-06-03",
+      "text": "What does your character always pack, even when it is impractical?"
+    },
+    "06-04": {
+      "id": "character-qotd-06-04",
+      "text": "What important item is your character most likely to forget?"
+    },
+    "06-05": {
+      "id": "character-qotd-06-05",
+      "text": "How does your character behave when visiting an unfamiliar place?"
+    },
+    "06-06": {
+      "id": "character-qotd-06-06",
+      "text": "Does your character prefer traveling alone or with companions?"
+    },
+    "06-07": {
+      "id": "character-qotd-06-07",
+      "text": "What does freedom mean to your character?"
+    },
+    "06-08": {
+      "id": "character-qotd-06-08",
+      "text": "How does your character act when given more freedom than they expected?"
+    },
+    "06-09": {
+      "id": "character-qotd-06-09",
+      "text": "What would your character do with an entire day free of responsibilities?"
+    },
+    "06-10": {
+      "id": "character-qotd-06-10",
+      "text": "Does your character enjoy festivals and large public celebrations?"
+    },
+    "06-11": {
+      "id": "character-qotd-06-11",
+      "text": "What role does your character naturally take during a party?"
+    },
+    "06-12": {
+      "id": "character-qotd-06-12",
+      "text": "What would cause your character to leave a celebration early?"
+    },
+    "06-13": {
+      "id": "character-qotd-06-13",
+      "text": "How does your character behave when they are genuinely relaxed?"
+    },
+    "06-14": {
+      "id": "character-qotd-06-14",
+      "text": "What does your character reveal about themselves when they are having fun?"
+    },
+    "06-15": {
+      "id": "character-qotd-06-15",
+      "text": "What childhood memory does your character associate with summer?"
+    },
+    "06-16": {
+      "id": "character-qotd-06-16",
+      "text": "What is the farthest your character has traveled from home?"
+    },
+    "06-17": {
+      "id": "character-qotd-06-17",
+      "text": "What place does your character idealize without knowing much about it?"
+    },
+    "06-18": {
+      "id": "character-qotd-06-18",
+      "text": "What would your character leave behind before beginning a major journey?"
+    },
+    "06-19": {
+      "id": "character-qotd-06-19",
+      "text": "Who would your character most want as a traveling companion?"
+    },
+    "06-20": {
+      "id": "character-qotd-06-20",
+      "text": "What kind of traveling companion would make a long journey unbearable for your character?"
+    },
+    "06-21": {
+      "id": "character-qotd-06-21",
+      "text": "How does your character react when a long-awaited trip disappoints them?"
+    },
+    "06-22": {
+      "id": "character-qotd-06-22",
+      "text": "What unfamiliar food would your character be eager to try while traveling?"
+    },
+    "06-23": {
+      "id": "character-qotd-06-23",
+      "text": "What unfamiliar food would your character refuse to eat?"
+    },
+    "06-24": {
+      "id": "character-qotd-06-24",
+      "text": "Does your character enjoy staying out late on long summer evenings?"
+    },
+    "06-25": {
+      "id": "character-qotd-06-25",
+      "text": "What kind of performance or entertainment would hold your character’s attention?"
+    },
+    "06-26": {
+      "id": "character-qotd-06-26",
+      "text": "How does your character behave around strangers they may never see again?"
+    },
+    "06-27": {
+      "id": "character-qotd-06-27",
+      "text": "What temporary friendship could become unexpectedly important to your character?"
+    },
+    "06-28": {
+      "id": "character-qotd-06-28",
+      "text": "What risk would your character take purely for the experience?"
+    },
+    "06-29": {
+      "id": "character-qotd-06-29",
+      "text": "What does your character hope to find away from home?"
+    },
+    "06-30": {
+      "id": "character-qotd-06-30",
+      "text": "What could begin as harmless summer fun but permanently change your character?"
+    },
+    "07-01": {
+      "id": "character-qotd-07-01",
+      "text": "How does your character behave when they are overheated and irritable?"
+    },
+    "07-02": {
+      "id": "character-qotd-07-02",
+      "text": "Is your character more likely to complain about the heat or pretend it does not bother them?"
+    },
+    "07-03": {
+      "id": "character-qotd-07-03",
+      "text": "What does your character do to cool down?"
+    },
+    "07-04": {
+      "id": "character-qotd-07-04",
+      "text": "Would your character rather endure extreme heat or extreme cold?"
+    },
+    "07-05": {
+      "id": "character-qotd-07-05",
+      "text": "What does personal freedom mean to your character?"
+    },
+    "07-06": {
+      "id": "character-qotd-07-06",
+      "text": "What responsibility does your character secretly wish they could escape?"
+    },
+    "07-07": {
+      "id": "character-qotd-07-07",
+      "text": "How would your character react if they were suddenly freed from a responsibility that defined them?"
+    },
+    "07-08": {
+      "id": "character-qotd-07-08",
+      "text": "What kind of freedom would your character never want?"
+    },
+    "07-09": {
+      "id": "character-qotd-07-09",
+      "text": "How does your character respond when everyone else is celebrating but they cannot?"
+    },
+    "07-10": {
+      "id": "character-qotd-07-10",
+      "text": "What victory would your character refuse to celebrate?"
+    },
+    "07-11": {
+      "id": "character-qotd-07-11",
+      "text": "What does your character do when everyone around them becomes reckless?"
+    },
+    "07-12": {
+      "id": "character-qotd-07-12",
+      "text": "What could tempt your character to become reckless too?"
+    },
+    "07-13": {
+      "id": "character-qotd-07-13",
+      "text": "What game or competition would your character become intensely invested in?"
+    },
+    "07-14": {
+      "id": "character-qotd-07-14",
+      "text": "Is your character a gracious winner?"
+    },
+    "07-15": {
+      "id": "character-qotd-07-15",
+      "text": "How does your character behave after losing a game, contest, or competition they cared about?"
+    },
+    "07-16": {
+      "id": "character-qotd-07-16",
+      "text": "What does your character consider worth fighting for?"
+    },
+    "07-17": {
+      "id": "character-qotd-07-17",
+      "text": "What kind of conflict causes your character to lose their temper?"
+    },
+    "07-18": {
+      "id": "character-qotd-07-18",
+      "text": "How does your character react when someone challenges their authority?"
+    },
+    "07-19": {
+      "id": "character-qotd-07-19",
+      "text": "Does your character value safety more than liberty?"
+    },
+    "07-20": {
+      "id": "character-qotd-07-20",
+      "text": "What restriction would your character consider justified?"
+    },
+    "07-21": {
+      "id": "character-qotd-07-21",
+      "text": "What rule would your character break without hesitation?"
+    },
+    "07-22": {
+      "id": "character-qotd-07-22",
+      "text": "What does your character mistake for freedom?"
+    },
+    "07-23": {
+      "id": "character-qotd-07-23",
+      "text": "How does your character behave around fire?"
+    },
+    "07-24": {
+      "id": "character-qotd-07-24",
+      "text": "Has your character ever destroyed something important in a moment of anger?"
+    },
+    "07-25": {
+      "id": "character-qotd-07-25",
+      "text": "What would your character deliberately burn if given the chance?"
+    },
+    "07-26": {
+      "id": "character-qotd-07-26",
+      "text": "What old resentment is your character carrying into a supposedly joyful event?"
+    },
+    "07-27": {
+      "id": "character-qotd-07-27",
+      "text": "What pleasure does your character struggle to enjoy in moderation?"
+    },
+    "07-28": {
+      "id": "character-qotd-07-28",
+      "text": "What dangerous activity does your character consider fun?"
+    },
+    "07-29": {
+      "id": "character-qotd-07-29",
+      "text": "What reckless moment would your character remember fondly for the rest of their life?"
+    },
+    "07-30": {
+      "id": "character-qotd-07-30",
+      "text": "Who usually deals with the consequences of your character’s impulsive decisions?"
+    },
+    "07-31": {
+      "id": "character-qotd-07-31",
+      "text": "What mess has your character left for someone else to clean up?"
+    },
+    "08-01": {
+      "id": "character-qotd-08-01",
+      "text": "How does your character feel about deep water?"
+    },
+    "08-02": {
+      "id": "character-qotd-08-02",
+      "text": "Can your character swim?"
+    },
+    "08-03": {
+      "id": "character-qotd-08-03",
+      "text": "What would your character do if they fell overboard?"
+    },
+    "08-04": {
+      "id": "character-qotd-08-04",
+      "text": "Does your character find the ocean calming or frightening?"
+    },
+    "08-05": {
+      "id": "character-qotd-08-05",
+      "text": "What memory does your character associate with a river, lake, or coastline?"
+    },
+    "08-06": {
+      "id": "character-qotd-08-06",
+      "text": "How does your character behave when they are physically and emotionally exhausted?"
+    },
+    "08-07": {
+      "id": "character-qotd-08-07",
+      "text": "Does your character recognize when they need to rest?"
+    },
+    "08-08": {
+      "id": "character-qotd-08-08",
+      "text": "What responsibility does your character keep postponing?"
+    },
+    "08-09": {
+      "id": "character-qotd-08-09",
+      "text": "What ending does your character recognize before anyone else does?"
+    },
+    "08-10": {
+      "id": "character-qotd-08-10",
+      "text": "How does your character act when they know a happy period will not last?"
+    },
+    "08-11": {
+      "id": "character-qotd-08-11",
+      "text": "What does your character wish they had appreciated sooner?"
+    },
+    "08-12": {
+      "id": "character-qotd-08-12",
+      "text": "How does your character deal with goodbyes?"
+    },
+    "08-13": {
+      "id": "character-qotd-08-13",
+      "text": "Would your character rather leave first or be left behind?"
+    },
+    "08-14": {
+      "id": "character-qotd-08-14",
+      "text": "What relationship in your character’s life only works under unusual circumstances?"
+    },
+    "08-15": {
+      "id": "character-qotd-08-15",
+      "text": "How does your character behave when their calmness is only an act?"
+    },
+    "08-16": {
+      "id": "character-qotd-08-16",
+      "text": "What personal limit does your character repeatedly ignore?"
+    },
+    "08-17": {
+      "id": "character-qotd-08-17",
+      "text": "How does your character distinguish resting from giving up?"
+    },
+    "08-18": {
+      "id": "character-qotd-08-18",
+      "text": "What would finally force your character to stop and recover?"
+    },
+    "08-19": {
+      "id": "character-qotd-08-19",
+      "text": "What does your character preserve as a reminder of a past summer?"
+    },
+    "08-20": {
+      "id": "character-qotd-08-20",
+      "text": "What possession would your character be devastated to lose in water?"
+    },
+    "08-21": {
+      "id": "character-qotd-08-21",
+      "text": "How does your character react when something they lost unexpectedly returns?"
+    },
+    "08-22": {
+      "id": "character-qotd-08-22",
+      "text": "What does your character do when they are responsible for keeping other people calm?"
+    },
+    "08-23": {
+      "id": "character-qotd-08-23",
+      "text": "Would your character enter dangerous water to save someone?"
+    },
+    "08-24": {
+      "id": "character-qotd-08-24",
+      "text": "What might make your character hesitate before entering dangerous water to save someone?"
+    },
+    "08-25": {
+      "id": "character-qotd-08-25",
+      "text": "How does your character cope with knowing that something cannot be saved?"
+    },
+    "08-26": {
+      "id": "character-qotd-08-26",
+      "text": "What has your character held onto past its natural end?"
+    },
+    "08-27": {
+      "id": "character-qotd-08-27",
+      "text": "What unfinished task follows your character into the next stage of their life?"
+    },
+    "08-28": {
+      "id": "character-qotd-08-28",
+      "text": "What kind of abundance makes your character uneasy?"
+    },
+    "08-29": {
+      "id": "character-qotd-08-29",
+      "text": "When does your character become most homesick?"
+    },
+    "08-30": {
+      "id": "character-qotd-08-30",
+      "text": "What does your character do on the final day of a journey?"
+    },
+    "08-31": {
+      "id": "character-qotd-08-31",
+      "text": "What is your character not ready to leave behind?"
+    },
+    "09-01": {
+      "id": "character-qotd-09-01",
+      "text": "What was your character like as a student?"
+    },
+    "09-02": {
+      "id": "character-qotd-09-02",
+      "text": "Which subject would your character enjoy learning?"
+    },
+    "09-03": {
+      "id": "character-qotd-09-03",
+      "text": "Which subject would your character struggle to learn?"
+    },
+    "09-04": {
+      "id": "character-qotd-09-04",
+      "text": "Who was the most influential teacher in your character’s life?"
+    },
+    "09-05": {
+      "id": "character-qotd-09-05",
+      "text": "What lesson did your character’s most influential teacher try to teach them?"
+    },
+    "09-06": {
+      "id": "character-qotd-09-06",
+      "text": "What unintended lesson did your character learn from a teacher or mentor?"
+    },
+    "09-07": {
+      "id": "character-qotd-09-07",
+      "text": "What could your character teach other people well?"
+    },
+    "09-08": {
+      "id": "character-qotd-09-08",
+      "text": "What would your character be terrible at teaching?"
+    },
+    "09-09": {
+      "id": "character-qotd-09-09",
+      "text": "Does your character learn best by reading, watching, listening, or doing?"
+    },
+    "09-10": {
+      "id": "character-qotd-09-10",
+      "text": "How does your character react when someone corrects them?"
+    },
+    "09-11": {
+      "id": "character-qotd-09-11",
+      "text": "What knowledge does your character believe should never be shared?"
+    },
+    "09-12": {
+      "id": "character-qotd-09-12",
+      "text": "What knowledge would your character risk everything to preserve?"
+    },
+    "09-13": {
+      "id": "character-qotd-09-13",
+      "text": "What skill has your character always wanted to learn?"
+    },
+    "09-14": {
+      "id": "character-qotd-09-14",
+      "text": "What skill was your character forced to learn?"
+    },
+    "09-15": {
+      "id": "character-qotd-09-15",
+      "text": "What does your character need to unlearn?"
+    },
+    "09-16": {
+      "id": "character-qotd-09-16",
+      "text": "How does your character respond to returning to a strict routine?"
+    },
+    "09-17": {
+      "id": "character-qotd-09-17",
+      "text": "Does structure make your character feel secure or trapped?"
+    },
+    "09-18": {
+      "id": "character-qotd-09-18",
+      "text": "What does your character prepare for more than necessary?"
+    },
+    "09-19": {
+      "id": "character-qotd-09-19",
+      "text": "At what point does your character’s careful preparation turn into paranoia?"
+    },
+    "09-20": {
+      "id": "character-qotd-09-20",
+      "text": "What does your character always keep in reserve?"
+    },
+    "09-21": {
+      "id": "character-qotd-09-21",
+      "text": "What warning sign does your character notice before other people do?"
+    },
+    "09-22": {
+      "id": "character-qotd-09-22",
+      "text": "How does your character react when nobody believes their warning?"
+    },
+    "09-23": {
+      "id": "character-qotd-09-23",
+      "text": "What responsibility returns whenever your character thinks they are finally free of it?"
+    },
+    "09-24": {
+      "id": "character-qotd-09-24",
+      "text": "What does your character do when they realize they are unprepared?"
+    },
+    "09-25": {
+      "id": "character-qotd-09-25",
+      "text": "How does your character feel about asking someone for instruction?"
+    },
+    "09-26": {
+      "id": "character-qotd-09-26",
+      "text": "Would your character rather admit ignorance or pretend to understand?"
+    },
+    "09-27": {
+      "id": "character-qotd-09-27",
+      "text": "What book, story, or piece of advice shaped your character’s worldview?"
+    },
+    "09-28": {
+      "id": "character-qotd-09-28",
+      "text": "What belief did your character inherit from a mentor?"
+    },
+    "09-29": {
+      "id": "character-qotd-09-29",
+      "text": "What habit helps your character remain disciplined?"
+    },
+    "09-30": {
+      "id": "character-qotd-09-30",
+      "text": "What must your character learn before the next stage of their story begins?"
+    },
+    "10-01": {
+      "id": "character-qotd-10-01",
+      "text": "What is your character’s oldest fear?"
+    },
+    "10-02": {
+      "id": "character-qotd-10-02",
+      "text": "What fear would your character be embarrassed to admit?"
+    },
+    "10-03": {
+      "id": "character-qotd-10-03",
+      "text": "How does your character behave when they are truly frightened?"
+    },
+    "10-04": {
+      "id": "character-qotd-10-04",
+      "text": "Is your character most likely to freeze, flee, fight, bargain, or become unnaturally calm?"
+    },
+    "10-05": {
+      "id": "character-qotd-10-05",
+      "text": "What does your character fear more than death?"
+    },
+    "10-06": {
+      "id": "character-qotd-10-06",
+      "text": "What would your character be most afraid to find inside their own mind?"
+    },
+    "10-07": {
+      "id": "character-qotd-10-07",
+      "text": "Does your character believe in ghosts?"
+    },
+    "10-08": {
+      "id": "character-qotd-10-08",
+      "text": "How would your character react to seeing a ghost?"
+    },
+    "10-09": {
+      "id": "character-qotd-10-09",
+      "text": "What supernatural event would force your character to question everything they believe?"
+    },
+    "10-10": {
+      "id": "character-qotd-10-10",
+      "text": "Is your character comfortable around magic?"
+    },
+    "10-11": {
+      "id": "character-qotd-10-11",
+      "text": "What form of magic would tempt your character most?"
+    },
+    "10-12": {
+      "id": "character-qotd-10-12",
+      "text": "What price would your character refuse to pay for magical power?"
+    },
+    "10-13": {
+      "id": "character-qotd-10-13",
+      "text": "What price might your character pay for magical power even though they knew it was a terrible idea?"
+    },
+    "10-14": {
+      "id": "character-qotd-10-14",
+      "text": "What forbidden subject fascinates your character?"
+    },
+    "10-15": {
+      "id": "character-qotd-10-15",
+      "text": "What secret knowledge does your character wish they could forget?"
+    },
+    "10-16": {
+      "id": "character-qotd-10-16",
+      "text": "How does your character react when something familiar becomes subtly wrong?"
+    },
+    "10-17": {
+      "id": "character-qotd-10-17",
+      "text": "What ordinary place would become terrifying to your character at night?"
+    },
+    "10-18": {
+      "id": "character-qotd-10-18",
+      "text": "What kind of monster would your character sympathize with?"
+    },
+    "10-19": {
+      "id": "character-qotd-10-19",
+      "text": "What kind of monster would your character refuse to understand?"
+    },
+    "10-20": {
+      "id": "character-qotd-10-20",
+      "text": "Could your character recognize someone they loved after that person had been possessed or replaced?"
+    },
+    "10-21": {
+      "id": "character-qotd-10-21",
+      "text": "What small detail would reveal to your character that someone they loved had been possessed, copied, or replaced?"
+    },
+    "10-22": {
+      "id": "character-qotd-10-22",
+      "text": "What is haunting your character emotionally?"
+    },
+    "10-23": {
+      "id": "character-qotd-10-23",
+      "text": "If your character were being literally haunted, what form would the haunting take?"
+    },
+    "10-24": {
+      "id": "character-qotd-10-24",
+      "text": "How does your character treat the dead?"
+    },
+    "10-25": {
+      "id": "character-qotd-10-25",
+      "text": "Would your character try to communicate with someone who had died?"
+    },
+    "10-26": {
+      "id": "character-qotd-10-26",
+      "text": "If your character could speak to someone who had died, what would they ask?"
+    },
+    "10-27": {
+      "id": "character-qotd-10-27",
+      "text": "What curse would your character accept if it protected someone else?"
+    },
+    "10-28": {
+      "id": "character-qotd-10-28",
+      "text": "What would your character willingly become to defeat something worse?"
+    },
+    "10-29": {
+      "id": "character-qotd-10-29",
+      "text": "How does your character respond when fear is entirely reasonable?"
+    },
+    "10-30": {
+      "id": "character-qotd-10-30",
+      "text": "What protective ritual would your character perform even if they claimed not to believe in it?"
+    },
+    "10-31": {
+      "id": "character-qotd-10-31",
+      "text": "If something crossed into your character’s world on the darkest night of the year, why might it come looking for them?"
+    },
+    "11-01": {
+      "id": "character-qotd-11-01",
+      "text": "What is your character grateful for but unlikely to say aloud?"
+    },
+    "11-02": {
+      "id": "character-qotd-11-02",
+      "text": "Who does your character believe they owe the most?"
+    },
+    "11-03": {
+      "id": "character-qotd-11-03",
+      "text": "What debt can your character never fully repay?"
+    },
+    "11-04": {
+      "id": "character-qotd-11-04",
+      "text": "How does your character behave during a large shared meal?"
+    },
+    "11-05": {
+      "id": "character-qotd-11-05",
+      "text": "Where does your character choose to sit during a large family or community meal?"
+    },
+    "11-06": {
+      "id": "character-qotd-11-06",
+      "text": "Who would your character avoid sitting beside at a large gathering?"
+    },
+    "11-07": {
+      "id": "character-qotd-11-07",
+      "text": "What food reminds your character of home?"
+    },
+    "11-08": {
+      "id": "character-qotd-11-08",
+      "text": "What family tradition does your character still follow?"
+    },
+    "11-09": {
+      "id": "character-qotd-11-09",
+      "text": "What family tradition has your character rejected?"
+    },
+    "11-10": {
+      "id": "character-qotd-11-10",
+      "text": "How does your character feel about their ancestors?"
+    },
+    "11-11": {
+      "id": "character-qotd-11-11",
+      "text": "What inherited object means the most to your character?"
+    },
+    "11-12": {
+      "id": "character-qotd-11-12",
+      "text": "Would your character ever sell, destroy, or give away the inherited object that matters most to them?"
+    },
+    "11-13": {
+      "id": "character-qotd-11-13",
+      "text": "Who is missing from an important gathering in your character’s life?"
+    },
+    "11-14": {
+      "id": "character-qotd-11-14",
+      "text": "How would your character be affected by someone important being absent from a major family or community gathering?"
+    },
+    "11-15": {
+      "id": "character-qotd-11-15",
+      "text": "What does your character wish they had said before it was too late?"
+    },
+    "11-16": {
+      "id": "character-qotd-11-16",
+      "text": "How does your character respond when gratitude is demanded from them?"
+    },
+    "11-17": {
+      "id": "character-qotd-11-17",
+      "text": "Does your character find it easy to accept generosity?"
+    },
+    "11-18": {
+      "id": "character-qotd-11-18",
+      "text": "What does your character suspect other people expect in return for kindness?"
+    },
+    "11-19": {
+      "id": "character-qotd-11-19",
+      "text": "How does your character behave when hosting guests?"
+    },
+    "11-20": {
+      "id": "character-qotd-11-20",
+      "text": "How does your character behave when they are a guest in someone else’s home?"
+    },
+    "11-21": {
+      "id": "character-qotd-11-21",
+      "text": "What hardship has your character been praised for enduring instead of being helped through?"
+    },
+    "11-22": {
+      "id": "character-qotd-11-22",
+      "text": "What part of their past does your character believe must never be forgotten?"
+    },
+    "11-23": {
+      "id": "character-qotd-11-23",
+      "text": "What memory does your character desperately want to release?"
+    },
+    "11-24": {
+      "id": "character-qotd-11-24",
+      "text": "What would your character preserve from a home, group, or society they otherwise rejected?"
+    },
+    "11-25": {
+      "id": "character-qotd-11-25",
+      "text": "What part of your character’s life is nearing its end?"
+    },
+    "11-26": {
+      "id": "character-qotd-11-26",
+      "text": "How would your character react upon realizing that an important part of their life was coming to an end?"
+    },
+    "11-27": {
+      "id": "character-qotd-11-27",
+      "text": "What generous act by your character might also be an attempt to gain control?"
+    },
+    "11-28": {
+      "id": "character-qotd-11-28",
+      "text": "What does your character owe to people who will come after them?"
+    },
+    "11-29": {
+      "id": "character-qotd-11-29",
+      "text": "What final opportunity might push your character to act before it is too late?"
+    },
+    "11-30": {
+      "id": "character-qotd-11-30",
+      "text": "What must your character allow to end before they can move forward?"
+    },
+    "12-01": {
+      "id": "character-qotd-12-01",
+      "text": "How does your character feel about winter holidays?"
+    },
+    "12-02": {
+      "id": "character-qotd-12-02",
+      "text": "What holiday tradition matters most to your character?"
+    },
+    "12-03": {
+      "id": "character-qotd-12-03",
+      "text": "What holiday tradition would your character happily avoid?"
+    },
+    "12-04": {
+      "id": "character-qotd-12-04",
+      "text": "Does your character enjoy giving gifts?"
+    },
+    "12-05": {
+      "id": "character-qotd-12-05",
+      "text": "Is your character good at choosing gifts?"
+    },
+    "12-06": {
+      "id": "character-qotd-12-06",
+      "text": "What inexpensive gift would mean the most to your character?"
+    },
+    "12-07": {
+      "id": "character-qotd-12-07",
+      "text": "What extravagant gift would make your character uncomfortable?"
+    },
+    "12-08": {
+      "id": "character-qotd-12-08",
+      "text": "How does your character react to receiving an unexpected gift?"
+    },
+    "12-09": {
+      "id": "character-qotd-12-09",
+      "text": "Does your character believe that accepting a gift creates an obligation?"
+    },
+    "12-10": {
+      "id": "character-qotd-12-10",
+      "text": "What would your character give to someone they wanted to impress?"
+    },
+    "12-11": {
+      "id": "character-qotd-12-11",
+      "text": "What gift would your character choose for someone they understood better than anyone else?"
+    },
+    "12-12": {
+      "id": "character-qotd-12-12",
+      "text": "How does your character feel about returning home for a holiday celebration?"
+    },
+    "12-13": {
+      "id": "character-qotd-12-13",
+      "text": "Who does your character most want to see during the holidays?"
+    },
+    "12-14": {
+      "id": "character-qotd-12-14",
+      "text": "Who would your character least want to encounter at a winter holiday gathering, and why?"
+    },
+    "12-15": {
+      "id": "character-qotd-12-15",
+      "text": "What family conflict returns whenever everyone gathers for the holidays?"
+    },
+    "12-16": {
+      "id": "character-qotd-12-16",
+      "text": "How does your character handle celebration while grieving?"
+    },
+    "12-17": {
+      "id": "character-qotd-12-17",
+      "text": "Who does your character remember most during the winter?"
+    },
+    "12-18": {
+      "id": "character-qotd-12-18",
+      "text": "What holiday food does your character love?"
+    },
+    "12-19": {
+      "id": "character-qotd-12-19",
+      "text": "What holiday food does your character pretend to enjoy?"
+    },
+    "12-20": {
+      "id": "character-qotd-12-20",
+      "text": "Does your character decorate enthusiastically, minimally, or not at all?"
+    },
+    "12-21": {
+      "id": "character-qotd-12-21",
+      "text": "What private winter tradition does your character keep?"
+    },
+    "12-22": {
+      "id": "character-qotd-12-22",
+      "text": "Would your character work through a holiday so someone else could rest?"
+    },
+    "12-23": {
+      "id": "character-qotd-12-23",
+      "text": "How does your character treat strangers during the holiday season?"
+    },
+    "12-24": {
+      "id": "character-qotd-12-24",
+      "text": "What did your character misunderstand about winter holidays as a child?"
+    },
+    "12-25": {
+      "id": "character-qotd-12-25",
+      "text": "What miracle would your character secretly hope for at the end of the year?"
+    },
+    "12-26": {
+      "id": "character-qotd-12-26",
+      "text": "How would your character react to receiving what they needed rather than what they wanted?"
+    },
+    "12-27": {
+      "id": "character-qotd-12-27",
+      "text": "What relationship has changed most for your character over the past year?"
+    },
+    "12-28": {
+      "id": "character-qotd-12-28",
+      "text": "What regret does your character carry into the final days of the year?"
+    },
+    "12-29": {
+      "id": "character-qotd-12-29",
+      "text": "What does your character choose to leave behind before the new year?"
+    },
+    "12-30": {
+      "id": "character-qotd-12-30",
+      "text": "What unresolved event will follow your character into the next year?"
+    },
+    "12-31": {
+      "id": "character-qotd-12-31",
+      "text": "By the end of the year, how has your character changed in a way that cannot be undone?"
+    }
+  }
+}

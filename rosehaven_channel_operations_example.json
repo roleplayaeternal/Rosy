@@ -1,0 +1,45 @@
+{
+  "guild_id": "123456789012345678",
+  "channel_operations": [
+    {
+      "id": "create-policy-forum",
+      "action": "create",
+      "type": "forum",
+      "name": "policy-discussion",
+      "category_id": "567890123456789012",
+      "topic": "Documentation and reference rules",
+      "nsfw": false,
+      "tags": [
+        {
+          "name": "Rules",
+          "moderated": true,
+          "emoji": "📌"
+        }
+      ],
+      "overwrites": [
+        {
+          "target_type": "role",
+          "target_id": "123456789012345678",
+          "allow": ["view_channel", "read_message_history"],
+          "deny": ["send_messages"]
+        }
+      ]
+    },
+    {
+      "id": "create-reference-channel",
+      "action": "create",
+      "type": "text",
+      "name": "server-documentation",
+      "category_id": "567890123456789012",
+      "topic": "Rosehaven staff and community documentation"
+    },
+    {
+      "id": "remove-old-guide",
+      "action": "delete",
+      "channel_id": "678901234567890123",
+      "expected_name": "old-documentation",
+      "expected_type": "text",
+      "confirm": "DELETE"
+    }
+  ]
+}
