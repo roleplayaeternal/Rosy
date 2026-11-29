@@ -1,0 +1,195 @@
+ROSEHAVEN USAGE POLICIES - COMPLETE DISCORD PUBLICATION JSON
+Source: live Google Doc "Rosehaven Usage Policies" exported November 19, 2026.
+
+OUTPUT FILE
+rosehaven_publication_full_from_live_policies.json
+
+VERIFIED CONTENT
+- 20 current source document tabs, represented by 20 resources plus one
+  Commissions forum resource made from the existing "PAID WORK AND COMMISSIONS"
+  subsection. No invented commissions-specific policy text.
+- All source paragraphs other than original unlinked index rows are retained.
+  The publisher regenerates those indexes with message permalinks.
+- 9 manual YAGPDB pause checkpoints: 8 advertising forums + Server Info.
+- 11 actual Discord destinations, represented by 16 JSON destination selectors.
+- 753 planned Discord messages after the visual update, 0 compile errors,
+  0 compilation warnings (includes 130 H2 divider images and a Commissions footer).
+- 3-second posting interval and 1,900-character nominal message limit.
+
+HOW TO PUBLISH WITHOUT EDITING EXISTING MESSAGES
+1. Upload the exact same JSON each time.
+2. Use /publish_preview with phase=content and one named destination key.
+3. If preview passes, /publish with phase=content and that destination key.
+4. Use these destination keys in this exact order (one invocation per key):
+
+    1. policies_moderation_tiers                     - Moderation Tiers and Forgiveness
+    2. policies_partnerships_advertising             - Partnerships and Advertising — Grow with Us
+    3. all_ages_servers                              - All-Ages RP Server Ads
+    4. mature_rp_servers                             - 18+ RP Server Ads
+    5. adult_personal_rp_ads                         - 18+ Personal RP Ads
+    6. all_ages_personal_rp_ads                      - All-Ages Personal RP Ads
+    7. non_english_servers                           - Non-English Servers
+    8. iso_offering                                  - ISO & Offering
+    9. policies_community_policies                   - Rosehaven Community Policies
+   10. non_rp_advertising                            - Non-RP Advertising
+   11. commissions                                   - Commissions — Community Policies excerpt
+   12. policies_terms_privacy_data_use               - Terms, Privacy & Data Use
+   13. policies_union_member_rights                  - Union & Member Rights
+   14. staff_guide                                   - Moderators & Administrators Manual; Ambassadors Manual; Community Team Manual; Union Representative Manual; Rosehaven Staff Manual / Staff Overview; Full Staff Index
+   15. server_info                                   - Server Info / Server Directory
+   16. policies_getting_most_rosehaven               - Getting the Most out of Rosehaven
+
+
+5. At a YAGPDB checkpoint, run the requested command, copy the posted message
+   URL, use /publish_bind with the current job ID and the specified key, then
+   /publish_resume with that job ID. Do this before starting the next destination.
+6. Once all content destinations finish, publish each desired destination with
+   phase=navigation to create that document's index and footer, using the same
+   JSON. These are newly posted messages, not backfills or edits.
+7. Lastly, publish with channel=server_info and phase=master to post the server
+   directory of document links.
+
+IMPORTANT SELECTOR DETAIL
+Every policies_* key refers to the same existing Rules & Policies channel.
+These are JSON selectors, not new Discord channels. To publish a single policy
+resource, select its key, not the numeric policy channel ID; using the channel
+ID selects all policy resources and may fail forward-link validation.
+The six staff manuals use one staff_guide destination and are posted together.
+
+CHECKS AND DISCLOSURES
+- The source document does not contain standalone tabs for Artists and Verified
+  Artists, Advertising Thread Guide, Ironworks Oversight, or Commissions. Artist
+  content is in Community Policies, and commission rules are an existing
+  Community Policies subsection duplicated for the Commissions forum.
+- The original source contained an empty [Ironworks]() link with no identifiable
+  target: this is retained as plain text. The Community Policies' Terms of
+  Service link had a mutual content dependency with the Terms policy and is
+  also left plain text. No made-up URL or broken [text]() placeholder is posted.
+- Source Discord art attachment URLs had expired signatures; they were
+  normalized to their original CDN asset paths. Check the images and title
+  links in a private test channel because live Discord delivery was not tested.
+- Live Discord channel permissions, accessible existing threads, YAGPDB command
+  behavior, and artwork URL response were not tested in this offline conversion.
+- Do not rerun already-published phases unless you intentionally want to update
+  the corresponding bot messages. This plan never needs backfill edits.
+
+FORUM-AWARE CONFIGURATION / REVIEW UPDATE (November 25, 2026)
+- The six policies_* destination selectors and staff_guide now use type=auto.
+  All seven retain their existing Discord destination IDs unchanged.
+- For an ordinary text/news channel, type=auto sends messages into that channel.
+  For a forum, it creates/resumes a separate documentation post per selector.
+  For staff_guide in a forum, forum_per_resource=true creates a separate post
+  for each of the six staff manual resources. Existing thread IDs publish directly.
+- The publisher preflight checks Discord's actual channel type and permissions.
+  Forum post creation requires Send Messages (not Create Public Threads);
+  replies require Send Messages in Threads. View Channel is also required.
+- If a forum requires a tag, the preview blocks publication until its
+  create_thread.tag_ids includes a valid tag ID belonging to that forum.
+  Do not guess IDs or change the server's tag requirements to work around it.
+- Optional forum post pinning may fail without Manage Threads permission;
+  publication still proceeds if pinning alone fails. Check pin state afterward.
+- Staff-only manuals are blocked if the staff destination exposes its parent
+  channel to @everyone. Do not broaden permissions just to make the preview pass.
+- To test ONE policy, select channel=policies_moderation_tiers and phase=content.
+  With no existing publication, the updated content selection is 27 messages;
+  phase=all for this one document includes the index and footer (29 total).
+  An empty channel selector means ALL; a numeric shared policy channel ID
+  selects all six policy resources. Neither should be used for a single test.
+- Upload the UPDATED full JSON, not the example template. After previews pass,
+  perform phase=content in the order above, handling every YAGPDB checkpoint.
+  Then perform phase=navigation and lastly channel=server_info, phase=master.
+- Only /publish_preview is a dry run. /publish sends real messages even when
+  the QOTD/art environment variable DRY_RUN is true.
+- Registry and job state live under publication_state and must be retained to
+  avoid duplicate documentation posts and to preserve permanent link anchors.
+- Existing published message text is write-once: revisions require an explicit
+  replacement/rebuild workflow; do not expect an ordinary rerun to edit it.
+- The Moderators & Administrators index now splits only between complete
+  Markdown link lines. Compilation has zero warnings; inspect its live rendering.
+- Live Discord destination type, permissions, mandatory tags, and CDN image
+  availability cannot be confirmed from the offline JSON alone.
+
+
+LIVE FORUM TAG SETUP (REQUIRED BEFORE PUBLISHING ADVERTISING FORUMS)
+- Eight advertising forums in this server have a required tag setting, and
+  their original tag_ids arrays are empty. Do not invent tag IDs.
+- After installing the latest publisher patch, stop the running bot, open
+  PowerShell, and run:
+
+      cd "$env:USERPROFILE\RosehavenBot"
+      py scripts\configure_forum_tags.py
+
+- The helper reads live Discord forum tags using the .env bot token (read-only
+  Discord requests). Select the appropriate existing tag number(s) for each
+  forum, then confirm once. The utility changes ONLY the local full publication
+  JSON's tag_ids selections. It never edits Discord's channel settings, bot
+  credentials, or saved publication state.
+- For a no-changes list of available tags:
+      py scripts\configure_forum_tags.py --list
+  To select again after changing forum tags:
+      py scripts\configure_forum_tags.py --reconfigure
+- If a required-tag forum has no suitable tag, create an appropriate tag in
+  that forum's Edit Channel settings, then rerun the helper. Do not select an
+  unrelated advertising category just to pass validation.
+- Re-upload the UPDATED full JSON file from the publication directory. Discord
+  does not automatically update a previously uploaded attachment.
+- The policies_moderation_tiers single-document content preview is valid
+  without this tag setup, because the policy forum has no reported tag error.
+
+VISUAL FORMATTING & CUSTOM EMOJI UPDATE (November 25, 2026)
+- The entire publication JSON now has one new RH_Divider.png image block
+  IMMEDIATELY before each level-2 Markdown heading (##, not ###): 130 total.
+- Existing scattered divider blocks were consolidated, not duplicated.
+- The divider is asset image_06 (attachment 1575192653509693553).
+- The supplied document-specific header/footer artwork has been assigned to:
+  generic policies and Moderators & Administrators, Partnerships/Ambassadors,
+  Union & Member Rights/Union Representatives, Moderation Tiers, Community
+  Team, and Getting the Most/Full Staff Index.
+- Every resource ends its FOOTER phase with a footer image. The generic
+  Commissions policy excerpt now has a matching policy image as well.
+- Decorative backticks were removed from title/heading markup. In particular,
+  the clickable '[Severity & Mercy](<URL>)' now renders as a link, not code.
+- The publisher resolves :rhredrose:, :rhblackrose:, :rhgoldenrose:,
+  :rhpurplerose:, :rhblurose:, :rhgreenrose:, and :rhcyanrose: from the
+  actual Discord guild emoji IDs and uses <:name:id> or <a:name:id>.
+  Preview BLOCKS if any required server emoji cannot be found rather than
+  publishing its literal :name: characters.
+- Image links require Embed Links permission in the target channel or forum.
+  The updated preview checks this for selected phases using image assets.
+- Discord-hosted image URLs could not be live-verified in this offline build;
+  test images and title hyperlinks before rolling out all documents.
+
+INSTALLATION WITHOUT LOSING SELECTED ADVERTISING TAG IDS
+- Overlay the new visual fix ZIP while the bot is stopped. Its archive does
+  NOT overwrite publication/rosehaven_publication_full_from_live_policies.json.
+- Run: py scripts\apply_visual_update.py --dry-run
+  Then: py scripts\apply_visual_update.py
+  This creates a timestamped backup, updates the live full JSON, and preserves
+  existing tag IDs and all non-heading document body content.
+- Upload the updated LIVE file from the publication directory to Discord.
+  Do not use the visual reference file packaged beside it as the main file.
+
+FIX AN ALREADY-PUBLISHED MALFORMED MODERATION TIERS DOCUMENT
+- The earlier 19-message version CANNOT be corrected in place: adding eight
+  divider posts between old Discord messages is impossible chronologically.
+- Stop the bot. Back up your publication_state folder independently first.
+- Run: py scripts\rebuild_single_document.py --resource moderation-tiers
+  This ONLY previews changes to local saved links and reports the old thread.
+- If no other documents have been published and you want a NEW post, run:
+       py scripts\rebuild_single_document.py --resource moderation-tiers --apply
+  Type REBUILD moderation-tiers when prompted. The tool backs up the local
+  registry, clears ONLY the published Moderation Tiers records and its forum
+  destination registration. It will refuse if unrelated published messages
+  exist, because they might already link to the old document.
+- The original Discord post is NOT deleted, archived, edited, or changed by
+  this tool. Keep it until the corrected new post has been inspected, then
+  archive or remove the old duplicate manually in Discord.
+- Restart the bot, upload the updated live JSON, and preview:
+       channel: policies_moderation_tiers
+       phase: all
+  Expected: 29 messages (27 content + 1 index + 1 footer), 0 errors.
+- Publish with the identical selector and phase=all to get the footer at the
+  bottom. The earlier phase=content intentionally omits navigation and footer.
+- For other docs with cross-resource content links, follow the original
+  ordered content-first, navigation-second workflow above; do not use all
+  until its link dependencies are ready.

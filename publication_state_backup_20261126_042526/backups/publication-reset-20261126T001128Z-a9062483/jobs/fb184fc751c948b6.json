@@ -1,0 +1,38 @@
+{
+  "job_id": "fb184fc751c948b6",
+  "status": "paused",
+  "guild_id": "716097476754407476",
+  "manifest_sha256": "6750f2dee39320ce522ba54e2607c4c4eaca4bb4d18a1686fecc24aae7c3539d",
+  "cursor": 15,
+  "channel_selector": "",
+  "publication_phase": "all",
+  "step_count": 791,
+  "message_count": 765,
+  "created_utc": "2026-11-26T00:10:15.147390+00:00",
+  "updated_utc": "2026-11-26T00:11:06.969162+00:00",
+  "notify_user_id": "1196364781297348732",
+  "notify_channel_id": "874522010804441139",
+  "current_step": {
+    "key": "moderation-tiers.tier-4-severe-misconduct.0",
+    "resource": "moderation-tiers",
+    "destination": "policies_moderation_tiers",
+    "stage": "substantive"
+  },
+  "pause_reason": "Paused by an administrator. Use /publish_resume to continue.",
+  "error": null,
+  "pending": null,
+  "manual_links": {},
+  "required_bindings": [],
+  "emoji_markup": {
+    "rhblackrose": "<:rhblackrose:1575218455186120826>",
+    "rhblurose": "<:rhblurose:1575209675182579783>",
+    "rhcyanrose": "<:rhcyanrose:1575210101663342753>",
+    "rhgoldenrose": "<:rhgoldenrose:1575210127445856306>",
+    "rhgreenrose": "<:rhgreenrose:1575210151311442031>",
+    "rhpurplerose": "<:rhpurplerose:1575210202800717984>",
+    "rhredrose": "<:rhredrose:1575210234123919420>"
+  },
+  "success_count": 15,
+  "edit_count": 0,
+  "unchanged_count": 0
+}

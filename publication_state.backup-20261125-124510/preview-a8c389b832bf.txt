@@ -1,0 +1,35 @@
+Channel: policies_moderation_tiers
+Phase: content
+Destinations: policies_moderation_tiers
+
+ACTUAL DISCORD DESTINATIONS (preview only):
+policies_moderation_tiers -> ForumChannel #🥀『rules-and-policies』 (1394748425358278846); dedicated documentation forum post
+
+Planned messages: 19
+Pause checkpoints: 0
+Errors: 0; warnings: 1
+Stages: substantive=19
+
+WARNINGS:
+- No master_index configured; no global directory will be published
+
+ORDERED STEPS:
+0001 [substantive] send moderation-tiers.title.0 -> policies_moderation_tiers (anchor=moderation-tiers.title)
+0002 [substantive] send moderation-tiers.body-intro-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-intro-01)
+0003 [substantive] send moderation-tiers.asset-08.0 -> policies_moderation_tiers (anchor=moderation-tiers.asset-08)
+0004 [substantive] send moderation-tiers.tier-0-correction.0 -> policies_moderation_tiers (anchor=moderation-tiers.tier-0-correction)
+0005 [substantive] send moderation-tiers.body-tier-0-correction-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-tier-0-correction-01)
+0006 [substantive] send moderation-tiers.tier-1-non-bannable-misconduct.0 -> policies_moderation_tiers (anchor=moderation-tiers.tier-1-non-bannable-misconduct)
+0007 [substantive] send moderation-tiers.body-tier-1-non-bannable-misconduct-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-tier-1-non-bannable-misconduct-01)
+0008 [substantive] send moderation-tiers.tier-2-bannable-misconduct.0 -> policies_moderation_tiers (anchor=moderation-tiers.tier-2-bannable-misconduct)
+0009 [substantive] send moderation-tiers.body-tier-2-bannable-misconduct-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-tier-2-bannable-misconduct-01)
+0010 [substantive] send moderation-tiers.tier-3-watchlist-eligible-misconduct.0 -> policies_moderation_tiers (anchor=moderation-tiers.tier-3-watchlist-eligible-misconduct)
+0011 [substantive] send moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01)
+0012 [substantive] send moderation-tiers.tier-4-severe-misconduct.0 -> policies_moderation_tiers (anchor=moderation-tiers.tier-4-severe-misconduct)
+0013 [substantive] send moderation-tiers.body-tier-4-severe-misconduct-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-tier-4-severe-misconduct-01)
+0014 [substantive] send moderation-tiers.tier-5-permanent-exclusion.0 -> policies_moderation_tiers (anchor=moderation-tiers.tier-5-permanent-exclusion)
+0015 [substantive] send moderation-tiers.body-tier-5-permanent-exclusion-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-tier-5-permanent-exclusion-01)
+0016 [substantive] send moderation-tiers.appeals-and-forgiveness.0 -> policies_moderation_tiers (anchor=moderation-tiers.appeals-and-forgiveness)
+0017 [substantive] send moderation-tiers.body-appeals-and-forgiveness-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-appeals-and-forgiveness-01)
+0018 [substantive] send moderation-tiers.documentation-and-authorization.0 -> policies_moderation_tiers (anchor=moderation-tiers.documentation-and-authorization)
+0019 [substantive] send moderation-tiers.body-documentation-and-authorization-01.0 -> policies_moderation_tiers (anchor=moderation-tiers.body-documentation-and-authorization-01)

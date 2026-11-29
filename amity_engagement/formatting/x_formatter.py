@@ -77,16 +77,28 @@ def qotd_thread(question: str, category: str = "worldbuilding") -> list[str]:
     return posts
 
 
+# Art tags are applied only to X posts, not Discord webhook announcements.
+# Keep the tags in the final segment if a prompt spans several X posts.
+ART_HASHTAGS = "#artmoots #art #drawing"
+
+
+def _art_segments_with_hashtags(text: str) -> list[str]:
+    suffix = "\n\n" + ART_HASHTAGS
+    chunks = split_for_x(text, max_chars=270 - len(suffix))
+    chunks[-1] += suffix
+    return chunks
+
+
 def art_thread(month_name: str, title: str, monthly_prompt: str, trends: list[dict[str, str]]) -> list[str]:
     trend_names = ", ".join(trend["name"] for trend in trends)
     header = f"{month_name.title()} Art Prompts\n\nArt trends this month: {trend_names}"
-    posts = split_for_x(header)
+    posts = _art_segments_with_hashtags(header)
 
     monthly = f"Monthly Prompt - {title}\n\n{monthly_prompt}"
-    posts.extend(split_for_x(monthly))
+    posts.extend(_art_segments_with_hashtags(monthly))
 
     for trend in trends:
         trend_text = f"{trend['name']}\n\n{trend['prompt']}"
-        posts.extend(split_for_x(trend_text))
+        posts.extend(_art_segments_with_hashtags(trend_text))
 
     return posts

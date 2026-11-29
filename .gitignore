@@ -9,19 +9,3 @@ exports/
 publication_state/
 amity_engagement/state/*.json
 amity_engagement/state/*.tmp
-
-# Additional local/runtime artifacts
-.venv/
-venv/
-*.log
-*.backup-*.py
-*.before-*.json
-*.tar.gz
-*.zip
-.DS_Store
-.vscode/
-.idea/
-
-# Confidential live documentation and internal publishing runbooks
-publication/rosehaven_publication_full_from_live_policies.json
-publication/rosehaven_publication_publish_order.txt

@@ -1,0 +1,907 @@
+"""Pure-Python JSON publication plan compiler for the Rosehaven Discord extension.
+
+No Discord client, Word parser, or network access is needed to validate a manifest.
+The schema is documented in README-rosehaven-publisher.md.
+"""
+from __future__ import annotations
+
+import hashlib
+import copy
+import json
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+SCHEMA_VERSION = 1
+IDENTIFIER = re.compile(r"^[a-z][a-z0-9_-]*$")
+TEMPLATE = re.compile(r"\{\{(url|asset|external|manual):([a-zA-Z0-9_.-]+)\}\}")
+ANY_TEMPLATE = re.compile(r"\{\{[^{}]+\}\}")
+EMPTY_LINK = re.compile(r"\[[^\]\n]+\]\(\s*\)")
+EXAMPLE_REFS = ("PASTE", "REPLACE", "YOUR_")
+# Guild-specific custom emojis are not interpreted from :name: in bot messages.
+# Resolve these Rosehaven names to Discord's <:name:id> or <a:name:id> markup.
+CUSTOM_EMOJI = re.compile(r"(?<![<\w]):(rh[a-z0-9_]+):")
+
+
+def custom_emoji_names(text: str) -> set[str]:
+    return set(CUSTOM_EMOJI.findall(text))
+
+
+def render_custom_emojis(text: str, emoji_markup: dict[str, str]) -> str:
+    def convert(match: re.Match[str]) -> str:
+        name = match.group(1)
+        if name not in emoji_markup:
+            raise PublicationError(
+                f"Custom emoji :{name}: cannot be resolved. Check guild emoji names "
+                "and re-run /publish_preview before publishing."
+            )
+        return emoji_markup[name]
+    return CUSTOM_EMOJI.sub(convert, text)
+
+
+
+class PublicationError(ValueError):
+    pass
+
+
+def fingerprint(document: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(document, sort_keys=True, ensure_ascii=False,
+                                     separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def utf16_length(text: str) -> int:
+    # Discord messages have a 2,000-character limit. UTF-16 measurement is conservative.
+    return len(text.encode("utf-16-le")) // 2
+
+
+def validate_id(value: Any, subject: str) -> str:
+    if not isinstance(value, str) or not IDENTIFIER.fullmatch(value):
+        raise PublicationError(f"{subject} must be a lowercase identifier (letters, digits, '-' or '_'; start with a letter)")
+    return value
+
+
+def snowflake(value: Any, label: str) -> str:
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        raise PublicationError(f"{label} must be a numeric Discord ID")
+    result = str(value)
+    if not result.isdigit() or int(result) == 0:
+        raise PublicationError(f"{label} is not a valid positive Discord ID: {value!r}")
+    return result
+
+
+def external_map(document: dict[str, Any], name: str) -> dict[str, str]:
+    values = document.get(name, {})
+    if not isinstance(values, dict):
+        raise PublicationError(f"{name} must be an object")
+    for key, value in values.items():
+        validate_id(key, f"{name} key")
+        if not isinstance(value, str) or not value.startswith(("https://", "http://")):
+            raise PublicationError(f"{name}.{key} must be an absolute http(s) URL")
+    return values
+
+
+def render_tokens(text: str, anchors: dict[str, str], assets: dict[str, str],
+                  external: dict[str, str], *, mock: bool = False,
+                  manual: dict[str, str] | None = None) -> str:
+    def substitute(match: re.Match[str]) -> str:
+        kind, key = match.groups()
+        if kind == "asset":
+            if key not in assets:
+                raise PublicationError(f"Unknown asset {key}")
+            return assets[key]
+        if kind == "external":
+            if key not in external:
+                raise PublicationError(f"Unknown external link {key}")
+            return external[key]
+        if kind == "manual":
+            if mock:
+                return "https://discord.com/channels/999999999999999999/999999999999999999/999999999999999999"
+            if manual is None or key not in manual:
+                raise PublicationError(f"Missing manually registered link '{key}'. Use /publish_bind at the pause.")
+            return manual[key]
+        if mock:
+            return "https://discord.com/channels/999999999999999999/999999999999999999/999999999999999999"
+        if key not in anchors:
+            raise PublicationError(f"Unpublished or unknown message link: {key}")
+        return anchors[key]
+
+    result = TEMPLATE.sub(substitute, text)
+    unknown = ANY_TEMPLATE.search(result)
+    if unknown:
+        raise PublicationError(f"Unsupported placeholder: {unknown.group(0)}")
+    if EMPTY_LINK.search(result):
+        raise PublicationError("Empty Discord Markdown hyperlink [text]() remains")
+    return result
+
+
+def _check_text(text: Any, label: str) -> str:
+    if not isinstance(text, str) or not text.strip():
+        raise PublicationError(f"{label} must contain nonempty Markdown text")
+    return text
+
+
+def _split_large_paragraph(paragraph: str, limit: int, measure) -> list[str]:
+    """Last-resort word/line splitting for a single over-limit paragraph."""
+    remaining = paragraph
+    parts = []
+    while measure(remaining) > limit:
+        # The next paragraph cannot fit whole. Prefer a newline or space boundary.
+        best = 0
+        for match in re.finditer(r"\n+", remaining):
+            if measure(remaining[:match.start()]) <= limit and match.start() > best:
+                best = match.start()
+        if not best:
+            for match in re.finditer(r"\s+", remaining):
+                if measure(remaining[:match.start()]) <= limit and match.start() > best:
+                    best = match.start()
+                if measure(remaining[:match.start()]) > limit:
+                    break
+        if not best:
+            raise PublicationError("One uninterrupted word/URL/code token exceeds the message limit; split it manually")
+        chunk = remaining[:best].rstrip()
+        if not chunk:
+            raise PublicationError("Cannot split paragraph without empty message")
+        parts.append(chunk)
+        remaining = remaining[best:].lstrip()
+    if remaining:
+        parts.append(remaining)
+    return parts
+
+
+def split_body(text: str, limit: int, measure) -> tuple[list[str], bool]:
+    """Preserve paragraph boundaries; never move part of a fitting paragraph."""
+    paragraphs = re.split(r"\n\s*\n", text.strip())
+    chunks: list[str] = []
+    current = ""
+    had_forced = False
+    for paragraph in paragraphs:
+        paragraph = paragraph.strip("\n")
+        if not paragraph.strip():
+            continue
+        if measure(paragraph) > limit:
+            had_forced = True
+            if current:
+                chunks.append(current)
+                current = ""
+            pieces = _split_large_paragraph(paragraph, limit, measure)
+            chunks.extend(pieces[:-1])
+            current = pieces[-1]
+            continue
+        proposed = f"{current}\n\n{paragraph}" if current else paragraph
+        if measure(proposed) <= limit:
+            current = proposed
+        else:
+            chunks.append(current)
+            current = paragraph
+    if current:
+        chunks.append(current)
+    return chunks, had_forced
+
+
+@dataclass
+class Step:
+    kind: str
+    key: str
+    stage: str
+    resource: str | None = None
+    destination: str | None = None
+    content: str = ""
+    anchor: str | None = None
+    notice: str = ""
+    bindings: list[str] = field(default_factory=list)
+    embed_url: str | None = None
+
+    def as_dict(self) -> dict[str, Any]:
+        return vars(self).copy()
+
+
+@dataclass
+class Plan:
+    steps: list[Step] = field(default_factory=list)
+    issues: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    declared_anchors: set[str] = field(default_factory=set)
+
+    @property
+    def message_count(self) -> int:
+        return sum(step.kind == "send" for step in self.steps)
+
+    def summary(self) -> str:
+        counts: dict[str, int] = {}
+        for step in self.steps:
+            counts[step.stage] = counts.get(step.stage, 0) + 1
+        summary = [
+            f"Planned messages: {self.message_count}",
+            f"Pause checkpoints: {sum(s.kind == 'pause' for s in self.steps)}",
+            f"Errors: {len(self.issues)}; warnings: {len(self.warnings)}",
+            "Stages: " + ", ".join(f"{k}={v}" for k, v in counts.items()),
+        ]
+        if self.issues:
+            summary += ["", "ERRORS (publishing is blocked):", *[f"- {e}" for e in self.issues]]
+        if self.warnings:
+            summary += ["", "WARNINGS:", *[f"- {w}" for w in self.warnings]]
+        summary += ["", "ORDERED STEPS:"]
+        for index, step in enumerate(self.steps, 1):
+            desc = f"{index:04d} [{step.stage}] {step.kind} {step.key}"
+            if step.destination:
+                desc += f" -> {step.destination}"
+            if step.anchor:
+                desc += f" (anchor={step.anchor})"
+            if step.kind == "pause":
+                desc += f" PAUSE: {step.notice}"
+            summary.append(desc)
+        return "\n".join(summary) + "\n"
+
+
+def validate_destinations(document: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    destinations = document.get("destinations")
+    if not isinstance(destinations, dict) or not destinations:
+        raise PublicationError("destinations must be a nonempty object")
+    for key, dest in destinations.items():
+        validate_id(key, "destination key")
+        if not isinstance(dest, dict):
+            raise PublicationError(f"destinations.{key} must be an object")
+        kind = dest.get("type")
+        if kind in ("channel", "auto"):
+            snowflake(dest.get("channel_id"), f"destinations.{key}.channel_id")
+            if kind == "auto":
+                if "forum_per_resource" in dest and not isinstance(dest["forum_per_resource"], bool):
+                    raise PublicationError(f"destinations.{key}.forum_per_resource must be boolean")
+                settings = dest.get("create_thread", {})
+                if not isinstance(settings, dict):
+                    raise PublicationError(f"destinations.{key}.create_thread must be an object")
+                if "name" in settings:
+                    _check_text(settings["name"], f"destinations.{key}.create_thread.name")
+                    if len(settings["name"]) > 100:
+                        raise PublicationError(f"destinations.{key}: thread name too long")
+                if "tag_ids" in settings:
+                    if not isinstance(settings["tag_ids"], list):
+                        raise PublicationError(f"destinations.{key}.create_thread.tag_ids must be a list")
+                    for item in settings["tag_ids"]:
+                        snowflake(item, f"destinations.{key}.create_thread.tag_ids")
+        elif kind == "thread":
+            snowflake(dest.get("thread_id"), f"destinations.{key}.thread_id")
+        elif kind == "forum":
+            snowflake(dest.get("forum_id"), f"destinations.{key}.forum_id")
+            if dest.get("thread_id"):
+                snowflake(dest["thread_id"], f"destinations.{key}.thread_id")
+            elif isinstance(dest.get("create_thread"), dict):
+                settings = dest["create_thread"]
+                _check_text(settings.get("name"), f"destinations.{key}.create_thread.name")
+                if len(settings["name"]) > 100:
+                    raise PublicationError(f"destinations.{key}: thread name too long")
+                if "tag_ids" in settings:
+                    if not isinstance(settings["tag_ids"], list):
+                        raise PublicationError(f"destinations.{key}.tag_ids must be a list")
+                    for item in settings["tag_ids"]:
+                        snowflake(item, f"destinations.{key}.create_thread.tag_ids")
+            else:
+                raise PublicationError(f"destinations.{key}: forum requires thread_id OR create_thread")
+        else:
+            raise PublicationError(f"destinations.{key}.type must be channel, auto, thread, or forum")
+    return destinations
+
+
+def compile_plan(document: dict[str, Any], *,
+                 known_anchors: set[str] | None = None,
+                 known_manual: set[str] | None = None,
+                 verify_links: bool = True) -> Plan:
+    if not isinstance(document, dict) or document.get("schema_version") != SCHEMA_VERSION:
+        raise PublicationError(f"Invalid manifest (schema_version must equal {SCHEMA_VERSION})")
+    snowflake(document.get("guild_id"), "guild_id")
+    assets = external_map(document, "assets")
+    external = external_map(document, "external_links")
+    destinations = validate_destinations(document)
+    settings = document.get("settings", {})
+    if not isinstance(settings, dict):
+        raise PublicationError("settings must be an object")
+    # A separate image message immediately precedes every automatically
+    # generated resource index.  Keeping this in the indexes stage ensures
+    # the divider stays attached to its index even for phase:navigation runs.
+    index_divider_asset = settings.get("index_divider_asset")
+    if index_divider_asset is not None:
+        index_divider_asset = validate_id(index_divider_asset, "settings.index_divider_asset")
+        if index_divider_asset not in assets:
+            raise PublicationError(f"settings.index_divider_asset: unknown asset {index_divider_asset}")
+    limit = settings.get("message_character_limit", 1900)
+    if type(limit) is not int or not 500 <= limit <= 2000:
+        raise PublicationError("message_character_limit must be 500..2000")
+    delay = settings.get("message_delay_seconds", 3)
+    if type(delay) not in (int, float) or not 0.5 <= delay <= 60:
+        raise PublicationError("message_delay_seconds must be 0.5..60")
+    late_links = document.get("manual_links", [])
+    if not isinstance(late_links, list) or any(not isinstance(k, str) for k in late_links):
+        raise PublicationError("manual_links must be an array of stable link names")
+    for key in late_links:
+        validate_id(key, "manual_links name")
+    if len(set(late_links)) != len(late_links):
+        raise PublicationError("Duplicate name in manual_links")
+    resources = document.get("resources")
+    if not isinstance(resources, list) or not resources or len(resources) > 200:
+        raise PublicationError("resources must be an ordered list of 1..200 resources")
+    plan = Plan()
+    used_resources: set[str] = set()
+    by_resource: dict[str, list[dict[str, Any]]] = {}
+    resource_dest: dict[str, str] = {}
+    doc_titles: dict[str, str] = {}
+    audience: dict[str, str] = {}
+    index_titles: dict[str, str] = {}
+    footer_blocks: dict[str, list[dict[str, Any]]] = {}
+    first_anchors: set[str] = set()
+
+    def measure(text: str) -> int:
+        mock = render_tokens(text, {}, assets, external, mock=True)
+        # Conservative estimate: animated mentions are one character longer.
+        # A 19-digit snowflake covers current IDs and avoids post-send overflow.
+        mock = CUSTOM_EMOJI.sub(lambda m: f"<a:{m.group(1)}:9999999999999999999>", mock)
+        return utf16_length(mock)
+
+    def add_send(key: str, stage: str, resource: str, dest: str, text: str,
+                 anchor: str | None = None, paragraph_split: bool = False,
+                 safe_chunks: list[str] | None = None,
+                 embed_url: str | None = None) -> None:
+        _check_text(text, key)
+        if safe_chunks is not None:
+            chunks = safe_chunks
+        elif paragraph_split:
+            chunks, forced = split_body(text, limit, measure)
+            if forced:
+                plan.warnings.append(f"{key}: a single paragraph exceeded the limit and was split at whitespace; review Markdown continuity")
+        else:
+            chunks = [text]
+        for n, chunk in enumerate(chunks):
+            try:
+                actual_size = measure(chunk)
+                if actual_size > limit:
+                    raise PublicationError(f"Over limit ({actual_size} > {limit})")
+                if len(chunk) > 20000:
+                    raise PublicationError("Oversized source block")
+                plan.steps.append(Step(kind="send", key=f"{key}.{n}", stage=stage,
+                                       resource=resource, destination=dest, content=chunk,
+                                       anchor=anchor if n == 0 else None,
+                                       embed_url=embed_url if n == 0 else None))
+                if n == 0 and anchor:
+                    if anchor in plan.declared_anchors:
+                        plan.issues.append(f"Duplicate anchor {anchor}")
+                    plan.declared_anchors.add(anchor)
+            except PublicationError as exc:
+                plan.issues.append(f"{key}.{n}: {exc}")
+
+    for resource in resources:
+        if not isinstance(resource, dict):
+            plan.issues.append("A resource entry is not an object")
+            continue
+        try:
+            rid = validate_id(resource.get("id"), "resource.id")
+            if rid in used_resources:
+                raise PublicationError(f"Duplicate resource ID {rid}")
+            used_resources.add(rid)
+            dest = validate_id(resource.get("destination"), f"{rid}.destination")
+            if dest not in destinations:
+                raise PublicationError(f"Unknown destination {dest}")
+            label = _check_text(resource.get("title"), f"{rid}.title")
+            visibility = resource.get("audience", "public")
+            if visibility not in ("public", "staff"):
+                raise PublicationError(f"{rid}.audience must be public or staff")
+            blocks = resource.get("blocks")
+            if not isinstance(blocks, list) or not blocks or len(blocks) > 1000:
+                raise PublicationError(f"{rid}.blocks must be an array of 1..1000 blocks")
+            footer = resource.get("footer", [])
+            if not isinstance(footer, list):
+                raise PublicationError(f"{rid}.footer must be a list")
+            by_resource[rid] = blocks
+            footer_blocks[rid] = footer
+            doc_titles[rid] = label
+            audience[rid] = visibility
+            resource_dest[rid] = dest
+            index_titles[rid] = resource.get("index_title", "# > **__`INDEX`__**")
+            seen_block_ids: set[str] = set()
+            first_send = False
+            for block in blocks:
+                if not isinstance(block, dict):
+                    raise PublicationError(f"{rid}: a block is not an object")
+                bid = validate_id(block.get("id"), f"{rid}.block.id")
+                if bid in seen_block_ids:
+                    raise PublicationError(f"Duplicate block ID {rid}.{bid}")
+                seen_block_ids.add(bid)
+                kind = block.get("type")
+                if kind == "pause":
+                    bindings = block.get("binds", [])
+                    if (not isinstance(bindings, list) or any(k not in late_links for k in bindings)):
+                        raise PublicationError(f"{rid}.{bid}: binds must name entries from manual_links")
+                    plan.steps.append(Step(kind="pause", key=f"{rid}.{bid}", stage="substantive",
+                                           resource=rid, destination=dest,
+                                           notice=_check_text(block.get("message"), f"{rid}.{bid}.message"),
+                                           bindings=bindings))
+                    continue
+                if kind == "index" or kind == "footer":
+                    raise PublicationError(f"{rid}.{bid}: use make_index/index_title and footer, not a block in substantive content")
+                if kind in ("title", "heading", "text", "body"):
+                    content = _check_text(block.get("text"), f"{rid}.{bid}.text")
+                    embed_asset = block.get("embed_asset")
+                    embed_url = None
+                    if embed_asset is not None:
+                        if kind != "title" or first_send:
+                            raise PublicationError(f"{rid}.{bid}: embed_asset is only supported on the opening title")
+                        asset_name = validate_id(embed_asset, f"{rid}.{bid}.embed_asset")
+                        if asset_name not in assets:
+                            raise PublicationError(f"{rid}.{bid}: unknown embedded image asset {asset_name}")
+                        embed_url = assets[asset_name]
+                    anchor = f"{rid}.{bid}"
+                    if not first_send:
+                        # Resource anchors point at the initial (usually styled title) message.
+                        first_anchors.add(rid)
+                    add_send(f"{rid}.{bid}", "substantive", rid, dest, content,
+                             anchor=anchor, paragraph_split=kind in ("body", "text"),
+                             embed_url=embed_url)
+                    first_send = True
+                elif kind in ("image", "divider"):
+                    asset_name = validate_id(block.get("asset"), f"{rid}.{bid}.asset")
+                    if asset_name not in assets:
+                        raise PublicationError(f"Unknown image asset {asset_name}")
+                    if not first_send:
+                        first_anchors.add(rid)
+                    add_send(f"{rid}.{bid}", "substantive", rid, dest,
+                             f"{{{{asset:{asset_name}}}}}", anchor=f"{rid}.{bid}")
+                    first_send = True
+                else:
+                    raise PublicationError(f"{rid}.{bid}: unsupported block.type {kind!r}")
+            if not first_send:
+                raise PublicationError(f"{rid} contains no messages")
+        except PublicationError as exc:
+            plan.issues.append(str(exc))
+
+    plan.declared_anchors |= first_anchors
+    for rid in used_resources:
+        # Reserved index anchor is only added when the resource requested an index.
+        pass
+
+    # All INDEX messages are delayed until every substantive resource exists.
+    for resource in resources:
+        if not isinstance(resource, dict):
+            continue
+        rid = resource.get("id")
+        if rid not in by_resource or not resource.get("make_index", False):
+            continue
+        entries: list[tuple[str, str]] = []
+        for block in by_resource[rid]:
+            if block.get("type") != "heading" or block.get("in_index", True) is False:
+                continue
+            label = block.get("index_label")
+            if not isinstance(label, str) or not label.strip():
+                # The JSON should explicitly tell us the unformatted index label.
+                plan.issues.append(f"{rid}.{block['id']}: heading needs index_label (unformatted name) for automatic TOC")
+                continue
+            entries.append((label.strip(), f"{rid}.{block['id']}"))
+        if not entries:
+            plan.warnings.append(f"{rid}: make_index is true but no indexable headings were found")
+            continue
+        # Split only between COMPLETE Markdown link lines. For an oversized
+        # index, keep its title in step .0, as the original paragraph-based
+        # compiler did. That preserves existing message keys and write-once
+        # publication state while preventing hyperlink corruption.
+        index_lines = [
+            f"{n}. ***__[{label}]({{{{url:{anchor}}}}})__***"
+            for n, (label, anchor) in enumerate(entries, 1)
+        ]
+        index_body = index_titles[rid] + "\n\n" + "\n".join(index_lines)
+        if measure(index_body) <= limit:
+            safe_index_chunks = [index_body]
+        else:
+            safe_index_chunks = [index_titles[rid]]
+            current_index = ""
+            for line in index_lines:
+                if measure(line) > limit:
+                    plan.issues.append(f"{rid}.index: one index entry exceeds message limit")
+                    continue
+                proposed = f"{current_index}\n{line}" if current_index else line
+                if measure(proposed) <= limit:
+                    current_index = proposed
+                else:
+                    safe_index_chunks.append(current_index)
+                    current_index = line
+            if current_index:
+                safe_index_chunks.append(current_index)
+        if index_divider_asset:
+            add_send(f"{rid}.index-divider", "indexes", rid, resource_dest[rid],
+                     f"{{{{asset:{index_divider_asset}}}}}")
+        add_send(f"{rid}.index", "indexes", rid, resource_dest[rid], safe_index_chunks[0],
+                 anchor=f"{rid}.index", safe_chunks=safe_index_chunks)
+
+    # Navigation footers (including links to indexes) follow *all* tab indexes.
+    for resource in resources:
+        if not isinstance(resource, dict):
+            continue
+        rid = resource.get("id")
+        if rid not in footer_blocks:
+            continue
+        seen_footer = set()
+        for block in footer_blocks[rid]:
+            try:
+                if not isinstance(block, dict):
+                    raise PublicationError("footer entry must be object")
+                bid = validate_id(block.get("id"), "footer.id")
+                if bid in seen_footer:
+                    raise PublicationError("duplicate footer ID")
+                seen_footer.add(bid)
+                typ = block.get("type", "text")
+                if typ == "text":
+                    text = _check_text(block.get("text"), "footer.text")
+                elif typ in ("image", "divider"):
+                    name = validate_id(block.get("asset"), "footer.asset")
+                    if name not in assets:
+                        raise PublicationError(f"unknown footer asset {name}")
+                    text = f"{{{{asset:{name}}}}}"
+                else:
+                    raise PublicationError(f"unsupported footer type {typ}")
+                add_send(f"{rid}.footer.{bid}", "footers", rid, resource_dest[rid], text,
+                         anchor=f"{rid}.footer_{bid}", paragraph_split=(typ == "text"))
+            except PublicationError as exc:
+                plan.issues.append(f"{rid} footer: {exc}")
+
+    master = document.get("master_index")
+    if master is not None:
+        try:
+            if not isinstance(master, dict):
+                raise PublicationError("master_index must be an object")
+            dest = validate_id(master.get("destination"), "master_index.destination")
+            if dest not in destinations:
+                raise PublicationError("master_index.destination is unknown")
+            title = _check_text(master.get("title"), "master_index.title")
+            include_staff = master.get("include_staff", False)
+            if type(include_staff) is not bool:
+                raise PublicationError("master_index.include_staff must be true/false")
+            body = [title]
+            for rid in [r.get("id") for r in resources if isinstance(r, dict)]:
+                if rid not in doc_titles or (audience[rid] == "staff" and not include_staff):
+                    continue
+                suffix = " (Staff-only)" if audience[rid] == "staff" else ""
+                body.append(f"- [{doc_titles[rid]}]({{{{url:{rid}}}}}){suffix}")
+            if len(body) == 1:
+                raise PublicationError("master_index has no resources to link")
+            add_send("master_index", "master", "master_index", dest,
+                     "\n".join(body), anchor="master_index", paragraph_split=True)
+            if include_staff:
+                plan.warnings.append("Master index includes staff-only resources: destination MUST be staff restricted")
+        except PublicationError as exc:
+            plan.issues.append(str(exc))
+    else:
+        plan.warnings.append("No master_index configured; no global directory will be published")
+
+    # When requested, complete each resource's index and footer as soon as
+    # its link targets exist. This makes the first document fully visible
+    # before later YAGPDB checkpoints, without editing prior messages or
+    # publishing broken forward links. Footers that refer to future resources
+    # wait until those resource anchors become available.
+    if settings.get("finish_documents_as_you_go", False):
+        by_stage_resource: dict[tuple[str, str], list[Step]] = {}
+        for step in plan.steps:
+            if step.resource:
+                by_stage_resource.setdefault((step.stage, step.resource), []).append(step)
+        reordered: list[Step] = []
+        published_now: set[str] = set(known_anchors or ())
+        available_manual_now: set[str] = set(known_manual or ())
+        delayed_footers: list[tuple[str, list[Step]]] = []
+
+        def append_steps(steps: list[Step]) -> None:
+            for item in steps:
+                reordered.append(item)
+                if item.kind == "pause":
+                    available_manual_now.update(item.bindings)
+                if item.anchor:
+                    published_now.add(item.anchor)
+                if item.kind == "send" and item.stage == "substantive" and item.resource:
+                    published_now.add(item.resource)
+
+        def can_flush(steps: list[Step]) -> bool:
+            for item in steps:
+                for kind, link in TEMPLATE.findall(item.content):
+                    if kind == "url" and link not in published_now:
+                        return False
+                    if kind == "manual" and link not in available_manual_now:
+                        return False
+            return True
+
+        for resource in resources:
+            if not isinstance(resource, dict) or resource.get("id") not in used_resources:
+                continue
+            rid = resource["id"]
+            append_steps(by_stage_resource.get(("substantive", rid), []))
+            append_steps(by_stage_resource.get(("indexes", rid), []))
+            remaining = by_stage_resource.get(("footers", rid), [])
+            if remaining:
+                delayed_footers.append((rid, remaining))
+            still_waiting = []
+            for pending_rid, pending_steps in delayed_footers:
+                if can_flush(pending_steps):
+                    append_steps(pending_steps)
+                else:
+                    still_waiting.append((pending_rid, pending_steps))
+            delayed_footers = still_waiting
+        # Leave any impossible dependencies in place so the ordinary forward-
+        # reference checker reports them instead of silently dropping messages.
+        for _, pending_steps in delayed_footers:
+            append_steps(pending_steps)
+        append_steps(by_stage_resource.get(("master", "master_index"), []))
+        plan.steps = reordered
+
+    # Check syntax, known anchors, and forward references without reaching Discord.
+    published: set[str] = set(known_anchors or ())
+    available_manual: set[str] = set(known_manual or ())
+    for step in plan.steps:
+        if step.kind == "pause":
+            available_manual.update(step.bindings)
+            continue
+        if step.kind != "send":
+            continue
+        if not verify_links:
+            continue  # A scoped run checks links against just the selected steps and stored links.
+        for kind, anchor in TEMPLATE.findall(step.content):
+            if kind == "url":
+                if anchor not in plan.declared_anchors:
+                    plan.issues.append(f"{step.key}: unknown message anchor {anchor}")
+                elif anchor not in published:
+                    plan.issues.append(f"{step.key}: reference to {anchor} before its message is published")
+            elif kind == "manual":
+                if anchor not in late_links:
+                    plan.issues.append(f"{step.key}: manual link '{anchor}' is not declared in manual_links")
+                elif anchor not in available_manual:
+                    plan.issues.append(f"{step.key}: manual link '{anchor}' must follow its YAGPDB/pause checkpoint")
+        try:
+            render_tokens(step.content, {}, assets, external, mock=True)
+        except PublicationError as exc:
+            plan.issues.append(f"{step.key}: {exc}")
+        if step.anchor:
+            published.add(step.anchor)
+        if step.resource in first_anchors:
+            published.add(step.resource)
+            first_anchors.discard(step.resource)
+    if len(plan.steps) > 20000:
+        plan.issues.append("Over 20,000 publication steps are not supported")
+    return plan
+
+
+PUBLICATION_PHASES = ("all", "content", "navigation", "master")
+
+
+def destination_ids(destination: dict[str, Any]) -> set[str]:
+    """IDs by which a user can select a channel, existing thread, or forum."""
+    kind = destination["type"]
+    if kind in ("channel", "auto"):
+        return {str(destination["channel_id"])}
+    if kind == "thread":
+        return {str(destination["thread_id"])}
+    ids = {str(destination["forum_id"])}
+    if destination.get("thread_id"):
+        ids.add(str(destination["thread_id"]))
+    return ids
+
+
+def selected_destinations(document: dict[str, Any], channel: str | None = None) -> set[str]:
+    """Pick destinations by a JSON key or Discord ID.
+
+    When a channel is selected, validate *its* configuration without requiring
+    unrelated draft channel definitions to be complete yet.
+    """
+    raw = document.get("destinations")
+    if not isinstance(raw, dict) or not raw:
+        raise PublicationError("destinations must be a nonempty object")
+    value = (channel or "").strip()
+    if not value:
+        return set(validate_destinations(document))
+    if value in raw:
+        keys = {value}
+    else:
+        keys = set()
+        for key, target in raw.items():
+            if not isinstance(target, dict):
+                continue
+            kind = target.get("type")
+            if kind not in ("channel", "auto", "thread", "forum"):
+                continue
+            try:
+                if value in destination_ids(target):
+                    keys.add(key)
+            except KeyError:
+                continue
+    if not keys:
+        options = ", ".join(sorted(raw))
+        raise PublicationError(f"Unknown channel/destination '{value}'. Use a destination key or Discord channel/forum/thread ID. Available: {options}")
+    selected = {key: raw[key] for key in keys}
+    validate_destinations({"destinations": selected})
+    return keys
+
+
+def select_plan(document: dict[str, Any], full: Plan, *, channel: str | None = None,
+                phase: str = "all", known_anchors: set[str] | None = None,
+                known_manual: set[str] | None = None) -> Plan:
+    """Restrict a manifest to one destination (or all) and an optional stage.
+
+    Crucially, an anchor belonging to an unselected channel is not considered
+    available merely because the *full* JSON declares it. It must already
+    exist in the permanent registry. This prevents broken cross-channel URLs.
+    """
+    if phase not in PUBLICATION_PHASES:
+        raise PublicationError(f"phase must be one of {', '.join(PUBLICATION_PHASES)}")
+    destinations = selected_destinations(document, channel)
+    stages = ({"all": {"substantive", "indexes", "footers", "master"},
+               "content": {"substantive"},
+               "navigation": {"indexes", "footers"},
+               "master": {"master"}}[phase])
+    steps = [step for step in full.steps
+             if step.destination in destinations and step.stage in stages]
+    if not steps:
+        chosen = (channel or "all destinations")
+        raise PublicationError(f"No publication steps in channel '{chosen}' for phase '{phase}'")
+    if document.get("settings", {}).get("pause_between_destinations"):
+        steps = add_channel_boundaries(steps)
+    result = Plan(steps=steps, issues=list(full.issues),
+                  warnings=list(full.warnings), declared_anchors=set(full.declared_anchors))
+    published = set(known_anchors or ())
+    manual = set(known_manual or ())
+    first_resource_messages: set[str] = set()
+    for step in steps:
+        if step.kind == "pause":
+            manual.update(step.bindings)
+            continue
+        if step.kind != "send":
+            continue
+        for kind, anchor in TEMPLATE.findall(step.content):
+            if kind == "url" and anchor not in published:
+                result.issues.append(
+                    f"{step.key}: missing published link '{{{{url:{anchor}}}}}'. "
+                    "Publish the dependency's channel first, or use phase:content and publish indexes later."
+                )
+            if kind == "manual" and anchor not in manual:
+                result.issues.append(
+                    f"{step.key}: missing YAGPDB/manual link '{anchor}'. "
+                    "Publish the relevant checkpoint first or bind its link in a prior job."
+                )
+        try:
+            render_tokens(step.content, {}, document.get("assets", {}),
+                          document.get("external_links", {}), mock=True)
+        except PublicationError as exc:
+            result.issues.append(f"{step.key}: {exc}")
+        if step.anchor:
+            published.add(step.anchor)
+        if step.stage == "substantive" and step.resource and step.resource not in first_resource_messages:
+            published.add(step.resource)
+            first_resource_messages.add(step.resource)
+    return result
+
+
+def add_channel_boundaries(steps: list[Step]) -> list[Step]:
+    """Pause between destinations, without claiming a deferred footer was sent."""
+    result = []
+    last_footer = {step.resource: i for i, step in enumerate(steps) if step.stage == "footers"}
+    for i, step in enumerate(steps):
+        result.append(step)
+        if i + 1 < len(steps) and step.destination != steps[i + 1].destination:
+            if last_footer.get(step.resource, -1) > i:
+                notice = ("Channel segment paused; its footer is waiting for links from later documents. "
+                          "Use /publish_resume to publish the dependencies; the footer is still scheduled.")
+            else:
+                notice = "Channel publication segment finished. Use /publish_resume when ready."
+            result.append(Step(kind="pause", key=f"channel-boundary-{i}", stage=step.stage,
+                               resource=step.resource, destination=step.destination, notice=notice))
+    return result
+
+
+def redo_registry(registry: dict[str, Any], destination: str, resource: str) -> tuple[dict[str, Any], set[str], set[str]]:
+    """Return a reduced registry; do not alter unrelated progress or Discord posts."""
+    new = copy.deepcopy(registry)
+    keys = {k for k, v in new["messages"].items()
+            if v.get("destination") == destination and v.get("resource") == resource}
+    if not keys:
+        raise PublicationError("The selected destination has no recorded publication messages to redo")
+    anchors = {k for k, v in new["anchors"].items() if v.get("message_key") in keys}
+    for k in keys:
+        del new["messages"][k]
+    for k in anchors:
+        del new["anchors"][k]
+    new["destinations"].pop(destination, None)
+    new["destinations"].pop(f"{destination}::{resource}", None)
+    return new, keys, anchors
+
+
+def build_redo_continuation(document: dict[str, Any], previous: dict[str, Any],
+                            registry: dict[str, Any], destination: str, resource: str,
+                            *, channel: str = "", phase: str = "all") -> tuple[dict[str, Any], Plan]:
+    """Rebuild the selected resource and continue the original selection, not its stale cursor.
+
+    Already-published resources outside the redo retain their old source blocks.
+    Existing messages must be an ordered prefix of those blocks; no insertions,
+    deletions, or edits of unrelated published messages are permitted.
+    """
+    if phase not in ("all", "content"):
+        raise PublicationError("Redo requires a content or all-phase job, not a navigation-only job")
+    merged = copy.deepcopy(document)
+    old_resources = {r["id"]: r for r in previous["resources"]}
+    published_resources = {v.get("resource") for v in registry["messages"].values()}
+    for i, item in enumerate(merged["resources"]):
+        rid = item["id"]
+        if rid != resource and rid in published_resources:
+            if rid not in old_resources:
+                raise PublicationError(f"Cannot prove the original source of published resource {rid}")
+            if old_resources[rid]["destination"] != item["destination"]:
+                raise PublicationError(f"Published resource {rid} was moved to a different destination")
+            merged["resources"][i] = copy.deepcopy(old_resources[rid])
+    # Reuse explicitly selected live tags from the old job when the replacement
+    # upload has empty placeholders. Never invent a tag or change channel IDs.
+    for key, dest in merged["destinations"].items():
+        old = previous.get("destinations", {}).get(key)
+        if not isinstance(old, dict):
+            continue
+        if destination_ids(dest) != destination_ids(old):
+            if any(v.get("destination") == key for v in registry["messages"].values()) or key == destination:
+                raise PublicationError(f"Published destination {key} has changed its Discord ID")
+            continue
+        old_tags = old.get("create_thread", {}).get("tag_ids", [])
+        if old_tags and not dest.get("create_thread", {}).get("tag_ids"):
+            dest.setdefault("create_thread", {})["tag_ids"] = copy.deepcopy(old_tags)
+    # Prior source blocks may use an asset or external-link alias no longer present.
+    for name in ("assets", "external_links"):
+        for key, value in previous.get(name, {}).items():
+            merged.setdefault(name, {}).setdefault(key, value)
+    for key in previous.get("manual_links", []):
+        if key not in merged.setdefault("manual_links", []):
+            merged["manual_links"].append(key)
+    targets = selected_destinations(merged, channel)
+    if destination not in targets:
+        raise PublicationError("The requested destination does not belong to the original job selection")
+    anchors = set(registry["anchors"])
+    manual = set(registry["manual_links"])
+    full = compile_plan(merged, known_anchors=anchors, known_manual=manual, verify_links=False)
+    if full.issues:
+        raise PublicationError("Replacement JSON failed compilation: " + "; ".join(full.issues[:8]))
+    redo = [s for s in full.steps if s.resource == resource and s.destination == destination]
+    if not redo or redo[0].kind != "send" or redo[0].stage != "substantive":
+        raise PublicationError("Replacement resource does not have a valid opening message")
+    if not any(s.stage == "footers" for s in redo):
+        raise PublicationError("Replacement resource has no footer; refusing incomplete redo")
+    stages = {"substantive", "indexes", "footers", "master"} if phase == "all" else {"substantive"}
+    others = [s for s in full.steps if s.resource != resource and s.destination in targets and s.stage in stages]
+    stored = registry["messages"]
+    # No previously sent message may disappear or be inserted before a later
+    # recorded message. Already completed phases outside this selection are left alone.
+    by_resource = {s.resource for s in others if s.kind == "send"}
+    for rid in by_resource:
+        proposed = [s.key for s in others if s.resource == rid and s.kind == "send"]
+        prior = [k for k, v in sorted(stored.items(), key=lambda kv: int(kv[1]["message_id"]))
+                 if v.get("resource") == rid and v.get("stage") in stages]
+        if prior != proposed[:len(prior)]:
+            raise PublicationError(f"Published steps for {rid} do not match the saved manifest prefix; "
+                                   "refusing to replay or reorder another resource")
+    # A checkpoint with a later registered send in the same resource was already
+    # passed. Re-run checkpoints for the replacement thread, never for old ones.
+    later_sent: set[str] = set()
+    remaining_rev: list[Step] = []
+    for step in reversed(others):
+        if step.kind == "send" and step.key in stored:
+            later_sent.add(step.resource or "")
+            continue
+        if step.kind == "pause" and step.resource in later_sent:
+            continue
+        remaining_rev.append(step)
+    steps = redo + list(reversed(remaining_rev))
+    result = Plan(steps=steps, warnings=list(full.warnings), declared_anchors=set(full.declared_anchors))
+    # Validate the *actual* remaining sequence, including moved replacement
+    # footer, before any registry mutation or Discord send.
+    for step in steps:
+        if step.kind == "pause":
+            manual.update(step.bindings)
+            continue
+        for kind, key in TEMPLATE.findall(step.content):
+            if kind == "url" and key not in anchors:
+                result.issues.append(f"{step.key}: missing published dependency {key}")
+            if kind == "manual" and key not in manual:
+                result.issues.append(f"{step.key}: missing manual dependency {key}")
+        if step.anchor:
+            anchors.add(step.anchor)
+        if step.stage == "substantive" and step.resource:
+            anchors.add(step.resource)
+    if result.issues:
+        raise PublicationError("Cannot safely redo: " + "; ".join(result.issues[:8]))
+    if merged.get("settings", {}).get("pause_between_destinations"):
+        result.steps = add_channel_boundaries(steps)
+    return merged, result

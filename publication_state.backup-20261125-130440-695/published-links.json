@@ -1,0 +1,1324 @@
+{
+  "schema_version": 1,
+  "guild_id": "716097476754407476",
+  "messages": {
+    "moderation-tiers.asset-08.0": {
+      "message_id": "1575223034799849627",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223034799849627",
+      "hash": "a195187a239465612e4e053fb857a847b9dfd8f7708136b96541b35dcaf9a1b4",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:53:59.609244+00:00"
+    },
+    "moderation-tiers.title.0": {
+      "message_id": "1575223054290653194",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223054290653194",
+      "hash": "8905b1ae3eefa1cb2e2076887cb55b3c52b5843c2292aaf747cccabc72728b9f",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:03.263826+00:00"
+    },
+    "moderation-tiers.body-intro-01.0": {
+      "message_id": "1575223068354420757",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223068354420757",
+      "hash": "b73c384e83b927e484a0af93669e915ec7e80dc2a8620ac3c8bef313b011a4da",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:06.644719+00:00"
+    },
+    "moderation-tiers.tier-0-correction.0": {
+      "message_id": "1575223083244191796",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223083244191796",
+      "hash": "709febfb4177c42eeb274c0844c427dfb22c95043e7e30abf82acc4b8978efca",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:10.165236+00:00"
+    },
+    "moderation-tiers.body-tier-0-correction-01.0": {
+      "message_id": "1575223097085132911",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223097085132911",
+      "hash": "338b1c12a74e6cb81dad61dab512c54ef3228a862fda643a70dd3f2c4fc6acc3",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:13.443435+00:00"
+    },
+    "moderation-tiers.divider-before-tier-1-non-bannable-misconduct.0": {
+      "message_id": "1575223114131050546",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223114131050546",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:17.989647+00:00"
+    },
+    "moderation-tiers.tier-1-non-bannable-misconduct.0": {
+      "message_id": "1575223130094313523",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223130094313523",
+      "hash": "3f49023ebb5d5d21666c854852598d3c4ed1823fa9fe10c5000c49e71216285a",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:21.296507+00:00"
+    },
+    "moderation-tiers.body-tier-1-non-bannable-misconduct-01.0": {
+      "message_id": "1575223143482523693",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223143482523693",
+      "hash": "3b2578cb8c27f427a5fdb2b063b8d1e596f0d5ffa72e573d28a51b567fcc8f1b",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:24.573667+00:00"
+    },
+    "moderation-tiers.divider-before-tier-2-bannable-misconduct.0": {
+      "message_id": "1575223157575516250",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223157575516250",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:27.876699+00:00"
+    },
+    "moderation-tiers.tier-2-bannable-misconduct.0": {
+      "message_id": "1575223171836022966",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223171836022966",
+      "hash": "0a57ffed99f68408408a51b1b9c5249ac10915fc1c45d6a4d65d1e903a5dcd8d",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:31.199977+00:00"
+    },
+    "moderation-tiers.body-tier-2-bannable-misconduct-01.0": {
+      "message_id": "1575223185299738676",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223185299738676",
+      "hash": "3e1d33fce46e6abf0dbbfd56b6a062a73d9fdce900938050e8ec5737f0ecc854",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:34.449044+00:00"
+    },
+    "moderation-tiers.divider-before-tier-3-watchlist-eligible-misconduct.0": {
+      "message_id": "1575223199002665142",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223199002665142",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:37.806538+00:00"
+    },
+    "moderation-tiers.tier-3-watchlist-eligible-misconduct.0": {
+      "message_id": "1575223213691109438",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223213691109438",
+      "hash": "72f6ac71c6028e13d756af55c800a3f3fda1f4c4fef0053143072ec3975e477e",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:41.244955+00:00"
+    },
+    "moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01.0": {
+      "message_id": "1575223227523932283",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223227523932283",
+      "hash": "953dbe3d30c4ba7ef9128a5dda7f149626e037966bd2419cdd03d99d404a465a",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:44.819608+00:00"
+    },
+    "moderation-tiers.divider-before-tier-4-severe-misconduct.0": {
+      "message_id": "1575223242409640000",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223242409640000",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:48.061778+00:00"
+    },
+    "moderation-tiers.tier-4-severe-misconduct.0": {
+      "message_id": "1575223256145858614",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223256145858614",
+      "hash": "73ce6e40d23dcb2d4f54946e53162af68b578acaad3639d6a8c41cdee87f9da5",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:51.475915+00:00"
+    },
+    "moderation-tiers.body-tier-4-severe-misconduct-01.0": {
+      "message_id": "1575223270255493133",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223270255493133",
+      "hash": "08490e17661fabe7d27e4c3a79488d7d1b3f474876dc2574744196f4e1eac946",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:54.957886+00:00"
+    },
+    "moderation-tiers.divider-before-tier-5-permanent-exclusion.0": {
+      "message_id": "1575223284776042638",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223284776042638",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:54:58.205749+00:00"
+    },
+    "moderation-tiers.tier-5-permanent-exclusion.0": {
+      "message_id": "1575223299108249700",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223299108249700",
+      "hash": "3b9607f84031e8227b6b4f32ed13b74b4de334a0d8b43d4cce36216665ffd0fc",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:01.603894+00:00"
+    },
+    "moderation-tiers.body-tier-5-permanent-exclusion-01.0": {
+      "message_id": "1575223313582653451",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223313582653451",
+      "hash": "2e469e0d5b53493bad411799fea9ebf493d6e7fdb07f3e56fd6d49679566e2e5",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:05.300667+00:00"
+    },
+    "moderation-tiers.divider-before-appeals-and-forgiveness.0": {
+      "message_id": "1575223328636145775",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223328636145775",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:08.736184+00:00"
+    },
+    "moderation-tiers.appeals-and-forgiveness.0": {
+      "message_id": "1575223343181729895",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223343181729895",
+      "hash": "571d2c5936a2317fb4f40b437ca58e203a8868552b47c208daae0a212bcf75c5",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:12.077255+00:00"
+    },
+    "moderation-tiers.body-appeals-and-forgiveness-01.0": {
+      "message_id": "1575223356947431455",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223356947431455",
+      "hash": "964c04847540ad17a62c52b743200d04425d463a26d3b02c55329d2d550f33ea",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:15.366716+00:00"
+    },
+    "moderation-tiers.divider-before-documentation-and-authorization.0": {
+      "message_id": "1575223370688110592",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223370688110592",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:18.675710+00:00"
+    },
+    "moderation-tiers.documentation-and-authorization.0": {
+      "message_id": "1575223385124896788",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223385124896788",
+      "hash": "c2c247f0b60793680687b6c082b4ecdb55295e06f089a1cdb7ce5f33378e1011",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:22.067644+00:00"
+    },
+    "moderation-tiers.body-documentation-and-authorization-01.0": {
+      "message_id": "1575223398492282974",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223398492282974",
+      "hash": "a233d596533a27458675fd27cd439963eeb7a3e84a426a82b2efa32847172c6c",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T18:55:25.387261+00:00"
+    },
+    "partnerships-advertising.asset-05.0": {
+      "message_id": "1575223412622630962",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223412622630962",
+      "hash": "0aa4e7818117f7e117b4c60a1c4b11e21f7211b72742853492fabc2112a260c2",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:28.687118+00:00"
+    },
+    "partnerships-advertising.title.0": {
+      "message_id": "1575223427462074388",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223427462074388",
+      "hash": "4aa16a447ec2d69fdbea2dd0274bdd19eadf9b49a012f70c3a44bc4d1cd5596c",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:32.192507+00:00"
+    },
+    "partnerships-advertising.partnership-basics.0": {
+      "message_id": "1575223457116061838",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223457116061838",
+      "hash": "ae9200406ee455470b4bc62e96777a5c938a77599c432545132c5927166dbe31",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:39.317637+00:00"
+    },
+    "partnerships-advertising.body-partnership-basics-01.0": {
+      "message_id": "1575223471032508496",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223471032508496",
+      "hash": "e4cc72de557f08dcc42c06d543b13cd4534098bcbc6d1aa7ff2d37084cdee5a6",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:42.575688+00:00"
+    },
+    "partnerships-advertising.standard-partnerships.0": {
+      "message_id": "1575223485058519041",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223485058519041",
+      "hash": "03fb913ab75862ffbdad6d426dcfb56ab9f7b639399a1665ea04159f5ef47d75",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:45.955125+00:00"
+    },
+    "partnerships-advertising.body-standard-partnerships-01.0": {
+      "message_id": "1575223498547404975",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223498547404975",
+      "hash": "efc0edeecf5abe582c6e5104080306a630c0a38550c796e56ca170b88c4913fe",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:49.204653+00:00"
+    },
+    "partnerships-advertising.channel-for-channel-partnerships.0": {
+      "message_id": "1575223512413511865",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223512413511865",
+      "hash": "ac38cc04e234bca3206ea751b5e033ad4bb490c8318ed10ec7ee0afa04a88d71",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:52.509329+00:00"
+    },
+    "partnerships-advertising.body-channel-for-channel-partnerships-01.0": {
+      "message_id": "1575223526334529669",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223526334529669",
+      "hash": "4ae40704349b7c0f9dc5ae5123f524d614fd4f795509916ff5ea190e20872306",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:55.720064+00:00"
+    },
+    "partnerships-advertising.mature-partnerships.0": {
+      "message_id": "1575223540007968829",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223540007968829",
+      "hash": "2274b2b6b3ffc303339425e60decedf3140d62e3be8ab500c9e7dffc98f64740",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:55:59.189717+00:00"
+    },
+    "partnerships-advertising.body-mature-partnerships-01.0": {
+      "message_id": "1575223554864054303",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223554864054303",
+      "hash": "c9506b3864876958b5b3643f8a1ecfdf21165cd3b7a371e48aea33ad91333555",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:02.596137+00:00"
+    },
+    "partnerships-advertising.divider-before-how-to-partner-and-re-pings.0": {
+      "message_id": "1575223568671969370",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223568671969370",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:05.834335+00:00"
+    },
+    "partnerships-advertising.how-to-partner-and-re-pings.0": {
+      "message_id": "1575223583314280467",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223583314280467",
+      "hash": "938012d9f18c8e35acd92eea51515c6cf5e2e5e9b982063c58e46c381341d68d",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:09.467341+00:00"
+    },
+    "partnerships-advertising.body-how-to-partner-and-re-pings-01.0": {
+      "message_id": "1575223597998415964",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223597998415964",
+      "hash": "b021caa587b1176fc68e74a782b79422ab53f20b5a2c57c37c1aca047297abdb",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:12.887559+00:00"
+    },
+    "partnerships-advertising.existing-partnerships-and-re-pings.0": {
+      "message_id": "1575223611835547801",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223611835547801",
+      "hash": "d8f377cf4496f708c2083331d7723846750ee97683735ef6438d3624d5c6c011",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:16.224151+00:00"
+    },
+    "partnerships-advertising.body-existing-partnerships-and-re-pings-01.0": {
+      "message_id": "1575223625789739131",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223625789739131",
+      "hash": "9e288072824a718feb8737230ea44d77c67dc0aaf27e223d4a34f636c26c03f7",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:19.444840+00:00"
+    },
+    "partnerships-advertising.divider-before-channel-for-channel-tiers.0": {
+      "message_id": "1575223638943338632",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223638943338632",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:22.718001+00:00"
+    },
+    "partnerships-advertising.channel-for-channel-tiers.0": {
+      "message_id": "1575223652998451308",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223652998451308",
+      "hash": "969389a221cb80fbae450f0942cf2658ae8562e3d163c2338491fe29f46ef9ec",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:25.998533+00:00"
+    },
+    "partnerships-advertising.body-channel-for-channel-tiers-01.0": {
+      "message_id": "1575223668639015053",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223668639015053",
+      "hash": "db9c3744239f480cdaaf6adc49af95e47b9e9ea390bd1cb932d567b28a4f603d",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:30.091307+00:00"
+    },
+    "partnerships-advertising.divider-before-activity-and-upkeep.0": {
+      "message_id": "1575223694379319346",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223694379319346",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:35.886821+00:00"
+    },
+    "partnerships-advertising.activity-and-upkeep.0": {
+      "message_id": "1575223711101878325",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223711101878325",
+      "hash": "869d59e408e034d75cd946986a38f2b288cdd0d2ea186b1d20f88546061d598a",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:39.819523+00:00"
+    },
+    "partnerships-advertising.body-activity-and-upkeep-01.0": {
+      "message_id": "1575223725232619592",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223725232619592",
+      "hash": "063741f907f648d44b8fd666c0d15c3a48579ed7a865a49ae9cbddeed76288b6",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:43.199314+00:00"
+    },
+    "partnerships-advertising.upkeep-actions.0": {
+      "message_id": "1575223739161903277",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223739161903277",
+      "hash": "04b8b4e0a84d552d3ec86bfad7ba80738ff47b0e65728ef1b805de61d73f5e26",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:46.471534+00:00"
+    },
+    "partnerships-advertising.body-upkeep-actions-01.0": {
+      "message_id": "1575223752772419806",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223752772419806",
+      "hash": "0f4d72722df9c99476fed64cc419cda858154b24e1452bface81e1cd7d8da9ab",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:49.746846+00:00"
+    },
+    "partnerships-advertising.divider-before-ai-and-content-policy.0": {
+      "message_id": "1575223766538125395",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223766538125395",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:53.000025+00:00"
+    },
+    "partnerships-advertising.ai-and-content-policy.0": {
+      "message_id": "1575223780501098517",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223780501098517",
+      "hash": "bad9a792696adfdb34c1d6b5d5ae03aa2e307228ee13858debe23a764890cf04",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:56:56.341789+00:00"
+    },
+    "partnerships-advertising.body-ai-and-content-policy-01.0": {
+      "message_id": "1575223797215273173",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223797215273173",
+      "hash": "18a5f978648f2303fec95acd939c3f18ba8e5729813da21fe7abd5275af5d06b",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:00.588726+00:00"
+    },
+    "partnerships-advertising.divider-before-non-roleplay-and-specialized-partnerships.0": {
+      "message_id": "1575223811937407158",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223811937407158",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:03.884642+00:00"
+    },
+    "partnerships-advertising.non-roleplay-and-specialized-partnerships.0": {
+      "message_id": "1575223825887535336",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223825887535336",
+      "hash": "4f991222742180571d4c40393e3422c7f51ef5cd3b54f8e3f46b1193b51c9b03",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:07.164620+00:00"
+    },
+    "partnerships-advertising.body-non-roleplay-and-specialized-partnerships-01.0": {
+      "message_id": "1575223839376277761",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223839376277761",
+      "hash": "6be1dc03087fd937dbaa286daa005e76e7d9a97eb5fd569c1c222383d3b12eee",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:10.488990+00:00"
+    },
+    "partnerships-advertising.divider-before-advertising-rules.0": {
+      "message_id": "1575223853565739128",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223853565739128",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:13.780195+00:00"
+    },
+    "partnerships-advertising.advertising-rules.0": {
+      "message_id": "1575223867494899846",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223867494899846",
+      "hash": "49aa8f62473a377a6eac9ede931d4472ae6cc00aa803dc215061afb85b430aed",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:17.074484+00:00"
+    },
+    "partnerships-advertising.body-advertising-rules-01.0": {
+      "message_id": "1575223881005015132",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223881005015132",
+      "hash": "fd7b19c3ede930e32959d3c0fcf2a054eea870b43cc379765246e68ab168a343",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:20.323941+00:00"
+    },
+    "partnerships-advertising.mixed-age-server-eligibility.0": {
+      "message_id": "1575223894917390377",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223894917390377",
+      "hash": "a94126b8898a8971512b66432244093e2cdfae203b02a1c22c861647177ab94a",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:23.647029+00:00"
+    },
+    "partnerships-advertising.body-mixed-age-server-eligibility-01.0": {
+      "message_id": "1575223908653736057",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223908653736057",
+      "hash": "e7c487894d71b5830425f24e8485ae5eb4cc34ad5bb1ef7e54297441cebc8e99",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:26.905230+00:00"
+    },
+    "partnerships-advertising.tracked-advertising-limits.0": {
+      "message_id": "1575223922490867713",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223922490867713",
+      "hash": "0df7274f5eeecaf2b5277be4ea4bcdf7f91e844094ef1f1b248797ef3c99cad3",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:30.193758+00:00"
+    },
+    "partnerships-advertising.body-tracked-advertising-limits-01.0": {
+      "message_id": "1575223936277549057",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223936277549057",
+      "hash": "73927caf7976e15a6b4cb05adf8fa1317cf8a0514ec7be25e107de80823faf2e",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:33.509568+00:00"
+    },
+    "partnerships-advertising.activity-roles-and-ad-commands.0": {
+      "message_id": "1575223950332657868",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223950332657868",
+      "hash": "921da6aa52d09f77aca9b21ede2a8862e57423155a5b4399755121f137b2d105",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:36.871761+00:00"
+    },
+    "partnerships-advertising.body-activity-roles-and-ad-commands-01.0": {
+      "message_id": "1575223964215672884",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223964215672884",
+      "hash": "eb2e50bd7413502ae887c4194f5cf9cbc1e7a2bc310c7bba6f43dfda1d6f55c1",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:40.219790+00:00"
+    },
+    "partnerships-advertising.divider-before-threads-reactions-and-matchmaker.0": {
+      "message_id": "1575223978065395873",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223978065395873",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:43.426987+00:00"
+    },
+    "partnerships-advertising.threads-reactions-and-matchmaker.0": {
+      "message_id": "1575223993965744209",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223993965744209",
+      "hash": "67251b7b6b5f8dae69ce9073ad162e4c91a02118ba4f4f0876033a0fffb51aa2",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:47.232688+00:00"
+    },
+    "partnerships-advertising.body-threads-reactions-and-matchmaker-01.0": {
+      "message_id": "1575224007664468110",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224007664468110",
+      "hash": "1267254fefe619efbbbfc80dec14db54a3b1a3be0ec793d323c453ee220a506a",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:50.496422+00:00"
+    },
+    "partnerships-advertising.partner-matchmaker.0": {
+      "message_id": "1575224021463728139",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224021463728139",
+      "hash": "2f6cde53cfca52bac1b05ee4bcccb54a2afb955ea718b74a704c9a6374f09896",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:53.784315+00:00"
+    },
+    "partnerships-advertising.body-partner-matchmaker-01.0": {
+      "message_id": "1575224035736948796",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224035736948796",
+      "hash": "961da44c6c26332deedab460068d781f43fe19b1abfab74d3e9714f07c04674a",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:57:57.209286+00:00"
+    },
+    "partnerships-advertising.divider-before-supporter-benefits.0": {
+      "message_id": "1575224049435541534",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224049435541534",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:58:00.489709+00:00"
+    },
+    "partnerships-advertising.supporter-benefits.0": {
+      "message_id": "1575224063662755872",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224063662755872",
+      "hash": "754635ccba3b3491674e88e1db4e1426e5733d6e82b98074f87640c42fbb4273",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:58:03.912408+00:00"
+    },
+    "partnerships-advertising.body-supporter-benefits-01.0": {
+      "message_id": "1575224077746966560",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224077746966560",
+      "hash": "2e6c25d079c19f049967e04fc8ddd17331e63d18f8d9cc8937edea9825666de3",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:58:07.244911+00:00"
+    },
+    "partnerships-advertising.divider-before-referral-program.0": {
+      "message_id": "1575224091504410835",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224091504410835",
+      "hash": "3c96036f7af8cae6e1bd246e89534c34ccf925f2c42dfb2966811adf6d92ad85",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:58:10.571111+00:00"
+    },
+    "partnerships-advertising.referral-program.0": {
+      "message_id": "1575224105521782856",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224105521782856",
+      "hash": "3ff265cb52815837552bb6caa1643e8b0f9aa3f2e1d1983ad31e5ff90654e193",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:58:13.835052+00:00"
+    },
+    "partnerships-advertising.body-referral-program-01.0": {
+      "message_id": "1575224119257989267",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224119257989267",
+      "hash": "dfb66d7a0f4b2c077f5d0c3521d3e0d29053f49802a073bb34d7ce679d3b8a41",
+      "destination": "policies_partnerships_advertising",
+      "stage": "substantive",
+      "resource": "partnerships-advertising",
+      "updated_utc": "2026-11-25T18:58:17.130869+00:00"
+    },
+    "all-ages-rp-server-ads.asset-07.0": {
+      "message_id": "1575224133128552549",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224133128552549",
+      "hash": "0fa2d4eadd39cdd6ef6a93a24495bd19a5bc498a2e4f5e96f8989d6a475fd611",
+      "destination": "all_ages_servers",
+      "stage": "substantive",
+      "resource": "all-ages-rp-server-ads",
+      "updated_utc": "2026-11-25T18:58:20.516469+00:00"
+    },
+    "all-ages-rp-server-ads.title.0": {
+      "message_id": "1575224148257677492",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224148257677492",
+      "hash": "bb0d41db48a7a2a8a3709fde78117a7e59b5aa4d938ee159f8475aae48d51650",
+      "destination": "all_ages_servers",
+      "stage": "substantive",
+      "resource": "all-ages-rp-server-ads",
+      "updated_utc": "2026-11-25T18:58:24.040687+00:00"
+    },
+    "all-ages-rp-server-ads.body-intro-01.0": {
+      "message_id": "1575224162203598879",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224162203598879",
+      "hash": "0e953f7b79fb1c084992000823e3f2f8b225f821499b762f80f00c1b58105b45",
+      "destination": "all_ages_servers",
+      "stage": "substantive",
+      "resource": "all-ages-rp-server-ads",
+      "updated_utc": "2026-11-25T18:58:27.445168+00:00"
+    },
+    "all-ages-rp-server-ads.required-information.0": {
+      "message_id": "1575224176678146229",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224176678146229",
+      "hash": "b89b456498602892a0d0c5c9913ded2498950d4f5301361f8df464525f54b5c9",
+      "destination": "all_ages_servers",
+      "stage": "substantive",
+      "resource": "all-ages-rp-server-ads",
+      "updated_utc": "2026-11-25T18:58:31.136544+00:00"
+    },
+    "all-ages-rp-server-ads.body-required-information-01.0": {
+      "message_id": "1575224191685492898",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224191685492898",
+      "hash": "c22c191e5ce82bda29574a4da6a2239f50672133dd24b8d329a0130616ea409b",
+      "destination": "all_ages_servers",
+      "stage": "substantive",
+      "resource": "all-ages-rp-server-ads",
+      "updated_utc": "2026-11-25T18:58:34.442540+00:00"
+    }
+  },
+  "anchors": {
+    "moderation-tiers.asset-08": {
+      "message_key": "moderation-tiers.asset-08.0",
+      "message_id": "1575223034799849627",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223034799849627"
+    },
+    "moderation-tiers": {
+      "message_key": "moderation-tiers.asset-08.0",
+      "message_id": "1575223034799849627",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223034799849627"
+    },
+    "moderation-tiers.title": {
+      "message_key": "moderation-tiers.title.0",
+      "message_id": "1575223054290653194",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223054290653194"
+    },
+    "moderation-tiers.body-intro-01": {
+      "message_key": "moderation-tiers.body-intro-01.0",
+      "message_id": "1575223068354420757",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223068354420757"
+    },
+    "moderation-tiers.tier-0-correction": {
+      "message_key": "moderation-tiers.tier-0-correction.0",
+      "message_id": "1575223083244191796",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223083244191796"
+    },
+    "moderation-tiers.body-tier-0-correction-01": {
+      "message_key": "moderation-tiers.body-tier-0-correction-01.0",
+      "message_id": "1575223097085132911",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223097085132911"
+    },
+    "moderation-tiers.divider-before-tier-1-non-bannable-misconduct": {
+      "message_key": "moderation-tiers.divider-before-tier-1-non-bannable-misconduct.0",
+      "message_id": "1575223114131050546",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223114131050546"
+    },
+    "moderation-tiers.tier-1-non-bannable-misconduct": {
+      "message_key": "moderation-tiers.tier-1-non-bannable-misconduct.0",
+      "message_id": "1575223130094313523",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223130094313523"
+    },
+    "moderation-tiers.body-tier-1-non-bannable-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-1-non-bannable-misconduct-01.0",
+      "message_id": "1575223143482523693",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223143482523693"
+    },
+    "moderation-tiers.divider-before-tier-2-bannable-misconduct": {
+      "message_key": "moderation-tiers.divider-before-tier-2-bannable-misconduct.0",
+      "message_id": "1575223157575516250",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223157575516250"
+    },
+    "moderation-tiers.tier-2-bannable-misconduct": {
+      "message_key": "moderation-tiers.tier-2-bannable-misconduct.0",
+      "message_id": "1575223171836022966",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223171836022966"
+    },
+    "moderation-tiers.body-tier-2-bannable-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-2-bannable-misconduct-01.0",
+      "message_id": "1575223185299738676",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223185299738676"
+    },
+    "moderation-tiers.divider-before-tier-3-watchlist-eligible-misconduct": {
+      "message_key": "moderation-tiers.divider-before-tier-3-watchlist-eligible-misconduct.0",
+      "message_id": "1575223199002665142",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223199002665142"
+    },
+    "moderation-tiers.tier-3-watchlist-eligible-misconduct": {
+      "message_key": "moderation-tiers.tier-3-watchlist-eligible-misconduct.0",
+      "message_id": "1575223213691109438",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223213691109438"
+    },
+    "moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01.0",
+      "message_id": "1575223227523932283",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223227523932283"
+    },
+    "moderation-tiers.divider-before-tier-4-severe-misconduct": {
+      "message_key": "moderation-tiers.divider-before-tier-4-severe-misconduct.0",
+      "message_id": "1575223242409640000",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223242409640000"
+    },
+    "moderation-tiers.tier-4-severe-misconduct": {
+      "message_key": "moderation-tiers.tier-4-severe-misconduct.0",
+      "message_id": "1575223256145858614",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223256145858614"
+    },
+    "moderation-tiers.body-tier-4-severe-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-4-severe-misconduct-01.0",
+      "message_id": "1575223270255493133",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223270255493133"
+    },
+    "moderation-tiers.divider-before-tier-5-permanent-exclusion": {
+      "message_key": "moderation-tiers.divider-before-tier-5-permanent-exclusion.0",
+      "message_id": "1575223284776042638",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223284776042638"
+    },
+    "moderation-tiers.tier-5-permanent-exclusion": {
+      "message_key": "moderation-tiers.tier-5-permanent-exclusion.0",
+      "message_id": "1575223299108249700",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223299108249700"
+    },
+    "moderation-tiers.body-tier-5-permanent-exclusion-01": {
+      "message_key": "moderation-tiers.body-tier-5-permanent-exclusion-01.0",
+      "message_id": "1575223313582653451",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223313582653451"
+    },
+    "moderation-tiers.divider-before-appeals-and-forgiveness": {
+      "message_key": "moderation-tiers.divider-before-appeals-and-forgiveness.0",
+      "message_id": "1575223328636145775",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223328636145775"
+    },
+    "moderation-tiers.appeals-and-forgiveness": {
+      "message_key": "moderation-tiers.appeals-and-forgiveness.0",
+      "message_id": "1575223343181729895",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223343181729895"
+    },
+    "moderation-tiers.body-appeals-and-forgiveness-01": {
+      "message_key": "moderation-tiers.body-appeals-and-forgiveness-01.0",
+      "message_id": "1575223356947431455",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223356947431455"
+    },
+    "moderation-tiers.divider-before-documentation-and-authorization": {
+      "message_key": "moderation-tiers.divider-before-documentation-and-authorization.0",
+      "message_id": "1575223370688110592",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223370688110592"
+    },
+    "moderation-tiers.documentation-and-authorization": {
+      "message_key": "moderation-tiers.documentation-and-authorization.0",
+      "message_id": "1575223385124896788",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223385124896788"
+    },
+    "moderation-tiers.body-documentation-and-authorization-01": {
+      "message_key": "moderation-tiers.body-documentation-and-authorization-01.0",
+      "message_id": "1575223398492282974",
+      "channel_id": "1575223034799849627",
+      "url": "https://discord.com/channels/716097476754407476/1575223034799849627/1575223398492282974"
+    },
+    "partnerships-advertising.asset-05": {
+      "message_key": "partnerships-advertising.asset-05.0",
+      "message_id": "1575223412622630962",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223412622630962"
+    },
+    "partnerships-advertising": {
+      "message_key": "partnerships-advertising.asset-05.0",
+      "message_id": "1575223412622630962",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223412622630962"
+    },
+    "partnerships-advertising.title": {
+      "message_key": "partnerships-advertising.title.0",
+      "message_id": "1575223427462074388",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223427462074388"
+    },
+    "partnerships-advertising.partnership-basics": {
+      "message_key": "partnerships-advertising.partnership-basics.0",
+      "message_id": "1575223457116061838",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223457116061838"
+    },
+    "partnerships-advertising.body-partnership-basics-01": {
+      "message_key": "partnerships-advertising.body-partnership-basics-01.0",
+      "message_id": "1575223471032508496",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223471032508496"
+    },
+    "partnerships-advertising.standard-partnerships": {
+      "message_key": "partnerships-advertising.standard-partnerships.0",
+      "message_id": "1575223485058519041",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223485058519041"
+    },
+    "partnerships-advertising.body-standard-partnerships-01": {
+      "message_key": "partnerships-advertising.body-standard-partnerships-01.0",
+      "message_id": "1575223498547404975",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223498547404975"
+    },
+    "partnerships-advertising.channel-for-channel-partnerships": {
+      "message_key": "partnerships-advertising.channel-for-channel-partnerships.0",
+      "message_id": "1575223512413511865",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223512413511865"
+    },
+    "partnerships-advertising.body-channel-for-channel-partnerships-01": {
+      "message_key": "partnerships-advertising.body-channel-for-channel-partnerships-01.0",
+      "message_id": "1575223526334529669",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223526334529669"
+    },
+    "partnerships-advertising.mature-partnerships": {
+      "message_key": "partnerships-advertising.mature-partnerships.0",
+      "message_id": "1575223540007968829",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223540007968829"
+    },
+    "partnerships-advertising.body-mature-partnerships-01": {
+      "message_key": "partnerships-advertising.body-mature-partnerships-01.0",
+      "message_id": "1575223554864054303",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223554864054303"
+    },
+    "partnerships-advertising.divider-before-how-to-partner-and-re-pings": {
+      "message_key": "partnerships-advertising.divider-before-how-to-partner-and-re-pings.0",
+      "message_id": "1575223568671969370",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223568671969370"
+    },
+    "partnerships-advertising.how-to-partner-and-re-pings": {
+      "message_key": "partnerships-advertising.how-to-partner-and-re-pings.0",
+      "message_id": "1575223583314280467",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223583314280467"
+    },
+    "partnerships-advertising.body-how-to-partner-and-re-pings-01": {
+      "message_key": "partnerships-advertising.body-how-to-partner-and-re-pings-01.0",
+      "message_id": "1575223597998415964",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223597998415964"
+    },
+    "partnerships-advertising.existing-partnerships-and-re-pings": {
+      "message_key": "partnerships-advertising.existing-partnerships-and-re-pings.0",
+      "message_id": "1575223611835547801",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223611835547801"
+    },
+    "partnerships-advertising.body-existing-partnerships-and-re-pings-01": {
+      "message_key": "partnerships-advertising.body-existing-partnerships-and-re-pings-01.0",
+      "message_id": "1575223625789739131",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223625789739131"
+    },
+    "partnerships-advertising.divider-before-channel-for-channel-tiers": {
+      "message_key": "partnerships-advertising.divider-before-channel-for-channel-tiers.0",
+      "message_id": "1575223638943338632",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223638943338632"
+    },
+    "partnerships-advertising.channel-for-channel-tiers": {
+      "message_key": "partnerships-advertising.channel-for-channel-tiers.0",
+      "message_id": "1575223652998451308",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223652998451308"
+    },
+    "partnerships-advertising.body-channel-for-channel-tiers-01": {
+      "message_key": "partnerships-advertising.body-channel-for-channel-tiers-01.0",
+      "message_id": "1575223668639015053",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223668639015053"
+    },
+    "partnerships-advertising.divider-before-activity-and-upkeep": {
+      "message_key": "partnerships-advertising.divider-before-activity-and-upkeep.0",
+      "message_id": "1575223694379319346",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223694379319346"
+    },
+    "partnerships-advertising.activity-and-upkeep": {
+      "message_key": "partnerships-advertising.activity-and-upkeep.0",
+      "message_id": "1575223711101878325",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223711101878325"
+    },
+    "partnerships-advertising.body-activity-and-upkeep-01": {
+      "message_key": "partnerships-advertising.body-activity-and-upkeep-01.0",
+      "message_id": "1575223725232619592",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223725232619592"
+    },
+    "partnerships-advertising.upkeep-actions": {
+      "message_key": "partnerships-advertising.upkeep-actions.0",
+      "message_id": "1575223739161903277",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223739161903277"
+    },
+    "partnerships-advertising.body-upkeep-actions-01": {
+      "message_key": "partnerships-advertising.body-upkeep-actions-01.0",
+      "message_id": "1575223752772419806",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223752772419806"
+    },
+    "partnerships-advertising.divider-before-ai-and-content-policy": {
+      "message_key": "partnerships-advertising.divider-before-ai-and-content-policy.0",
+      "message_id": "1575223766538125395",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223766538125395"
+    },
+    "partnerships-advertising.ai-and-content-policy": {
+      "message_key": "partnerships-advertising.ai-and-content-policy.0",
+      "message_id": "1575223780501098517",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223780501098517"
+    },
+    "partnerships-advertising.body-ai-and-content-policy-01": {
+      "message_key": "partnerships-advertising.body-ai-and-content-policy-01.0",
+      "message_id": "1575223797215273173",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223797215273173"
+    },
+    "partnerships-advertising.divider-before-non-roleplay-and-specialized-partnerships": {
+      "message_key": "partnerships-advertising.divider-before-non-roleplay-and-specialized-partnerships.0",
+      "message_id": "1575223811937407158",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223811937407158"
+    },
+    "partnerships-advertising.non-roleplay-and-specialized-partnerships": {
+      "message_key": "partnerships-advertising.non-roleplay-and-specialized-partnerships.0",
+      "message_id": "1575223825887535336",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223825887535336"
+    },
+    "partnerships-advertising.body-non-roleplay-and-specialized-partnerships-01": {
+      "message_key": "partnerships-advertising.body-non-roleplay-and-specialized-partnerships-01.0",
+      "message_id": "1575223839376277761",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223839376277761"
+    },
+    "partnerships-advertising.divider-before-advertising-rules": {
+      "message_key": "partnerships-advertising.divider-before-advertising-rules.0",
+      "message_id": "1575223853565739128",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223853565739128"
+    },
+    "partnerships-advertising.advertising-rules": {
+      "message_key": "partnerships-advertising.advertising-rules.0",
+      "message_id": "1575223867494899846",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223867494899846"
+    },
+    "partnerships-advertising.body-advertising-rules-01": {
+      "message_key": "partnerships-advertising.body-advertising-rules-01.0",
+      "message_id": "1575223881005015132",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223881005015132"
+    },
+    "partnerships-advertising.mixed-age-server-eligibility": {
+      "message_key": "partnerships-advertising.mixed-age-server-eligibility.0",
+      "message_id": "1575223894917390377",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223894917390377"
+    },
+    "partnerships-advertising.body-mixed-age-server-eligibility-01": {
+      "message_key": "partnerships-advertising.body-mixed-age-server-eligibility-01.0",
+      "message_id": "1575223908653736057",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223908653736057"
+    },
+    "partnerships-advertising.tracked-advertising-limits": {
+      "message_key": "partnerships-advertising.tracked-advertising-limits.0",
+      "message_id": "1575223922490867713",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223922490867713"
+    },
+    "partnerships-advertising.body-tracked-advertising-limits-01": {
+      "message_key": "partnerships-advertising.body-tracked-advertising-limits-01.0",
+      "message_id": "1575223936277549057",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223936277549057"
+    },
+    "partnerships-advertising.activity-roles-and-ad-commands": {
+      "message_key": "partnerships-advertising.activity-roles-and-ad-commands.0",
+      "message_id": "1575223950332657868",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223950332657868"
+    },
+    "partnerships-advertising.body-activity-roles-and-ad-commands-01": {
+      "message_key": "partnerships-advertising.body-activity-roles-and-ad-commands-01.0",
+      "message_id": "1575223964215672884",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223964215672884"
+    },
+    "partnerships-advertising.divider-before-threads-reactions-and-matchmaker": {
+      "message_key": "partnerships-advertising.divider-before-threads-reactions-and-matchmaker.0",
+      "message_id": "1575223978065395873",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223978065395873"
+    },
+    "partnerships-advertising.threads-reactions-and-matchmaker": {
+      "message_key": "partnerships-advertising.threads-reactions-and-matchmaker.0",
+      "message_id": "1575223993965744209",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575223993965744209"
+    },
+    "partnerships-advertising.body-threads-reactions-and-matchmaker-01": {
+      "message_key": "partnerships-advertising.body-threads-reactions-and-matchmaker-01.0",
+      "message_id": "1575224007664468110",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224007664468110"
+    },
+    "partnerships-advertising.partner-matchmaker": {
+      "message_key": "partnerships-advertising.partner-matchmaker.0",
+      "message_id": "1575224021463728139",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224021463728139"
+    },
+    "partnerships-advertising.body-partner-matchmaker-01": {
+      "message_key": "partnerships-advertising.body-partner-matchmaker-01.0",
+      "message_id": "1575224035736948796",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224035736948796"
+    },
+    "partnerships-advertising.divider-before-supporter-benefits": {
+      "message_key": "partnerships-advertising.divider-before-supporter-benefits.0",
+      "message_id": "1575224049435541534",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224049435541534"
+    },
+    "partnerships-advertising.supporter-benefits": {
+      "message_key": "partnerships-advertising.supporter-benefits.0",
+      "message_id": "1575224063662755872",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224063662755872"
+    },
+    "partnerships-advertising.body-supporter-benefits-01": {
+      "message_key": "partnerships-advertising.body-supporter-benefits-01.0",
+      "message_id": "1575224077746966560",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224077746966560"
+    },
+    "partnerships-advertising.divider-before-referral-program": {
+      "message_key": "partnerships-advertising.divider-before-referral-program.0",
+      "message_id": "1575224091504410835",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224091504410835"
+    },
+    "partnerships-advertising.referral-program": {
+      "message_key": "partnerships-advertising.referral-program.0",
+      "message_id": "1575224105521782856",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224105521782856"
+    },
+    "partnerships-advertising.body-referral-program-01": {
+      "message_key": "partnerships-advertising.body-referral-program-01.0",
+      "message_id": "1575224119257989267",
+      "channel_id": "1575223412622630962",
+      "url": "https://discord.com/channels/716097476754407476/1575223412622630962/1575224119257989267"
+    },
+    "all-ages-rp-server-ads.asset-07": {
+      "message_key": "all-ages-rp-server-ads.asset-07.0",
+      "message_id": "1575224133128552549",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224133128552549"
+    },
+    "all-ages-rp-server-ads": {
+      "message_key": "all-ages-rp-server-ads.asset-07.0",
+      "message_id": "1575224133128552549",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224133128552549"
+    },
+    "all-ages-rp-server-ads.title": {
+      "message_key": "all-ages-rp-server-ads.title.0",
+      "message_id": "1575224148257677492",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224148257677492"
+    },
+    "all-ages-rp-server-ads.body-intro-01": {
+      "message_key": "all-ages-rp-server-ads.body-intro-01.0",
+      "message_id": "1575224162203598879",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224162203598879"
+    },
+    "all-ages-rp-server-ads.required-information": {
+      "message_key": "all-ages-rp-server-ads.required-information.0",
+      "message_id": "1575224176678146229",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224176678146229"
+    },
+    "all-ages-rp-server-ads.body-required-information-01": {
+      "message_key": "all-ages-rp-server-ads.body-required-information-01.0",
+      "message_id": "1575224191685492898",
+      "channel_id": "1575224133128552549",
+      "url": "https://discord.com/channels/716097476754407476/1575224133128552549/1575224191685492898"
+    }
+  },
+  "destinations": {
+    "policies_moderation_tiers": {
+      "thread_id": "1575223034799849627",
+      "forum_id": "1394748425358278846",
+      "name": "Moderation Tiers and Forgiveness"
+    },
+    "policies_partnerships_advertising": {
+      "thread_id": "1575223412622630962",
+      "forum_id": "1394748425358278846",
+      "name": "Partnerships and Advertising"
+    },
+    "all_ages_servers": {
+      "thread_id": "1575224133128552549",
+      "forum_id": "1492616194232942793",
+      "name": "All-Ages RP Server Ads — Rules and Information"
+    }
+  },
+  "manual_links": {}
+}

@@ -1,0 +1,21 @@
+{
+  "job_id": "ba44cfca22874536",
+  "status": "completed",
+  "guild_id": "716097476754407476",
+  "manifest_sha256": "6ea3b0631d4ad1df70625e7141201fd11ea57290d92be968c0c67d2940b83f6c",
+  "cursor": 19,
+  "channel_selector": "policies_moderation_tiers",
+  "publication_phase": "content",
+  "step_count": 19,
+  "message_count": 19,
+  "created_utc": "2026-11-25T16:47:38.416008+00:00",
+  "updated_utc": "2026-11-25T16:48:52.368156+00:00",
+  "pause_reason": null,
+  "error": null,
+  "pending": null,
+  "manual_links": {},
+  "required_bindings": [],
+  "success_count": 19,
+  "edit_count": 0,
+  "unchanged_count": 0
+}

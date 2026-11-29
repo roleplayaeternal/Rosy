@@ -1,0 +1,24 @@
+ROSEHAVEN NEW DISCORD BOT — CONFIGURED
+
+Guild ID: 716097476754407476
+Authorized QOTD/art command users:
+  1196364781297348732
+  101444219532513280
+
+The supplied bot token has been inserted into .env.
+Original QOTD/art X OAuth credentials and Discord webhooks have been imported.
+The old bot token is NOT used. QOTD/art posting history starts fresh.
+
+1. Install the new Discord bot to the Rosehaven server with bot and
+   applications.commands scopes. Enable Server Members Intent.
+2. Extract the ZIP and open the folder in PyCharm.
+3. Install requirements: py -m pip install -r requirements.txt
+4. Run main.py. QOTD/art are enabled but DRY_RUN=true prevents live sends.
+5. Check /status, /preview-qotd, and /preview-art.
+6. To start actual QOTD/art delivery, set DRY_RUN=false in .env and restart.
+7. To publish policies, use /publish_preview and then /publish by the order in
+   publication/rosehaven_publication_publish_order.txt.
+
+Art posts sent to X carry #artmoots #art #drawing.
+The original Amity name merely referred to the QOTD/art bot you supplied;
+this is now one application. Keep this ZIP private because .env contains secrets.

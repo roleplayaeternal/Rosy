@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "guild_id": "716097476754407476",
+  "messages": {
+    "moderation-tiers.title.0": {
+      "message_id": "1575191248896135330",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191248896135330",
+      "hash": "15e2dc1b65378d3f66562d0dd4ab33d88f43e7121b54614924f0f59fc3ef1a43",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:47:40.579399+00:00"
+    },
+    "moderation-tiers.body-intro-01.0": {
+      "message_id": "1575191267011203195",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191267011203195",
+      "hash": "0ca5f1c00d52b2de01a987482ea8d8be9b1aea6167b33a0e4040878b31770c26",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:47:44.723536+00:00"
+    },
+    "moderation-tiers.asset-08.0": {
+      "message_id": "1575191283960381520",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191283960381520",
+      "hash": "d3135d68b0e81935728e21528fb7e41c1913eebac889e198bf7ee41e24c7d96b",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:47:48.519185+00:00"
+    },
+    "moderation-tiers.tier-0-correction.0": {
+      "message_id": "1575191298502037636",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191298502037636",
+      "hash": "2a1d161d3c55f971b6636ee13044d092e9af3253806f9689bb110f2ef8be128d",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:47:51.891203+00:00"
+    },
+    "moderation-tiers.body-tier-0-correction-01.0": {
+      "message_id": "1575191321436491787",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191321436491787",
+      "hash": "338b1c12a74e6cb81dad61dab512c54ef3228a862fda643a70dd3f2c4fc6acc3",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:47:57.474460+00:00"
+    },
+    "moderation-tiers.tier-1-non-bannable-misconduct.0": {
+      "message_id": "1575191335944593451",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191335944593451",
+      "hash": "111c6394d213f84c239bc9cb47422e1c814fe9258e600c9bf09a393774909869",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:00.856318+00:00"
+    },
+    "moderation-tiers.body-tier-1-non-bannable-misconduct-01.0": {
+      "message_id": "1575191351069245624",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191351069245624",
+      "hash": "3b2578cb8c27f427a5fdb2b063b8d1e596f0d5ffa72e573d28a51b567fcc8f1b",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:05.161917+00:00"
+    },
+    "moderation-tiers.tier-2-bannable-misconduct.0": {
+      "message_id": "1575191372124790865",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191372124790865",
+      "hash": "0a41262518c159db7720c37e68a0ad3ef18a8cc43e32a132f1cf321630011b3a",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:09.455333+00:00"
+    },
+    "moderation-tiers.body-tier-2-bannable-misconduct-01.0": {
+      "message_id": "1575191386293145797",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191386293145797",
+      "hash": "3e1d33fce46e6abf0dbbfd56b6a062a73d9fdce900938050e8ec5737f0ecc854",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:12.963926+00:00"
+    },
+    "moderation-tiers.tier-3-watchlist-eligible-misconduct.0": {
+      "message_id": "1575191401094844567",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191401094844567",
+      "hash": "c9747dce13ff6f17875e907fd32f20d762f968e6bbfb74417fde251bed74bf19",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:16.366089+00:00"
+    },
+    "moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01.0": {
+      "message_id": "1575191416223572061",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191416223572061",
+      "hash": "953dbe3d30c4ba7ef9128a5dda7f149626e037966bd2419cdd03d99d404a465a",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:20.051741+00:00"
+    },
+    "moderation-tiers.tier-4-severe-misconduct.0": {
+      "message_id": "1575191430425477345",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191430425477345",
+      "hash": "2010ea28120fe179a105669805d990068bc9fbad4dd27b7b5d1908338d04e7aa",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:23.394520+00:00"
+    },
+    "moderation-tiers.body-tier-4-severe-misconduct-01.0": {
+      "message_id": "1575191445126516888",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191445126516888",
+      "hash": "08490e17661fabe7d27e4c3a79488d7d1b3f474876dc2574744196f4e1eac946",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:26.862353+00:00"
+    },
+    "moderation-tiers.tier-5-permanent-exclusion.0": {
+      "message_id": "1575191459009794251",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191459009794251",
+      "hash": "5d527ad615e0b4bffed6faf387e1a7c3f481e4587c77fdf28e6f9b32a8a5b48b",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:30.190964+00:00"
+    },
+    "moderation-tiers.body-tier-5-permanent-exclusion-01.0": {
+      "message_id": "1575191473513562245",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191473513562245",
+      "hash": "2e469e0d5b53493bad411799fea9ebf493d6e7fdb07f3e56fd6d49679566e2e5",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:33.625021+00:00"
+    },
+    "moderation-tiers.appeals-and-forgiveness.0": {
+      "message_id": "1575191493457739989",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191493457739989",
+      "hash": "44f2cd85d348035040a367890ee98c000a404e65a53cd03acc8262bdaa3be8fb",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:38.529077+00:00"
+    },
+    "moderation-tiers.body-appeals-and-forgiveness-01.0": {
+      "message_id": "1575191511346450645",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191511346450645",
+      "hash": "964c04847540ad17a62c52b743200d04425d463a26d3b02c55329d2d550f33ea",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:42.640068+00:00"
+    },
+    "moderation-tiers.documentation-and-authorization.0": {
+      "message_id": "1575191525590306959",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191525590306959",
+      "hash": "a8277a0323c96a8861cea1813ba07f7e0f9c2e6d5f3a6673634db452e39710d1",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:45.984784+00:00"
+    },
+    "moderation-tiers.body-documentation-and-authorization-01.0": {
+      "message_id": "1575191539158618265",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191539158618265",
+      "hash": "a233d596533a27458675fd27cd439963eeb7a3e84a426a82b2efa32847172c6c",
+      "destination": "policies_moderation_tiers",
+      "stage": "substantive",
+      "resource": "moderation-tiers",
+      "updated_utc": "2026-11-25T16:48:49.336463+00:00"
+    }
+  },
+  "anchors": {
+    "moderation-tiers.title": {
+      "message_key": "moderation-tiers.title.0",
+      "message_id": "1575191248896135330",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191248896135330"
+    },
+    "moderation-tiers": {
+      "message_key": "moderation-tiers.title.0",
+      "message_id": "1575191248896135330",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191248896135330"
+    },
+    "moderation-tiers.body-intro-01": {
+      "message_key": "moderation-tiers.body-intro-01.0",
+      "message_id": "1575191267011203195",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191267011203195"
+    },
+    "moderation-tiers.asset-08": {
+      "message_key": "moderation-tiers.asset-08.0",
+      "message_id": "1575191283960381520",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191283960381520"
+    },
+    "moderation-tiers.tier-0-correction": {
+      "message_key": "moderation-tiers.tier-0-correction.0",
+      "message_id": "1575191298502037636",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191298502037636"
+    },
+    "moderation-tiers.body-tier-0-correction-01": {
+      "message_key": "moderation-tiers.body-tier-0-correction-01.0",
+      "message_id": "1575191321436491787",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191321436491787"
+    },
+    "moderation-tiers.tier-1-non-bannable-misconduct": {
+      "message_key": "moderation-tiers.tier-1-non-bannable-misconduct.0",
+      "message_id": "1575191335944593451",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191335944593451"
+    },
+    "moderation-tiers.body-tier-1-non-bannable-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-1-non-bannable-misconduct-01.0",
+      "message_id": "1575191351069245624",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191351069245624"
+    },
+    "moderation-tiers.tier-2-bannable-misconduct": {
+      "message_key": "moderation-tiers.tier-2-bannable-misconduct.0",
+      "message_id": "1575191372124790865",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191372124790865"
+    },
+    "moderation-tiers.body-tier-2-bannable-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-2-bannable-misconduct-01.0",
+      "message_id": "1575191386293145797",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191386293145797"
+    },
+    "moderation-tiers.tier-3-watchlist-eligible-misconduct": {
+      "message_key": "moderation-tiers.tier-3-watchlist-eligible-misconduct.0",
+      "message_id": "1575191401094844567",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191401094844567"
+    },
+    "moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-3-watchlist-eligible-misconduct-01.0",
+      "message_id": "1575191416223572061",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191416223572061"
+    },
+    "moderation-tiers.tier-4-severe-misconduct": {
+      "message_key": "moderation-tiers.tier-4-severe-misconduct.0",
+      "message_id": "1575191430425477345",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191430425477345"
+    },
+    "moderation-tiers.body-tier-4-severe-misconduct-01": {
+      "message_key": "moderation-tiers.body-tier-4-severe-misconduct-01.0",
+      "message_id": "1575191445126516888",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191445126516888"
+    },
+    "moderation-tiers.tier-5-permanent-exclusion": {
+      "message_key": "moderation-tiers.tier-5-permanent-exclusion.0",
+      "message_id": "1575191459009794251",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191459009794251"
+    },
+    "moderation-tiers.body-tier-5-permanent-exclusion-01": {
+      "message_key": "moderation-tiers.body-tier-5-permanent-exclusion-01.0",
+      "message_id": "1575191473513562245",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191473513562245"
+    },
+    "moderation-tiers.appeals-and-forgiveness": {
+      "message_key": "moderation-tiers.appeals-and-forgiveness.0",
+      "message_id": "1575191493457739989",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191493457739989"
+    },
+    "moderation-tiers.body-appeals-and-forgiveness-01": {
+      "message_key": "moderation-tiers.body-appeals-and-forgiveness-01.0",
+      "message_id": "1575191511346450645",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191511346450645"
+    },
+    "moderation-tiers.documentation-and-authorization": {
+      "message_key": "moderation-tiers.documentation-and-authorization.0",
+      "message_id": "1575191525590306959",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191525590306959"
+    },
+    "moderation-tiers.body-documentation-and-authorization-01": {
+      "message_key": "moderation-tiers.body-documentation-and-authorization-01.0",
+      "message_id": "1575191539158618265",
+      "channel_id": "1575191248896135330",
+      "url": "https://discord.com/channels/716097476754407476/1575191248896135330/1575191539158618265"
+    }
+  },
+  "destinations": {
+    "policies_moderation_tiers": {
+      "thread_id": "1575191248896135330",
+      "forum_id": "1394748425358278846",
+      "name": "Moderation Tiers and Forgiveness"
+    }
+  },
+  "manual_links": {}
+}

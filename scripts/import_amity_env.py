@@ -21,14 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATE_KEYS = {
     'DISCORD_QOTD_WEBHOOK_URL', 'DISCORD_ART_WEBHOOK_URL',
     'DISCORD_QOTD_ROLE_ID', 'DISCORD_QOTD_OPT_OUT_URL',
-    'DISCORD_ALLOWED_USER_IDS', 'X_API_KEY', 'X_API_SECRET',
+    'X_API_KEY', 'X_API_SECRET',
     'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET', 'X_USERNAME',
     'X_QOTD_COMMUNITY_ID', 'TZ', 'QOTD_POST_TIME', 'ART_POST_TIME',
-    'SCHEDULER_INTERVAL_SECONDS', 'QOTD_MODE', 'DRY_RUN', 'LOG_LEVEL',
+    'SCHEDULER_INTERVAL_SECONDS', 'QOTD_MODE', 'LOG_LEVEL',
 }
 # DISCORD_TOKEN, DISCORD_APPLICATION_ID, DISCORD_PUBLIC_KEY,
 # X_CLIENT_ID, X_CLIENT_SECRET, X_BEARER_TOKEN, and prior STATE_PATH
-# are intentionally not imported.
+# are intentionally not imported. The new bot's DISCORD_ALLOWED_USER_IDS
+# and DRY_RUN safety setting are also preserved instead of copying the old bot's.
 
 
 def read_settings(path: Path) -> dict[str, str | None]:
@@ -70,12 +71,15 @@ def main() -> None:
         if source.get(key):
             target[key] = source[key]
     target['AMITY_ENABLED'] = 'false'
+    # Keep the operator's current allowlist and dry-run safety flag unchanged.
+    target.setdefault('DISCORD_ALLOWED_USER_IDS', '1196364781297348732,101444219532513280')
+    target.setdefault('DRY_RUN', 'true')
     write_settings(args.target, target)
     print('Amity X/webhook/scheduling configuration migrated; secrets were not printed.')
     print('Retained the combined bot Discord identity; original Discord token NOT imported.')
     print(f'Updated: {args.target}')
     print('NEXT: set DISCORD_BOT_TOKEN and DISCORD_GUILD_ID for the Rosehaven bot.')
-    print('NEXT: restore the original QOTD state/state.json to amity_engagement/state/state.json.')
+    print('NEXT: restore posting history only if the old bot has already posted.')
     print('NEXT: stop the old Amity service and set AMITY_ENABLED=true after review.')
 
 

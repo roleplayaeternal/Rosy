@@ -1,0 +1,43 @@
+{
+  "job_id": "0e152670892a44b4",
+  "status": "paused",
+  "guild_id": "716097476754407476",
+  "manifest_sha256": "b39d4c7eb73f99cda926d8d48898b392825a9ca97ced8d46dd78d3157bac888f",
+  "cursor": 130,
+  "channel_selector": "",
+  "publication_phase": "all",
+  "step_count": 753,
+  "message_count": 745,
+  "created_utc": "2026-11-25T22:46:36.557371+00:00",
+  "updated_utc": "2026-11-25T22:56:35.268702+00:00",
+  "notify_user_id": "1196364781297348732",
+  "notify_channel_id": "874522010804441139",
+  "current_step": {
+    "key": "adult-personal-rp-ads.yagpdb-checkpoint",
+    "resource": "adult-personal-rp-ads",
+    "destination": "adult_personal_rp_ads",
+    "stage": "substantive"
+  },
+  "pause_reason": "Run the required YAGPDB command for 18+ Personal RP Ads. Copy the created Discord message URL, use /publish_bind with key yagpdb_adult_personal_rp_ads_post and this job ID, then /publish_resume.",
+  "error": null,
+  "pending": null,
+  "manual_links": {
+    "yagpdb_all_ages_servers_post": "https://discord.com/channels/716097476754407476/1575282772304724070/1575282944560472115",
+    "yagpdb_mature_rp_servers_post": "https://discord.com/channels/716097476754407476/1575283496136478883/1575283636117438648"
+  },
+  "required_bindings": [
+    "yagpdb_adult_personal_rp_ads_post"
+  ],
+  "emoji_markup": {
+    "rhblackrose": "<:rhblackrose:1575218455186120826>",
+    "rhblurose": "<:rhblurose:1575209675182579783>",
+    "rhcyanrose": "<:rhcyanrose:1575210101663342753>",
+    "rhgoldenrose": "<:rhgoldenrose:1575210127445856306>",
+    "rhgreenrose": "<:rhgreenrose:1575210151311442031>",
+    "rhpurplerose": "<:rhpurplerose:1575210202800717984>",
+    "rhredrose": "<:rhredrose:1575210234123919420>"
+  },
+  "success_count": 127,
+  "edit_count": 0,
+  "unchanged_count": 0
+}

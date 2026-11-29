@@ -1,0 +1,39 @@
+{
+  "job_id": "921edd98ba4c4d89",
+  "status": "paused",
+  "guild_id": "716097476754407476",
+  "manifest_sha256": "6d5d0858afe77e6386632ebf31b3bdd5c7712d1820d8601f463042b069e384b0",
+  "cursor": 118,
+  "channel_selector": "",
+  "publication_phase": "all",
+  "step_count": 957,
+  "message_count": 922,
+  "created_utc": "2026-11-26T09:19:41.913261+00:00",
+  "updated_utc": "2026-11-26T09:27:45.385936+00:00",
+  "notify_user_id": "1196364781297348732",
+  "notify_channel_id": "874522010804441139",
+  "current_step": {
+    "key": "all-ages-rp-server-ads.body-required-information-01-private-content-continuation-part-2.0",
+    "resource": "all-ages-rp-server-ads",
+    "destination": "all_ages_servers",
+    "stage": "substantive"
+  },
+  "pause_reason": "Paused by an administrator. Use /publish_resume to continue.",
+  "error": null,
+  "pending": null,
+  "manual_links": {},
+  "required_bindings": [],
+  "emoji_markup": {
+    "rhblackrose": "<:rhblackrose:1575218455186120826>",
+    "rhblurose": "<:rhblurose:1575209675182579783>",
+    "rhcyanrose": "<:rhcyanrose:1575210101663342753>",
+    "rhgoldenrose": "<:rhgoldenrose:1575210127445856306>",
+    "rhgreenrose": "<:rhgreenrose:1575210151311442031>",
+    "rhpinkrose": "<:rhpinkrose:1575210172563857458>",
+    "rhpurplerose": "<:rhpurplerose:1575210202800717984>",
+    "rhredrose": "<:rhredrose:1575210234123919420>"
+  },
+  "success_count": 116,
+  "edit_count": 0,
+  "unchanged_count": 0
+}

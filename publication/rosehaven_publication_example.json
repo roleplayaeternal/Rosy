@@ -12,11 +12,18 @@
   "external_links": {
     "ban_appeal_form": "https://example.com/ban-appeal"
   },
-  "manual_links": ["yagpdb_roleplay_post"],
+  "manual_links": [
+    "yagpdb_roleplay_post"
+  ],
   "destinations": {
     "policies": {
-      "type": "channel",
-      "channel_id": "234567890123456789"
+      "type": "auto",
+      "channel_id": "234567890123456789",
+      "create_thread": {
+        "name": "Moderation Tiers and Forgiveness",
+        "pin": true,
+        "tag_ids": []
+      }
     },
     "roleplay_rules": {
       "type": "forum",
@@ -39,7 +46,7 @@
       "destination": "policies",
       "audience": "public",
       "make_index": true,
-      "index_title": "# > :rhredrose: ***__`INDEX`__***",
+      "index_title": "# > :rhredrose: ***__INDEX__***",
       "blocks": [
         {
           "type": "title",
@@ -52,9 +59,14 @@
           "asset": "red_banner"
         },
         {
+          "type": "divider",
+          "id": "divider-before-tier-zero",
+          "asset": "red_divider"
+        },
+        {
           "type": "heading",
           "id": "tier-zero",
-          "text": "## > :rhredrose: ***__`TIER 0 — CORRECTION`__***",
+          "text": "## > :rhredrose: ***__TIER 0 — CORRECTION__***",
           "index_label": "TIER 0 — CORRECTION"
         },
         {
@@ -64,13 +76,13 @@
         },
         {
           "type": "divider",
-          "id": "divider-one",
+          "id": "divider-before-tier-one",
           "asset": "red_divider"
         },
         {
           "type": "heading",
           "id": "tier-one",
-          "text": "## > :rhredrose: ***__`TIER 1 — NON-BANNABLE MISCONDUCT`__***",
+          "text": "## > :rhredrose: ***__TIER 1 — NON-BANNABLE MISCONDUCT__***",
           "index_label": "TIER 1 — NON-BANNABLE MISCONDUCT"
         },
         {
@@ -97,13 +109,18 @@
         {
           "type": "title",
           "id": "title",
-          "text": "# > :rhredrose: ***__`ROLEPLAY RULES`__***"
+          "text": "# > :rhredrose: ***__ROLEPLAY RULES__***"
+        },
+        {
+          "type": "divider",
+          "id": "divider-before-overview",
+          "asset": "red_divider"
         },
         {
           "type": "heading",
           "id": "overview",
           "index_label": "OVERVIEW",
-          "text": "## > :rhredrose: ***__`OVERVIEW`__***"
+          "text": "## > :rhredrose: ***__OVERVIEW__***"
         },
         {
           "type": "body",
@@ -114,7 +131,9 @@
           "type": "pause",
           "id": "yagpdb-checkpoint",
           "message": "Run the relevant YAGPDB command in the roleplay channel. Then register its message URL with /publish_bind key:yagpdb_roleplay_post and resume this job.",
-          "binds": ["yagpdb_roleplay_post"]
+          "binds": [
+            "yagpdb_roleplay_post"
+          ]
         },
         {
           "type": "body",

@@ -1,0 +1,38 @@
+{
+  "job_id": "fc1a433ca198415c",
+  "status": "paused",
+  "guild_id": "716097476754407476",
+  "manifest_sha256": "5c042076fb03f7a685101e5b341b89a52cbb27df576dcfcfdb264ff3883a017a",
+  "cursor": 103,
+  "channel_selector": "",
+  "publication_phase": "all",
+  "step_count": 898,
+  "message_count": 871,
+  "created_utc": "2026-11-26T08:24:03.416969+00:00",
+  "updated_utc": "2026-11-26T08:30:13.050098+00:00",
+  "notify_user_id": "1196364781297348732",
+  "notify_channel_id": "874522010804441139",
+  "current_step": {
+    "key": "channel-boundary-100",
+    "resource": "partnerships-advertising",
+    "destination": "policies_partnerships_advertising",
+    "stage": "footers"
+  },
+  "pause_reason": "Channel publication segment finished. Use /publish_resume when ready.",
+  "error": null,
+  "pending": null,
+  "manual_links": {},
+  "required_bindings": [],
+  "emoji_markup": {
+    "rhblackrose": "<:rhblackrose:1575218455186120826>",
+    "rhblurose": "<:rhblurose:1575209675182579783>",
+    "rhcyanrose": "<:rhcyanrose:1575210101663342753>",
+    "rhgoldenrose": "<:rhgoldenrose:1575210127445856306>",
+    "rhgreenrose": "<:rhgreenrose:1575210151311442031>",
+    "rhpurplerose": "<:rhpurplerose:1575210202800717984>",
+    "rhredrose": "<:rhredrose:1575210234123919420>"
+  },
+  "success_count": 101,
+  "edit_count": 0,
+  "unchanged_count": 0
+}

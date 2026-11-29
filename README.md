@@ -1,66 +1,102 @@
-# Rosehaven Discord Bot
+# Rosehaven + Amity: one Discord bot process
 
-Source code for the Rosehaven Discord bot: Discord guild configuration export/import, a resumable policy/documentation publisher, and the integrated Amity QOTD/art scheduler.
+This is a merge of two existing codebases into **one** `main.py` entry point:
 
-This repository was assembled from Rosehaven project files available on **2026-11-25**. It is **not** a live clone of the user’s Windows PyCharm folder. Compare any subsequent local edits before replacing a running deployment.
+- Rosehaven guild configuration export/import, safe preview/apply, channel management, and resumable policy JSON publishing.
+- Amity's approved daily Question of the Day (QOTD) and monthly art prompts, publishing through its original Discord webhooks and X Community.
 
-## Features
+The Amity automation is an **integrated service**, NOT a second `discord.Client` or second login. One process uses `DISCORD_BOT_TOKEN` for Rosehaven; the webhook URLs decide where QOTD/art messages appear. The admin slash commands can optionally be registered in another guild.
 
-- Guild configuration export and controlled import with preview.
-- Forum-aware publication from a private publication manifest (not included in this public repository), including square opening art, horizontal banners, section dividers, index dividers and footer art.
-- `/publish_preview`, `/publish`, checkpoint notification, `/publish_bind` and `/publish_resume` with automatic job selection when unambiguous.
-- **`/publish_reset confirm: RESET`**: administrator-only backup and reset of publisher records without deleting Discord posts or channel-operation history.
-- Channel operation preview/apply commands.
-- Optional Amity QOTD/art integration (off by default) with persisted posting state.
-- Docker image and Compose configuration for a long-running server.
+## Start from PyCharm / Windows
 
-## Quick start (Windows / Python)
+**This is the private, preconfigured distribution.** The `.env` file already
+contains the new Discord bot token supplied for this project, the two authorized
+user IDs, and the original QOTD/art webhook and X credentials. There is no
+need to run the Amity migration script or provide additional tokens. Keep this
+archive and `.env` private.
 
-Use Python 3.12 or newer.
+Use Python 3.12 or newer. Open the extracted folder in PyCharm, using the project
+root as the working directory. In the Terminal:
 
 ```powershell
 py -m pip install -r requirements.txt
-Copy-Item .env.example .env
-# Edit .env and enter your own DISCORD_BOT_TOKEN.
-py scripts/check_publication.py
 py main.py
 ```
 
-Use `/publish_preview` in Discord before any live publication. Set `channel: ALL` and `phase: all` for the ordered complete plan. When paused, complete the YAGPDB step, run `/publish_bind` with the message URL, and then `/publish_resume`.
+**Do not copy `.env.example` over the included `.env`.** The included `.env`
+uses `AMITY_ENABLED=true` and `DRY_RUN=true` initially. The integrated QOTD/art
+scheduler and slash commands are active, but live QOTD/art sends are disabled
+for testing. Check `/status`, `/preview-qotd`, and `/preview-art`. When ready
+to send QOTD/art to X and the original configured Discord webhooks, set
+`DRY_RUN=false` in `.env` and restart. The scheduler can publish due jobs
+immediately after startup.
 
-**Forum tags:** The real publication manifest is **not checked in** because it includes internal policies and staff guidelines. Copy it privately to `publication/rosehaven_publication_full_from_live_policies.json` on your deployment machine; do not commit it. The included `publication/rosehaven_publication_example.json` is an example only. If your forum requires tags, run `py scripts/configure_forum_tags.py` on the deployed machine. Replacing a working manifest without copying those selections can make the full preview fail.
+This is **one bot connection**; there is no second Amity bot process to run.
+Stop the original QOTD/art bot if it is still running to avoid duplicates.
+The user reported no prior posts, so no posting-state migration is needed.
 
-## Deploy to a VPS
+### Existing Amity Docker state
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Docker Compose, persisted state, safe upgrades and backups. GitHub stores the source; it does not run the Discord bot continuously.
+The original Amity Compose service used a named volume `qotd_art_bot_state`, mounted at `/app/state`. Extract its current `state.json` before stopping/discarding that volume, then put a copy in `amity_engagement/state/state.json`. The **Docker Compose project prefix can change the actual volume name**, so use `docker volume ls` to identify your deployment's actual named volume. If there was no prior successful post, an empty state file can be created automatically; do not create one if you need to retain posting history.
+
+### Docker alternative
 
 ```bash
-cp .env.example .env
-# Add DISCORD_BOT_TOKEN and review settings in .env.
 docker compose up -d --build
 docker compose logs -f rosehaven-amity-bot
 ```
 
-The Compose file mounts `publication_state`, `exports` and Amity state so a rebuild does not erase publishing progress. Run **one instance only**. Before switching from Windows to the server, migrate publication-state files from the live installation if you intend to continue an active publication.
+The merged Compose file runs **one** service and bind-mounts `publication_state/`, `exports/`, and `amity_engagement/state/` so both systems keep their data across rebuilds. Set up `.env` before using Compose. Secrets are passed at runtime and excluded from the built image.
 
-## GitHub
+## Slash commands
 
-This repository is **public**. Never commit `.env`, bot tokens, webhook URLs, X secrets, raw exports, or saved publication-state files. The `.gitignore` excludes common local secrets and state.
+| Rosehaven (configured guild) | Amity (configured command guild; allowlisted users only) |
+| --- | --- |
+| `/export_ids` | `/status` |
+| `/import_preview`, `/import_apply` | `/preview-qotd`, `/preview-art` |
+| `/publish_preview`, `/publish` | `/post-qotd`, `/force-qotd`, `/post-art` |
+| `/publish_status`, `/publish_pause`, `/publish_resume`, `/publish_bind`, `/publish_reconcile`, `/publish_links` | |
+| `/channels_preview`, `/channels_apply` | |
 
-Canonical repository: https://github.com/roleplayaeternal/Rosy. Do not check in operational state, restricted staff documentation, or credentials.
+The Rosehaven commands still require the configured guild and administrator permission. Amity commands require explicit inclusion in `DISCORD_ALLOWED_USER_IDS`, regardless of administrator status; `/status` and previews are ephemeral. If `AMITY_COMMAND_GUILD_ID` differs from `DISCORD_GUILD_ID`, the same bot application **must be invited/installed in both guilds**. The QOTD/art webhook posts still go to their configured URLs, irrespective of admin-command guild.
 
-## Testing
+## Schedules and behavior
+
+The original QOTD/art schedule was preserved: QOTD daily **12:00 America/Chicago**, art package on the **first of every month at 10:00 America/Chicago**, with a check every 60 seconds. The scheduler catches up when starting after its scheduled time. `/force-qotd` posts today's daily job early; `/post-qotd` and `/post-art` use the same saved idempotency state. An async lock now serializes manual vs scheduled publishing for each job type within this one process. If DRY_RUN=true, X/Discord sends are suppressed, but original publishing logic is exercised.
+
+X art-prompt posts (including the thread header, monthly prompt, and each trend prompt) automatically use `#artmoots #art #drawing`. Daily QOTD posts are unchanged.
+
+Content remains in `amity_engagement/content/` with 365 worldbuilding QOTDs, 365 character QOTDs, and 12 monthly art prompts. The separate QOTD state is `amity_engagement/state/state.json`. The original source's X `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_BEARER_TOKEN` are intentionally omitted because the current publisher uses the X OAuth 1.0a keys only.
+
+## Rosehaven publication data
+
+Upload `publication/rosehaven_publication_full_from_live_policies.json` to `/publish_preview` first, then publish by the destination and phase specified in `publication/rosehaven_publication_publish_order.txt`. The JSON contains the 9 planned YAGPDB checkpoints in advertising forums and Server Info, with `publish_bind` and `publish_resume` for manual steps. Keep the **same JSON** between phases. Forum thread creation uses its configured forum ID; it does not select forum destinations by channel name.
+
+Saved per-message links, jobs, and forum-thread IDs live in `publication_state/`, separately from Amity's state. Preserve this folder when upgrading. The merged publisher is now **write-once**: rerunning an unchanged message skips it without editing, and changed content for an existing message ID stops the job with an error rather than altering or duplicating that message. Publish the ordered content/navigation phases to ensure all links are resolved before sending. Corrections to an already posted message require a separate, explicitly planned procedure. See `publication/rosehaven_publication_publish_order.txt`.
+
+## Verification
+
+From project root:
 
 ```bash
-python -m pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q tests
-python scripts/check_publication.py
+python scripts/validate_content.py
+python scripts/preview_schedule.py 2026-11-21 --days 7
 ```
 
-Offline tests do not send to Discord or X; a live `/publish_preview` is still required for channel permissions, forum tags, custom emojis and link resolution.
+These checks do not post to Discord or X. Use `/publish_preview` before live Rosehaven publishing. Live Discord permissions, OAuth credentials, webhook delivery, and scheduled network posting must be verified in the deployed environment.
 
-**Source limitations:** The optional Amity integration comes from the last available integrated project bundle; review its schedule/environment settings against your current deployment before enabling it. The YAGPDB CC #274 code lives in YAGPDB, not in this Python bot; you must manage that command separately.
+## Security
 
-## Public-source scope
+**This private distribution intentionally includes `.env` with the supplied new bot token and the earlier X/webhook credentials, as requested.** Do not upload this ZIP, `.env`, or its contents to public repositories or channels. `.env` is excluded by `.gitignore` and `.dockerignore` from ordinary source/image publishing.
 
-The internal staff/policies publication JSON, YAGPDB command exports, forum tag choices, stored messages, job IDs and raw guild exports are deliberately **excluded**. The bot can run with its `.env` configured, but complete documentation publication requires the private manifest copied to the host. To publish the private content to the same GitHub repository, first change its visibility to **private**.
+## New bot checklist
+
+1. Discord Developer Portal → this new application → Bot: enable **Server Members Intent**. `main.py` requests member access for configuration export; Message Content Intent is not requested.
+2. Install the new bot in the Rosehaven server with **bot** and **applications.commands** scopes. Grant View Channels, Send Messages, Read Message History, Create Public Threads, Send Messages in Threads, Manage Threads, and relevant management permissions for config updates.
+3. The private ZIP already contains `.env` populated with the new bot token, original X/webhook configuration, guild ID, and authorized user IDs. Do not overwrite it with `.env.example`.
+4. Install dependencies and run `main.py` in PyCharm. Test `/status`, `/preview-qotd`, and `/preview-art` while `DRY_RUN=true`.
+5. Set `DRY_RUN=false` and restart only when ready for scheduled live QOTD/art posting. Daily QOTD and monthly art jobs use separate webhook destinations. X art messages include `#artmoots #art #drawing`.
+6. Upload the publication JSON to `/publish_preview`, then use `/publish` according to the included publication order. Publishing docs is always an explicit action, unaffected by the QOTD dry-run flag.
+
+The original QOTD/art subsystem was previously named Amity. The name in module paths is retained for compatibility; it is not a separate running bot.

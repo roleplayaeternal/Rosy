@@ -1,0 +1,40 @@
+{
+  "job_id": "ee59f75a03334195",
+  "status": "paused",
+  "guild_id": "716097476754407476",
+  "manifest_sha256": "5df015f40baaa551c64bb3f8ec3faa9af29c1da92deb0a0a1ce12069477f330c",
+  "cursor": 87,
+  "channel_selector": "",
+  "publication_phase": "all",
+  "step_count": 736,
+  "message_count": 728,
+  "created_utc": "2026-11-25T19:28:48.941691+00:00",
+  "updated_utc": "2026-11-25T19:33:51.689264+00:00",
+  "notify_user_id": "1196364781297348732",
+  "notify_channel_id": "874522010804441139",
+  "current_step": {
+    "key": "all-ages-rp-server-ads.yagpdb-checkpoint",
+    "resource": "all-ages-rp-server-ads",
+    "destination": "all_ages_servers",
+    "stage": "substantive"
+  },
+  "pause_reason": "Run the required YAGPDB command for All-Ages RP Server Ads. Copy the created Discord message URL, use /publish_bind with key yagpdb_all_ages_servers_post and this job ID, then /publish_resume.",
+  "error": null,
+  "pending": null,
+  "manual_links": {},
+  "required_bindings": [
+    "yagpdb_all_ages_servers_post"
+  ],
+  "emoji_markup": {
+    "rhblackrose": "<:rhblackrose:1575218455186120826>",
+    "rhblurose": "<:rhblurose:1575209675182579783>",
+    "rhcyanrose": "<:rhcyanrose:1575210101663342753>",
+    "rhgoldenrose": "<:rhgoldenrose:1575210127445856306>",
+    "rhgreenrose": "<:rhgreenrose:1575210151311442031>",
+    "rhpurplerose": "<:rhpurplerose:1575210202800717984>",
+    "rhredrose": "<:rhredrose:1575210234123919420>"
+  },
+  "success_count": 86,
+  "edit_count": 0,
+  "unchanged_count": 0
+}

@@ -64,10 +64,6 @@ def extension(monkeypatch):
     discord.ForumChannel = ForumChannel
     discord.HTTPException = HTTPException
     discord.AllowedMentions = types.SimpleNamespace(none=lambda: object())
-    class Embed:
-        def __init__(self): self.image_url = None
-        def set_image(self, *, url): self.image_url = url
-    discord.Embed = Embed
     monkeypatch.setitem(sys.modules, "discord", discord)
     monkeypatch.setitem(sys.modules, "discord.app_commands", app_commands)
     sys.modules.pop("rosehaven_extension", None)
@@ -95,15 +91,13 @@ def _service(extension, mapping):
 
 def test_complete_manifest_compiles_with_auto_destinations():
     path = Path(__file__).resolve().parents[1] / "publication" / "rosehaven_publication_full_from_live_policies.json"
-    if not path.exists():
-        pytest.skip("Production publication manifest is intentionally excluded from public repository")
     doc = json.loads(path.read_text(encoding="utf-8"))
     assert doc["destinations"]["policies_moderation_tiers"]["type"] == "auto"
     assert doc["destinations"]["staff_guide"]["forum_per_resource"] is True
     assert selected_destinations(doc, "policies_moderation_tiers") == {"policies_moderation_tiers"}
     assert len(selected_destinations(doc, "1394748425358278846")) == 6
     plan = compile_plan(doc, verify_links=False)
-    assert plan.message_count == 745  # Staff Overview has its own horizontal banner
+    assert plan.message_count == 728
     assert not plan.issues
 
 
@@ -119,15 +113,13 @@ async def test_forum_document_created_once_and_reused(extension):
         "create_thread": {"name": "Moderation Tiers and Forgiveness", "pin": True, "tag_ids": []}}},
         "resources": [{"id": "moderation-tiers", "title": "Moderation Tiers and Forgiveness"}]}
     step = Step(kind="send", key="moderation-tiers.title.0", stage="substantive",
-                resource="moderation-tiers", destination="policies_moderation_tiers", content="# Rules",
-                embed_url="https://cdn.discordapp.com/tiers.png")
+                resource="moderation-tiers", destination="policies_moderation_tiers", content="# Rules")
     job = {"pending": None}
     channel, created = await service.resolve_destination(doc, step, "# Rules", job)
     assert channel.id != forum.id
     assert created is not None
-    assert not channel.pinned
+    assert channel.pinned
     assert len(forum.create_calls) == 1
-    assert forum.create_calls[0]["embed"].image_url == step.embed_url
     assert job["pending"] is None
     assert "policies_moderation_tiers" in service.registry["destinations"]
     assert recorded == [(step.key, created.id)]
@@ -241,10 +233,7 @@ def test_publishing_sequence_has_no_unpublished_cross_document_dependencies():
     """Simulate the documented content -> navigation -> master process."""
     from rosehaven_core import select_plan
     root = Path(__file__).resolve().parents[1]
-    manifest = root / 'publication/rosehaven_publication_full_from_live_policies.json'
-    if not manifest.exists():
-        pytest.skip('Production publication manifest is intentionally excluded from public repository')
-    document = json.loads(manifest.read_text(encoding='utf-8'))
+    document = json.loads((root / 'publication/rosehaven_publication_full_from_live_policies.json').read_text(encoding='utf-8'))
     lines = (root / 'publication/rosehaven_publication_publish_order.txt').read_text(encoding='utf-8')
     # The dependency-critical source order in the checked-in publication instructions.
     order = [

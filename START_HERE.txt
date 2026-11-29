@@ -1,15 +1,42 @@
-ROSEHAVEN DISCORD BOT - SOURCE PROJECT
+ROSEHAVEN + DAILY QOTD / ART BOT — PRIVATE READY-TO-RUN BUILD
 
-1. Read README.md, then docs/DEPLOYMENT.md for server setup.
-2. Use Python 3.12+ or Docker Compose.
-3. Copy .env.example to .env and set your own DISCORD_BOT_TOKEN.
-4. Restore your locally configured publication JSON/tag IDs before publishing.
-5. Preserve publication_state/ and amity_engagement/state/ when moving the bot.
-6. Check the plan with: python scripts/check_publication.py
-7. Test first with /publish_preview in Discord.
-8. To reset the publisher safely: /publish_reset confirm: RESET
+This project uses ONE Discord bot login and includes the original daily QOTD and
+monthly art prompt service inside the Rosehaven exporter/publisher.
 
-The repository must remain PRIVATE and never contain .env, webhook secrets,
-Discord bot tokens, or real publication/runtime state files.
+The new bot token, authorized user IDs, X API keys, Discord webhook URLs and
+schedules are ALREADY in .env. Do not copy .env.example over .env.
 
-GitHub stores the source; a VPS/worker process must run the Discord bot.
+PYCHARM STARTUP
+1. Extract this private ZIP to a folder on your PC.
+2. Open that folder as a PyCharm project and select Python 3.12 or newer.
+3. Install dependencies in the PyCharm terminal:
+       py -m pip install -r requirements.txt
+4. In the Discord Developer Portal, enable Server Members Intent for the new bot.
+5. Install the new bot in Rosehaven with bot + applications.commands scopes and
+   the channel/forum permissions needed for the commands you intend to use.
+6. Run main.py (working directory: project root).
+7. Check /status, /preview-qotd and /preview-art.
+
+QOTD / ART POSTS
+- Included in the merged bot. They use the previously configured Discord
+  webhooks and X account. There is no separate 'Amity' program to launch.
+- AMITY_ENABLED=true starts their scheduler and registers their admin commands.
+- DRY_RUN=true prevents QOTD/art from actually posting to Discord or X while
+  you verify the configuration. For live scheduled QOTD/art posting, edit .env
+  to DRY_RUN=false, then restart main.py.
+- Art posts on X include #artmoots #art #drawing.
+- Existing QOTD/art history is assumed empty, as reported. No import needed.
+
+ROSEHAVEN PUBLICATION
+- /publish_preview: upload publication/rosehaven_publication_full_from_live_policies.json.
+- /publish: sends only when explicitly invoked; follow publication order in
+  publication/rosehaven_publication_publish_order.txt. The QOTD DRY_RUN switch
+  does not stop /publish; always preview first.
+- Pause points for the eight advertising forums and Server Info are included.
+
+SECURITY
+This ZIP contains active credentials in .env as requested. It is for private
+local use. Do not upload the ZIP or .env to GitHub, cloud snippets, or public
+channels. .gitignore and .dockerignore exclude .env from ordinary builds.
+
+See README.md for command documentation and publication details.

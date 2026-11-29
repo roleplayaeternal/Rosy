@@ -51,6 +51,9 @@ def _config(monkeypatch):
     monkeypatch.setenv("DISCORD_BOT_TOKEN", "test-token-not-used-for-network")
     monkeypatch.setenv("DISCORD_ALLOWED_USER_IDS", "12345")
     monkeypatch.setenv("DRY_RUN", "true")
+    # Keep this isolated dry-run fixture independent of the private .env file.
+    monkeypatch.setenv("DISCORD_QOTD_WEBHOOK_URL", "")
+    monkeypatch.setenv("DISCORD_ART_WEBHOOK_URL", "")
     monkeypatch.setenv("DISCORD_QOTD_ROLE_ID", "725161552382001203")
     monkeypatch.setenv("X_QOTD_COMMUNITY_ID", "1895324792867479797")
     from amity_engagement.config import Settings, PACKAGE_DIR
