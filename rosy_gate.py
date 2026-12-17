@@ -61,7 +61,7 @@ async def worker(client, url, key):
     if os.getenv("ROSE_AUDIT_ENABLED", "").lower() == "true":
         try:
             store = security.AuditStore(
-                Path(os.getenv("ROSE_AUDIT_DIR", "/app/rosehaven_security")),
+                Path(os.getenv("ROSE_AUDIT_DIR", str(Path(__file__).resolve().parent / "rosehaven_security"))),
                 retention_days=int(os.getenv("ROSE_AUDIT_RETENTION_DAYS", "90")),
             )
             log.info("Rosehaven file-backed access audit enabled")
@@ -69,7 +69,10 @@ async def worker(client, url, key):
             if proxy_key:
                 if not re.fullmatch("[0-9a-f]{64}", proxy_key):
                     raise ValueError("invalid proxy secret")
-                runner = await security.start_ip_listener(store, key, proxy_key, 8788)
+                bind = os.getenv("ROSE_AUDIT_BIND", "127.0.0.1")
+                if bind not in {"127.0.0.1", "0.0.0.0"}:
+                    raise ValueError("invalid IP listener bind")
+                runner = await security.start_ip_listener(store, key, proxy_key, 8788, bind=bind)
                 log.info("Rosehaven optional IP receipt endpoint enabled")
         except Exception as exc:
             log.error("Rosehaven audit setup failed (%s); membership checks remain available", type(exc).__name__)

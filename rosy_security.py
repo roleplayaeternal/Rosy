@@ -225,7 +225,7 @@ def verified_receipt(payload, gate_key, now):
     return event
 
 
-async def start_ip_listener(store, gate_key, proxy_key, port):
+async def start_ip_listener(store, gate_key, proxy_key, port, bind="127.0.0.1"):
     import asyncio
     async def visit(request):
         try:
@@ -250,7 +250,7 @@ async def start_ip_listener(store, gate_key, proxy_key, port):
     runner = web.AppRunner(app, access_log=None)
     await runner.setup()
     try:
-        await web.TCPSite(runner, "0.0.0.0", port).start()
+        await web.TCPSite(runner, bind, port).start()
     except BaseException:
         await runner.cleanup()
         raise

@@ -88,6 +88,7 @@ class EndpointTests(unittest.IsolatedAsyncioTestCase):
             store = AuditStore(d)
             key, proxy = "a"*64, "b"*64
             runner = await start_ip_listener(store, key, proxy, 0)
+            self.assertEqual(runner.addresses[0][0], "127.0.0.1")
             port = runner.addresses[0][1]
             e = event("d")
             uri = f"http://127.0.0.1:{port}/rosehaven/visit"
