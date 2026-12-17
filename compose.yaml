@@ -8,3 +8,4 @@ services:
       - ./publication_state:/app/publication_state
       - ./exports:/app/exports
       - ./amity_engagement/state:/app/amity_engagement/state
+      - ./rosehaven_security:/app/rosehaven_security
