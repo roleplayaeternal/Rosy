@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8">
+<style>body{background:#201b24;color:#f6eeef;font:17px/1.6 system-ui;margin:auto;width:94%;max-width:960px}textarea,iframe,input:not([type=radio]):not([type=checkbox]){width:100%;border:none}textarea,input:not([type=radio]):not([type=checkbox]){font:inherit;display:block;margin-bottom:20px;padding:6px;box-sizing:border-box}form>div{margin:24px 0}button{margin:10px}iframe{height:78vh}button,a{background:#5865f2;color:white;padding:10px 18px;border:none;border-radius:6px;cursor:pointer}</style>
+<h2>Rosehaven</h2><p id="status">Rosy is checking your Discord account…</p><main></main>
+<script>
+const msg=document.querySelector('#status'),main=document.querySelector('main');
+function fail(){msg.textContent='Access could not be confirmed or this resource is unavailable. Reopen the original link to try again.'}
+function poll(id,left=24){
+ google.script.run.withFailureHandler(fail).withSuccessHandler(r=>{
+  if(r.wait)return left?setTimeout(()=>poll(id,left-1),3000):fail();
+  if(r.unavailable)return fail();
+  if(r.deny){
+    main.replaceChildren();
+    msg.textContent=r.banOnly?'This resource is reserved for currently banned accounts. Join Rosehaven to access member resources, or retry with the Discord account that was banned.':'Access requires Rosehaven membership. Join Rosehaven, complete its membership screening if prompted, and retry to gain access.';
+    const join=document.createElement('a');join.href=r.invite;join.target='_blank';join.rel='noopener noreferrer';join.textContent='Join Rosehaven';
+    const retry=document.createElement('a');retry.href=r.retry;retry.target='_top';retry.textContent='Retry access';
+    main.append(join,document.createTextNode(' '),retry);
+    if(r.banOnly){const policy=document.createElement('a');policy.href=r.memberPolicy;policy.target='_top';policy.textContent='Member policies';main.append(document.createTextNode(' '),policy)}
+    return;
+  }
+  if(r.saved){main.replaceChildren();msg.textContent=r.review?'Your response was recorded, but Discord delivery could not be confirmed. Staff can recover it from the private intake log.':'Your response has been recorded and sent to staff.';return}
+  if(r.pdf){
+   const url=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.pdf),x=>x.charCodeAt(0))],{type:'application/pdf'}));
+   const a=document.createElement('a'),frame=document.createElement('iframe');
+   a.download='Rosehaven.pdf';a.href=frame.src=url;a.textContent='Save PDF';frame.title='Policy document';
+   msg.replaceChildren(a);main.append(frame);return
+  }
+  showForm(r);
+
+ }).readResult(id)
+}
+function showForm(r){
+  msg.textContent='Verified Discord account: '+r.username+' ('+r.uid+'). Complete within one hour.';
+  const values={}, sections=r.sections, visited=[];
+  let idx=0;
+  const form=document.createElement('form');main.replaceChildren(form);
+  function render(){
+    form.replaceChildren();
+    const section=sections[idx], title=document.createElement('h3'), help=document.createElement('p');
+    title.textContent=section.title;help.textContent=section.help||'';form.append(title,help);
+    let controls=[];
+    for(const f of section.fields){
+      const label=document.createElement('div'), text=document.createElement('strong'), hint=document.createElement('p');
+      text.textContent=f.title+(f.required?' *':'');hint.textContent=f.help||'';label.append(text,hint);form.append(label);
+      if(f.kind==='heading')continue;
+      if(f.kind==='identity'){const a=document.createElement('p');a.textContent=r[f.identity];label.append(a);continue}
+      if(f.choices){
+        const multi=f.kind==='CHECKBOX', group=document.createElement('div'), picks=[];
+        for(const c of f.choices){
+          const wrapper=document.createElement('label'), input=document.createElement('input');
+          input.type=multi?'checkbox':'radio';input.name=f.id;input.value=c.value;
+          input.checked=multi?(values[f.id]||[]).includes(c.value):values[f.id]===c.value;
+          wrapper.append(input,document.createTextNode(' '+c.value));group.append(wrapper,document.createElement('br'));picks.push(input);
+        }
+        let other=null;
+        if(f.other){
+          other=document.createElement('input');other.placeholder='Other';
+          const previous=multi?(values[f.id]||[]).find(v=>!f.choices.some(c=>c.value===v)):values[f.id];
+          if(previous&&!f.choices.some(c=>c.value===previous))other.value=previous;
+          group.append(other);
+        }
+        label.append(group);
+        controls.push([f,()=>{const selected=picks.filter(x=>x.checked).map(x=>x.value);if(other&&other.value.trim())multi?selected.push(other.value.trim()):selected.splice(0,selected.length,other.value.trim());return multi?selected:selected[0]||''}]);
+      }else{
+        const input=document.createElement(f.kind==='PARAGRAPH_TEXT'?'textarea':'input');
+        if(f.kind==='DATE')input.type='date';if(f.kind==='TIME')input.type='time';
+        input.required=f.required;input.maxLength=4000;input.value=values[f.id]||'';label.append(input);
+        controls.push([f,()=>input.value.trim()]);
+      }
+    }
+    const back=document.createElement('button');back.type='button';back.textContent='Back';back.disabled=!visited.length;
+    back.onclick=()=>{for(const [f,get] of controls)values[f.id]=get();idx=visited.pop();render()};
+    const btn=document.createElement('button');btn.textContent='Continue';form.append(back,btn);
+    form.onsubmit=e=>{
+      e.preventDefault();let next=section.next;
+      for(const [f,get] of controls){
+        const v=get();
+        if(f.required&&(!v||!v.length)){msg.textContent='Please complete '+f.title;return}
+        values[f.id]=v;
+        const c=f.choices&&f.choices.find(x=>x.value===v);if(c&&c.next!=='next')next=c.next;
+      }
+      const dest=next==='submit'?sections.length:next==='next'?idx+1:sections.findIndex(s=>s.id===next);
+      if(dest<0||dest===idx||visited.includes(dest)){fail();return;}
+      if(dest<sections.length){visited.push(idx);idx=dest;render();return;}
+      if(!confirm('Submit this response to Rosehaven staff?'))return;
+      btn.disabled=true;back.disabled=true;msg.textContent='Checking your eligibility again before sending…';
+      google.script.run.withFailureHandler(fail).withSuccessHandler(x=>poll(x)).sendAnswers(r.token,values);
+    };
+  }
+  render();
+}
+poll('<?= ticket ?>')
+</script>
