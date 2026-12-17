@@ -2,7 +2,7 @@
 <style>
 :root{color-scheme:dark;--bg:#171019;--surface:#281923;--surface-2:#35212e;--border:#704052;--rose:#c45d81;--rose-light:#f6c8d8;--text:#f7e8ee;--muted:#dec5d0}
 *{box-sizing:border-box}
-body{background:radial-gradient(ellipse at 50% 0%,#421d31 0%,#21141f 38%,var(--bg) 100%);background-attachment:fixed;color:var(--text);font:16px/1.65 system-ui,sans-serif;margin:0 auto;width:min(94%,1000px);min-height:100vh;padding:30px 0 56px}
+body{background:radial-gradient(ellipse at 50% 0%,#421d31 0%,#21141f 38%,var(--bg) 100%);background-attachment:fixed;color:var(--text);font:16px/1.65 system-ui,sans-serif;margin:0 auto;width:min(95%,1320px);min-height:100vh;padding:30px 0 56px}
 .portal-header{display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--border);padding:0 0 18px;margin-bottom:22px}
 .portal-mark{font-size:38px;line-height:1}
 .portal-title{font:500 clamp(29px,5vw,39px)/1.15 Georgia,serif;letter-spacing:.035em;color:#ffe3eb;margin:0}
@@ -20,9 +20,27 @@ form h3{font:500 27px/1.25 Georgia,serif;margin-top:0;color:var(--rose-light)}
 form p{color:var(--muted);margin:.45em 0}
 form label{display:inline-block;padding:5px 0}
 form button{margin:10px 10px 0 0}
-.document-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
-.document-toolbar button{margin:0;background:var(--surface-2);border:1px solid var(--border);text-align:left}
-.document-toolbar button[aria-pressed=true]{background:#a84368;border-color:#d38099}
+.document-layout{display:grid;grid-template-columns:minmax(200px,255px) minmax(0,1fr);gap:24px;align-items:start}
+.document-sidebar{position:sticky;top:18px;background:var(--surface);border:1px solid var(--border);border-radius:13px;min-width:0;max-height:calc(100vh - 36px);overflow:auto}
+.document-sidebar summary{font:600 15px system-ui,sans-serif;color:var(--rose-light);padding:16px;cursor:pointer}
+.document-toolbar{display:flex;flex-direction:column;gap:2px;padding:0 8px 10px}
+.document-toolbar button{margin:0;width:100%;background:transparent;border:0;border-radius:6px;color:var(--muted);text-align:left;padding:9px 12px;font-weight:500;overflow-wrap:anywhere}
+.document-toolbar button:hover{background:var(--surface-2)}
+.document-toolbar button[aria-pressed=true]{background:#663147;border-left:3px solid var(--rose);color:#fff;font-weight:650}
+.policy-image{display:block;max-width:100%;height:auto;max-height:760px;object-fit:contain;margin:18px auto;border-radius:8px}
+.policy blockquote{border-left:3px solid var(--rose);margin:12px 0;padding-left:18px;color:var(--muted)}
+.policy code{background:#1d131c;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.brochure-hero{padding:clamp(28px,6vw,70px);border:1px solid var(--border);background:linear-gradient(140deg,#482438,#281923 65%);border-radius:20px;margin-bottom:28px}
+.brochure-hero h2{font:500 clamp(34px,6vw,60px)/1.1 Georgia,serif;color:var(--rose-light);margin:0 0 14px;max-width:700px}
+.brochure-hero p{max-width:720px;color:var(--muted);font-size:18px}
+.brochure-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.brochure-actions a.secondary{background:transparent;color:var(--rose-light)}
+.brochure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0 28px}
+.brochure-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.brochure-card h3{font:500 22px Georgia,serif;color:var(--rose-light);margin:0 0 9px}
+.brochure-card p{margin:0;color:var(--muted)}
+.brochure-contact{padding:24px;border-top:1px solid var(--border);margin-top:32px}
+@media(max-width:800px){.document-layout{grid-template-columns:minmax(0,1fr);gap:14px}.document-sidebar{position:static;max-height:none}.document-toolbar{max-height:42vh;overflow:auto}}
 .policy{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,4vw,40px);overflow-wrap:anywhere;box-shadow:0 14px 44px #0e071044}
 .policy h1,.policy h2,.policy h3,.policy h4,.policy h5,.policy h6{font-family:Georgia,serif;font-weight:500;line-height:1.3;margin:1.45em 0 .55em;color:var(--rose-light)}
 .policy h1:first-child,.policy h2:first-child{margin-top:0}
@@ -44,6 +62,9 @@ form button{margin:10px 10px 0 0}
 <script>
 const msg=document.querySelector('#status'),main=document.querySelector('main');
 const auditEnabled=<?!= auditEnabled === true ? 'true' : 'false' ?>;
+const publicMode=<?!= publicMode === true ? 'true' : 'false' ?>;
+const initialReady=<?!= ready === true ? 'true' : 'false' ?>;
+const brochureLinks=<?!= JSON.stringify(brochure) ?>;
 function browserIdentifier(){
   try{
     // Random per-browser app identifier; no fingerprinting or other-site cookies.
@@ -93,18 +114,61 @@ function poll(id,left=36){
       return;
     }
     if(state!=='ready'){fail('RH-VERIFY-'+String(state).toUpperCase());return;}
-    msg.textContent='Discord verification response received. Loading your Rosehaven resource…';
-    callPortal('portalRead',[id,browserInfo],90000,value=>{
-      const r=JSON.parse(value);
-      if(!r||r.wait){fail('RH-RESULT-EXPIRED');return;}
-      renderResult(r);
-    },'RH-RESOURCE');
+    loadResource(id);
   },'RH-STATUS');
+}
+function loadResource(id){
+  msg.textContent='Discord verification response received. Loading your Rosehaven resource…';
+  callPortal('portalRead',[id,browserInfo],90000,value=>{
+    const r=JSON.parse(value);
+    if(!r||r.wait){fail('RH-RESULT-EXPIRED');return;}
+    renderResult(r);
+  },'RH-RESOURCE');
+}
+function brochureAction(target,label,url,secondary=false){
+  const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_top';
+  if(secondary)a.className='secondary';
+  target.append(a);
+}
+function showBrochure(reason=''){
+  msg.textContent=reason;
+  main.replaceChildren();
+  const hero=document.createElement('section');hero.className='brochure-hero';
+  const heading=document.createElement('h2');heading.textContent='Find your next story in Rosehaven.';
+  const intro=document.createElement('p');intro.textContent='A Discord community for roleplayers, writers, artists, worldbuilders, and the communities they create.';
+  const buttons=document.createElement('div');buttons.className='brochure-actions';
+  brochureAction(buttons,'Join Rosehaven',brochureLinks.invite);
+  brochureAction(buttons,'Member policies',brochureLinks.policy,true);
+  hero.append(heading,intro,buttons);
+  const grid=document.createElement('section');grid.className='brochure-grid';
+  for(const [title,body] of [
+    ['Roleplay','Find roleplay partners and communities for different age groups, genres, and styles.'],
+    ['Writing & worldbuilding','Share ideas, develop settings and characters, and discuss storytelling and creative projects.'],
+    ['Art & creative resources','Discover resources for art, writing, character creation, tabletop play, and worldbuilding.'],
+    ['Community & events','Meet other creators, participate in community discussions and activities, and explore daily prompts.'],
+    ['Advertising & partnerships','Promote eligible roleplay servers, find communities, and explore Rosehaven partnerships.'],
+    ['Member support','Access community guidance, moderation support, and member representation within the server.']
+  ]){
+    const card=document.createElement('article');card.className='brochure-card';
+    const h=document.createElement('h3');h.textContent=title;
+    const p=document.createElement('p');p.textContent=body;
+    card.append(h,p);grid.append(card);
+  }
+  const contact=document.createElement('section');contact.className='brochure-contact';
+  const h=document.createElement('h2');h.textContent='Contact & support';
+  const p=document.createElement('p');p.textContent='Join Rosehaven to contact staff through our support system, ask about partnerships, or learn how to get involved. If you have been banned, use the appeal portal below.';
+  const links=document.createElement('div');links.className='brochure-actions';
+  brochureAction(links,'Join & contact staff',brochureLinks.invite);
+  brochureAction(links,'Staff application',brochureLinks.staff,true);
+  brochureAction(links,'Ban appeal',brochureLinks.appeal,true);
+  contact.append(h,p,links);
+  main.append(hero,grid,contact);
 }
 function renderResult(r){
   reportNetwork(r.security);
   if(r.unavailable)return fail(/^RH-FORM-[A-Z_-]+$/.test(r.reference||'')?r.reference:'RH-RESOURCE-UNAVAILABLE');
   if(r.deny){
+    if(!r.banOnly){showBrochure('This resource is for Rosehaven members. Join the server, complete membership screening if prompted, and retry.');return;}
     main.replaceChildren();
     msg.textContent=r.banOnly?'This resource is reserved for currently banned accounts. Join Rosehaven to access member resources, or retry with the Discord account that was banned.':'Access requires Rosehaven membership. Join Rosehaven, complete its membership screening if prompted, and retry to gain access.';
     const join=document.createElement('a');join.href=r.invite;join.target='_blank';join.rel='noopener noreferrer';join.textContent='Join Rosehaven';
@@ -118,10 +182,62 @@ function renderResult(r){
   if(r.sections){if(r.appeal)showAppeal(r);else showForm(r);return;}
   fail('RH-RESULT-INVALID');
 }
+// Render the Discord-style Markdown as DOM nodes, never as untrusted HTML.
+function discordImageUrl(value){
+  try{
+    const u=new URL(value);
+    return u.protocol==='https:'&&['cdn.discordapp.com','media.discordapp.net'].includes(u.hostname)&&
+      /^\/attachments\/\d+\/\d+\/[^/]+\.(?:png|jpe?g|webp|gif)$/i.test(u.pathname)?u.href:'';
+  }catch(_){return '';}
+}
+function appendPolicyImage(target,url,alt){
+  const src=discordImageUrl(url);
+  if(!src)return false;
+  const img=document.createElement('img');img.className='policy-image';img.src=src;img.alt=alt||'Rosehaven image';
+  img.loading='lazy';img.referrerPolicy='no-referrer';
+  img.onerror=()=>{const fallback=document.createElement('span');fallback.textContent=img.alt;img.replaceWith(fallback);};
+  target.append(img);return true;
+}
+function appendMarkdown(target,text,depth=0){
+  text=String(text||'').replace(/:rhredrose:/gi,'🌹');
+  if(depth>8){target.append(document.createTextNode(text));return;}
+  const token=/!?\[([^\]\n]+)\]\(<?(https:\/\/[^\s>)]+)>?\)|<?(https:\/\/[^\s<>]+)>?|\*\*\*([^*]+)\*\*\*|\*\*([^*]+)\*\*|__([^_]+)__|~~([^~]+)~~|\*([^*]+)\*|_([^_]+)_|`([^`]+)`/g;
+  let start=0,m;
+  while((m=token.exec(text))){
+    target.append(document.createTextNode(text.slice(start,m.index)));
+    if(m[1]!==undefined||m[3]){
+      const url=m[2]||m[3],label=m[1]||'';
+      if(!appendPolicyImage(target,url,label)){
+        if(/^https:\/\/(?:discord\.gg\/[\w-]+|discord\.com\/invite\/[\w-]+)$/.test(url)){
+          const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label||'Join Discord';target.append(a);
+        }else target.append(document.createTextNode(label||url));
+      }
+    }else{
+      let tag,value;
+      if(m[4]!==undefined){tag='strong';value=m[4];}
+      else if(m[5]!==undefined){tag='strong';value=m[5];}
+      else if(m[6]!==undefined){tag='u';value=m[6];}
+      else if(m[7]!==undefined){tag='s';value=m[7];}
+      else if(m[8]!==undefined||m[9]!==undefined){tag='em';value=m[8]??m[9];}
+      else {tag='code';value=m[10];}
+      const el=document.createElement(tag);
+      if(tag==='code')el.textContent=value;
+      else if(m[4]!==undefined){const em=document.createElement('em');appendMarkdown(em,value,depth+1);el.append(em);}
+      else appendMarkdown(el,value,depth+1);
+      target.append(el);
+    }
+    start=token.lastIndex;
+  }
+  target.append(document.createTextNode(text.slice(start)));
+}
 function showDocument(doc,target=main,updateMessage=true){
   if(updateMessage)msg.textContent='Access verified. '+doc.title;
   target.replaceChildren();
+  const layout=document.createElement('div');layout.className='document-layout';
+  const sidebar=document.createElement('details');sidebar.className='document-sidebar';sidebar.open=!matchMedia('(max-width:800px)').matches;
+  const summary=document.createElement('summary');summary.textContent='Document tabs';
   const nav=document.createElement('nav');nav.className='document-toolbar';nav.setAttribute('aria-label','Document tabs');
+  sidebar.append(summary,nav);
   const article=document.createElement('article');article.className='policy';
   const buttons=[];
   function addRuns(target,runs){
@@ -130,7 +246,7 @@ function showDocument(doc,target=main,updateMessage=true){
       for(const [flag,tag] of [['bold','strong'],['italic','em'],['underline','u'],['strike','s']]){
         if(r[flag]){const wrap=document.createElement(tag);wrap.append(n);n=wrap;}
       }
-      if(r.href&&/^https:\/\/(?:discord\.com\/channels\/(?:@me|\d+)\/\d+(?:\/\d+)?|discord\.com\/invite\/[\w-]+|discord\.gg\/[\w-]+)$/.test(r.href)){
+      if(r.href&&/^https:\/\/(?:discord\.com\/invite\/[\w-]+|discord\.gg\/[\w-]+)$/.test(r.href)){
         const a=document.createElement('a');a.href=r.href;a.target='_blank';a.rel='noopener noreferrer';a.append(n);n=a;
       }
       target.append(n);
@@ -158,9 +274,16 @@ function showDocument(doc,target=main,updateMessage=true){
       }
       counts=[];
       const heading=/^HEADING([1-6])$/.exec(block.heading||'');
-      const tag=heading?'h'+heading[1]:block.heading==='TITLE'?'h1':block.heading==='SUBTITLE'?'h2':'p';
-      const el=document.createElement(tag);addRuns(el,block.runs);target.append(el);
-      if(toc&&tag!=='p'&&el.textContent.trim()){
+      const text=(block.runs||[]).map(r=>r.text||'').join('');
+      const mdHeading=/^\s*(#{1,6})\s+/.exec(text);
+      const mdQuote=/^\s*>\s*/.test(text);
+      const raw=!!mdHeading||mdQuote||/\*\*|__|:rhredrose:|\[[^\]]+\]\(https?:|\[[^\]]+\]\(<https?:|https:\/\/(?:cdn\.discordapp\.com|media\.discordapp\.net)\/attachments\//.test(text);
+      const tag=mdHeading?'h'+mdHeading[1].length:heading?'h'+heading[1]:block.heading==='TITLE'?'h1':block.heading==='SUBTITLE'?'h2':mdQuote?'blockquote':'p';
+      const el=document.createElement(tag);
+      if(raw)appendMarkdown(el,text.replace(/^\s*#{1,6}\s+/,'').replace(/^\s*>\s*/,''));
+      else addRuns(el,block.runs);
+      target.append(el);
+      if(toc&&/^h[1-6]$/.test(tag)&&el.textContent.trim()){
         el.id='section-'+toc.children.length;
         const li=document.createElement('li'), a=document.createElement('a');a.href='#'+el.id;a.textContent=el.textContent;
         a.onclick=e=>{e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});};
@@ -178,11 +301,11 @@ function showDocument(doc,target=main,updateMessage=true){
     article.append(content);
   }
   doc.tabs.forEach((tab,i)=>{
-    const b=document.createElement('button');b.type='button';b.textContent='  '.repeat(Math.min(tab.depth,6))+tab.title;
-    b.onclick=()=>select(i);buttons.push(b);nav.append(b);
+    const b=document.createElement('button');b.type='button';b.textContent=tab.title;b.style.paddingInlineStart=(12+Math.min(tab.depth||0,6)*12)+'px';
+    b.onclick=()=>{select(i);if(matchMedia('(max-width:800px)').matches)sidebar.open=false;article.scrollIntoView({block:'start',behavior:'smooth'});};buttons.push(b);nav.append(b);
   });
-  if(doc.tabs.length>1)target.append(nav);
-  target.append(article);select(0);
+  if(doc.tabs.length>1)layout.append(sidebar);else layout.style.gridTemplateColumns='minmax(0,1fr)';
+  layout.append(article);target.append(layout);select(0);
 }
 function showAppeal(r){
   main.replaceChildren();
@@ -282,6 +405,7 @@ function showForm(r,target=main){
   render();
 }
 const initialTicket='<?!= /^[a-f0-9]{64}$/.test(ticket) ? ticket : '' ?>';
-if(document.readyState==='complete')poll(initialTicket);
-else window.addEventListener('load',()=>poll(initialTicket),{once:true});
+function startPortal(){if(publicMode)showBrochure();else if(initialReady)loadResource(initialTicket);else poll(initialTicket);}
+if(document.readyState==='complete')startPortal();
+else window.addEventListener('load',startPortal,{once:true});
 </script>
