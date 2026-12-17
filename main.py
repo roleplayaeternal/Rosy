@@ -1024,6 +1024,8 @@ class ExportClient(discord.Client):
     async def setup_hook(self) -> None:
         if self.amity_service is not None:
             await self.amity_service.setup()
+        import rosy_gate
+        self.access_task = rosy_gate.start(self)
         commands = await self.tree.sync(guild=TARGET_GUILD)
         logger.info("Synced %s slash commands to guild %s", len(commands), GUILD_ID)
         if self.amity_service is not None and self.amity_service.command_guild_id != GUILD_ID:
@@ -1032,6 +1034,10 @@ class ExportClient(discord.Client):
             logger.info("Synced %s Amity slash commands to guild %s", len(other_commands), other_guild.id)
 
     async def close(self) -> None:
+        task = getattr(self, "access_task", None)
+        if task:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
         if self.amity_service is not None:
             await self.amity_service.close()
         await super().close()
