@@ -32,6 +32,30 @@ async def check(guild, job):
     return False
 
 
+async def check_rest(session, token, job):
+    """Query exactly one Discord user, independent of gateway member caches."""
+    uid, rule = job.get('uid'), job.get('rule')
+    if not isinstance(uid, str) or not re.fullmatch(r'[0-9]{15,20}', uid):
+        return False
+    if rule not in ('ban', 'member'):
+        return False
+    if not token:
+        return None
+    endpoint = 'bans' if rule == 'ban' else 'members'
+    url = f'https://discord.com/api/v10/guilds/{GUILD}/{endpoint}/{uid}'
+    async with session.get(url, headers={'Authorization': f'Bot {token}'},
+                           allow_redirects=False) as response:
+        if response.status == 404:
+            return False
+        if response.status != 200:
+            log.warning('Rosehaven Discord lookup returned HTTP %s', response.status)
+            return None
+        data = await response.json()
+        user = data.get('user') or {}
+        return user.get('id') == uid and (rule == 'ban' or
+                                          not user.get('bot') and not data.get('pending'))
+
+
 def sign(key, body):
     return hmac.new(key.encode(), body.encode(), hashlib.sha256).hexdigest()
 
@@ -54,10 +78,14 @@ async def worker(client, url, key):
     import rosy_security as security
     from pathlib import Path
 
-    await client.wait_until_ready()
+    token = os.getenv("DISCORD_BOT_TOKEN", "").strip()
+    if not token:
+        log.error("Rosehaven access worker missing bot token")
+        return
     results, ack = [], []
     store, runner = None, None
     last_prune = 0
+    connected = False
     if os.getenv("ROSE_AUDIT_ENABLED", "").lower() == "true":
         try:
             store = security.AuditStore(
@@ -80,14 +108,20 @@ async def worker(client, url, key):
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as session:
             while not client.is_closed():
                 try:
-                    guild = client.get_guild(GUILD)
-                    if guild is None or not client.is_ready():
-                        raise RuntimeError('guild unavailable')
+                    submitted = len(results)
                     jobs, audits = await exchange(session, url, key, results, ack)
+                    if not connected:
+                        log.info("Rosehaven access bridge connected (direct Discord ID lookup)")
+                        connected = True
+                    if submitted:
+                        log.info("Rosehaven verification responses submitted: %d", submitted)
                     results, ack = [], []
+                    if jobs:
+                        log.info("Rosehaven verification requests: %d", len(jobs))
                     for job in jobs[:8]:
                         try:
-                            allowed = await check(guild, job)
+                            allowed = await check_rest(session, token, job)
+                            log.info("Rosehaven verification: %s", "approved" if allowed is True else "denied" if allowed is False else "unavailable")
                         except Exception as exc:
                             log.warning("Rosehaven check failed (%s)", type(exc).__name__)
                             allowed = None
@@ -114,7 +148,7 @@ async def worker(client, url, key):
                         continue
                 except Exception as exc:
                     log.warning("Rosehaven bridge unavailable (%s)", type(exc).__name__)
-                await asyncio.sleep(15)
+                await asyncio.sleep(5)
     finally:
         if runner is not None:
             await runner.cleanup()
