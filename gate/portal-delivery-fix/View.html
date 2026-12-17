@@ -1,0 +1,249 @@
+<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:dark;--bg:#171019;--surface:#281923;--surface-2:#35212e;--border:#704052;--rose:#c45d81;--rose-light:#f6c8d8;--text:#f7e8ee;--muted:#dec5d0}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 50% 0%,#421d31 0%,#21141f 38%,var(--bg) 100%);background-attachment:fixed;color:var(--text);font:16px/1.65 system-ui,sans-serif;margin:0 auto;width:min(94%,1000px);min-height:100vh;padding:30px 0 56px}
+.portal-header{display:flex;align-items:center;gap:15px;border-bottom:1px solid var(--border);padding:0 0 18px;margin-bottom:22px}
+.portal-mark{font-size:38px;line-height:1}
+.portal-title{font:500 clamp(29px,5vw,39px)/1.15 Georgia,serif;letter-spacing:.035em;color:#ffe3eb;margin:0}
+#status{color:var(--muted);margin:15px 0 25px}
+button,a{background:var(--rose);color:#fff;padding:10px 18px;border:1px solid #d38099;border-radius:8px;cursor:pointer;font:600 15px/1.3 system-ui,sans-serif;text-decoration:none;display:inline-block}
+button:hover,a:hover{background:#d07695}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rose-light);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea{accent-color:var(--rose)}
+textarea,input:not([type=radio]):not([type=checkbox]){border:1px solid var(--border);background:#1d131c;color:var(--text);width:100%;font:inherit;display:block;margin:6px 0 14px;padding:10px 12px;border-radius:8px}
+textarea{min-height:120px;resize:vertical}
+form{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,4vw,32px);box-shadow:0 14px 44px #0e071044}
+form>div{margin:24px 0;border-top:1px solid #573345;padding-top:16px}
+form h3{font:500 27px/1.25 Georgia,serif;margin-top:0;color:var(--rose-light)}
+form p{color:var(--muted);margin:.45em 0}
+form label{display:inline-block;padding:5px 0}
+form button{margin:10px 10px 0 0}
+.document-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.document-toolbar button{margin:0;background:var(--surface-2);border:1px solid var(--border);text-align:left}
+.document-toolbar button[aria-pressed=true]{background:#a84368;border-color:#d38099}
+.policy{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,4vw,40px);overflow-wrap:anywhere;box-shadow:0 14px 44px #0e071044}
+.policy h1,.policy h2,.policy h3,.policy h4,.policy h5,.policy h6{font-family:Georgia,serif;font-weight:500;line-height:1.3;margin:1.45em 0 .55em;color:var(--rose-light)}
+.policy h1:first-child,.policy h2:first-child{margin-top:0}
+.policy p{margin:.65em 0;white-space:pre-wrap}
+.policy a,.toc a{background:transparent;border:0;color:#f2a8bd;padding:0;border-radius:0;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.policy .list-item{display:flex;gap:10px;align-items:baseline;margin:.35em 0;white-space:pre-wrap}
+.policy .list-marker{flex:none;color:#e28ea7}
+.policy table{border-collapse:collapse;width:100%;margin:1em 0}
+.policy td{border:1px solid var(--border);padding:10px;vertical-align:top}
+.policy td p:first-child{margin-top:0}
+.policy .table-wrap{overflow:auto}
+.toc{border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:20px}
+.toc ul{padding-left:22px}.toc li{margin:4px 0}
+@media(max-width:520px){body{padding-top:22px}.portal-mark{font-size:31px}.document-toolbar button{flex:1 1 45%}.portal-header{gap:10px}}
+</style>
+<header class="portal-header"><span class="portal-mark" aria-hidden="true">🌹</span><h1 class="portal-title">Rosehaven</h1></header>
+<p id="status">Rosy is checking your Discord account…</p><main></main>
+<script>
+const msg=document.querySelector('#status'),main=document.querySelector('main');
+const auditEnabled=<?!= auditEnabled === true ? 'true' : 'false' ?>;
+function browserIdentifier(){
+  try{
+    // Random per-browser app identifier; no fingerprinting or other-site cookies.
+    const key='rosehaven.portal.browser.v1';
+    let id=localStorage.getItem(key);
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id||'')){
+      id=crypto.randomUUID();
+      localStorage.setItem(key,id);
+    }
+    return id;
+  }catch(_){return '';}
+}
+const browserInfo=auditEnabled?{userAgent:navigator.userAgent,language:navigator.language,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,browserId:browserIdentifier()}:null;
+function reportNetwork(receipt){
+  if(!auditEnabled||!receipt||!/^https:\/\/[a-z0-9.-]+(?::443)?\/rosehaven\/visit$/i.test(receipt.endpoint))return;
+  try{
+    fetch(receipt.endpoint,{method:'POST',mode:'no-cors',credentials:'omit',
+      referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({body:receipt.body,mac:receipt.mac})}).catch(()=>{});
+  }catch(_){}
+}
+
+function fail(reference='RH-PORTAL-01'){
+  msg.textContent='Access could not be confirmed or this resource is unavailable. Reopen the original link to try again. Reference: '+reference;
+}
+function callPortal(method,args,timeout,success,reference){
+  let done=false;
+  const timer=setTimeout(()=>{if(!done){done=true;fail(reference+'-TIMEOUT');}},timeout);
+  const finish=(ok,value)=>{
+    if(done)return;
+    done=true;clearTimeout(timer);
+    if(!ok){fail(reference);return;}
+    try{success(value);}catch(_){fail(reference+'-RENDER');}
+  };
+  try{
+    const run=google.script.run.withFailureHandler(()=>finish(false))
+      .withSuccessHandler(value=>finish(true,value));
+    run[method](...args);
+  }catch(_){finish(false);}
+}
+function poll(id,left=36){
+  if(!/^[a-f0-9]{64}$/.test(id)){fail('RH-TICKET');return;}
+  callPortal('portalStatus',[id],25000,state=>{
+    if(state==='pending'){
+      if(left)setTimeout(()=>poll(id,left-1),3000);
+      else fail('RH-VERIFY-TIMEOUT');
+      return;
+    }
+    if(state!=='ready'){fail('RH-VERIFY-'+String(state).toUpperCase());return;}
+    msg.textContent='Discord verification response received. Loading your Rosehaven resource…';
+    callPortal('portalRead',[id,browserInfo],90000,value=>{
+      const r=JSON.parse(value);
+      if(!r||r.wait){fail('RH-RESULT-EXPIRED');return;}
+      renderResult(r);
+    },'RH-RESOURCE');
+  },'RH-STATUS');
+}
+function renderResult(r){
+  reportNetwork(r.security);
+  if(r.unavailable)return fail('RH-RESOURCE-UNAVAILABLE');
+  if(r.deny){
+    main.replaceChildren();
+    msg.textContent=r.banOnly?'This resource is reserved for currently banned accounts. Join Rosehaven to access member resources, or retry with the Discord account that was banned.':'Access requires Rosehaven membership. Join Rosehaven, complete its membership screening if prompted, and retry to gain access.';
+    const join=document.createElement('a');join.href=r.invite;join.target='_blank';join.rel='noopener noreferrer';join.textContent='Join Rosehaven';
+    const retry=document.createElement('a');retry.href=r.retry;retry.target='_top';retry.textContent='Retry access';
+    main.append(join,document.createTextNode(' '),retry);
+    if(r.banOnly){const policy=document.createElement('a');policy.href=r.memberPolicy;policy.target='_top';policy.textContent='Member policies';main.append(document.createTextNode(' '),policy)}
+    return;
+  }
+  if(r.saved){main.replaceChildren();msg.textContent=r.review?'Your response was recorded, but Discord delivery could not be confirmed. Staff can recover it from the private intake log.':'Your response has been recorded and sent to staff.';return}
+  if(r.document){showDocument(r.document);return;}
+  if(r.sections){showForm(r);return;}
+  fail('RH-RESULT-INVALID');
+}
+function showDocument(doc){
+  msg.textContent='Access verified. '+doc.title;
+  main.replaceChildren();
+  const nav=document.createElement('nav');nav.className='document-toolbar';nav.setAttribute('aria-label','Document tabs');
+  const article=document.createElement('article');article.className='policy';
+  const buttons=[];
+  function addRuns(target,runs){
+    for(const r of runs||[]){
+      let n=document.createTextNode(r.text||'');
+      for(const [flag,tag] of [['bold','strong'],['italic','em'],['underline','u'],['strike','s']]){
+        if(r[flag]){const wrap=document.createElement(tag);wrap.append(n);n=wrap;}
+      }
+      if(r.href&&/^https:\/\/(?:discord\.com\/channels\/(?:@me|\d+)\/\d+(?:\/\d+)?|discord\.com\/invite\/[\w-]+|discord\.gg\/[\w-]+)$/.test(r.href)){
+        const a=document.createElement('a');a.href=r.href;a.target='_blank';a.rel='noopener noreferrer';a.append(n);n=a;
+      }
+      target.append(n);
+    }
+  }
+  function renderBlocks(target,blocks,toc){
+    let counts=[];
+    for(const block of blocks||[]){
+      if(block.kind==='table'){
+        counts=[];
+        const wrap=document.createElement('div');wrap.className='table-wrap';
+        const table=document.createElement('table'),tbody=document.createElement('tbody');table.append(tbody);
+        for(const row of block.rows){
+          const tr=document.createElement('tr');tbody.append(tr);
+          for(const cell of row){const td=document.createElement('td');tr.append(td);renderBlocks(td,cell,null);}
+        }
+        wrap.append(table);target.append(wrap);continue;
+      }
+      if(block.kind==='list'){
+        const item=document.createElement('div');item.className='list-item';
+        const level=Math.max(0,Math.min(8,Number(block.level)||0));item.style.marginInlineStart=level*1.1+'em';
+        counts.length=level+1;counts[level]=(counts[level]||0)+1;
+        const marker=document.createElement('span');marker.className='list-marker';marker.textContent=block.numbered?counts[level]+'.':'•';
+        const line=document.createElement('span');addRuns(line,block.runs);item.append(marker,line);target.append(item);continue;
+      }
+      counts=[];
+      const heading=/^HEADING([1-6])$/.exec(block.heading||'');
+      const tag=heading?'h'+heading[1]:block.heading==='TITLE'?'h1':block.heading==='SUBTITLE'?'h2':'p';
+      const el=document.createElement(tag);addRuns(el,block.runs);target.append(el);
+      if(toc&&tag!=='p'&&el.textContent.trim()){
+        el.id='section-'+toc.children.length;
+        const li=document.createElement('li'), a=document.createElement('a');a.href='#'+el.id;a.textContent=el.textContent;
+        a.onclick=e=>{e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});};
+        li.append(a);toc.append(li);
+      }
+    }
+  }
+  function select(i){
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+    article.replaceChildren();
+    const toc=document.createElement('nav');toc.className='toc';toc.setAttribute('aria-label','Section navigation');
+    const list=document.createElement('ul');toc.append(list);
+    const content=document.createElement('div');renderBlocks(content,doc.tabs[i].blocks,list);
+    if(list.children.length>1){const label=document.createElement('strong');label.textContent='Sections';toc.prepend(label);article.append(toc);}
+    article.append(content);
+  }
+  doc.tabs.forEach((tab,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent='  '.repeat(Math.min(tab.depth,6))+tab.title;
+    b.onclick=()=>select(i);buttons.push(b);nav.append(b);
+  });
+  if(doc.tabs.length>1)main.append(nav);
+  main.append(article);select(0);
+}
+function showForm(r){
+  msg.textContent='Verified Discord account: '+r.username+' ('+r.uid+'). Complete within one hour.';
+  const values={}, sections=r.sections, visited=[];
+  let idx=0;
+  const form=document.createElement('form');main.replaceChildren(form);
+  function render(){
+    form.replaceChildren();
+    const section=sections[idx], title=document.createElement('h3'), help=document.createElement('p');
+    title.textContent=section.title;help.textContent=section.help||'';form.append(title,help);
+    let controls=[];
+    for(const f of section.fields){
+      const label=document.createElement('div'), text=document.createElement('strong'), hint=document.createElement('p');
+      text.textContent=f.title+(f.required?' *':'');hint.textContent=f.help||'';label.append(text,hint);form.append(label);
+      if(f.kind==='heading')continue;
+      if(f.kind==='identity'){const a=document.createElement('p');a.textContent=r[f.identity];label.append(a);continue}
+      if(f.choices){
+        const multi=f.kind==='CHECKBOX', group=document.createElement('div'), picks=[];
+        for(const c of f.choices){
+          const wrapper=document.createElement('label'), input=document.createElement('input');
+          input.type=multi?'checkbox':'radio';input.name=f.id;input.value=c.value;
+          input.checked=multi?(values[f.id]||[]).includes(c.value):values[f.id]===c.value;
+          wrapper.append(input,document.createTextNode(' '+c.label));group.append(wrapper,document.createElement('br'));picks.push(input);
+        }
+        let other=null;
+        if(f.other){
+          other=document.createElement('input');other.placeholder='Other';
+          const previous=multi?(values[f.id]||[]).find(v=>!f.choices.some(c=>c.value===v)):values[f.id];
+          if(previous&&previous.startsWith('other:'))other.value=previous.slice(6);
+          group.append(other);
+        }
+        label.append(group);
+        controls.push([f,()=>{const selected=picks.filter(x=>x.checked).map(x=>x.value);if(other&&other.value.trim())multi?selected.push('other:'+other.value.trim()):selected.splice(0,selected.length,'other:'+other.value.trim());return multi?selected:selected[0]||''}]);
+      }else{
+        const input=document.createElement(f.kind==='PARAGRAPH_TEXT'?'textarea':'input');
+        if(f.kind==='DATE')input.type='date';if(f.kind==='TIME')input.type='time';
+        input.required=f.required;input.maxLength=4000;input.value=values[f.id]||'';label.append(input);
+        controls.push([f,()=>input.value.trim()]);
+      }
+    }
+    const back=document.createElement('button');back.type='button';back.textContent='Back';back.disabled=!visited.length;
+    back.onclick=()=>{for(const [f,get] of controls)values[f.id]=get();idx=visited.pop();render()};
+    const btn=document.createElement('button');btn.textContent='Continue';form.append(back,btn);
+    form.onsubmit=e=>{
+      e.preventDefault();let next=section.next;
+      for(const [f,get] of controls){
+        const v=get();
+        if(f.required&&(!v||!v.length)){msg.textContent='Please complete '+f.title;return}
+        values[f.id]=v;
+        const c=f.choices&&f.choices.find(x=>x.value===v);if(c&&c.next!=='next')next=c.next;
+      }
+      const dest=next==='submit'?sections.length:next==='next'?idx+1:sections.findIndex(s=>s.id===next);
+      if(dest<0||dest===idx||visited.includes(dest)){fail();return;}
+      if(dest<sections.length){visited.push(idx);idx=dest;render();return;}
+      if(!confirm('Submit this response to Rosehaven staff?'))return;
+      btn.disabled=true;back.disabled=true;msg.textContent='Checking your eligibility again before sending…';
+      google.script.run.withFailureHandler(()=>fail('RH-SUBMIT')).withSuccessHandler(x=>poll(x)).sendAnswers(r.token,values);
+    };
+  }
+  render();
+}
+const initialTicket='<?!= /^[a-f0-9]{64}$/.test(ticket) ? ticket : '' ?>';
+if(document.readyState==='complete')poll(initialTicket);
+else window.addEventListener('load',()=>poll(initialTicket),{once:true});
+</script>
