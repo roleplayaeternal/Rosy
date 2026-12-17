@@ -80,17 +80,49 @@ function discord_(path,opts) {
   if (r.getResponseCode() !== 200) throw Error('Discord unavailable or access denied');
   return JSON.parse(r.getContentText());
 }
+const ROSEHAVEN_GUILD_ = '716097476754407476';
+function brochureLinks_(p){
+  const invite=p.ROSEHAVEN_INVITE||'https://discord.gg/UyAn8W5gtQ';
+  if(!/^https:\/\/(discord\.gg\/|discord\.com\/invite\/)[\w-]+$/.test(invite))throw Error('Invalid invite');
+  return {invite,policy:p.URL+'?resource=policy',staff:p.URL+'?resource=staff',
+    appeal:p.URL+'?resource=appeal',home:p.URL+'?resource=brochure'};
+}
+function oauthMembership_(token,user){
+  // OAuth can verify current membership directly; a denied/unknown response
+  // is handled by the existing bot bridge, never treated as approval.
+  try{
+    const r=UrlFetchApp.fetch('https://discord.com/api/v10/users/@me/guilds/'+ROSEHAVEN_GUILD_+'/member',
+      {headers:{Authorization:'Bearer '+token},muteHttpExceptions:true,followRedirects:false});
+    const status=r.getResponseCode();
+    if(status===404&&JSON.parse(r.getContentText()).code===10007)return false;
+    if(status!==200)return null;
+    const member=JSON.parse(r.getContentText());
+    if(!member.user||member.user.id!==user.id||user.bot===true)return null;
+    return member.pending!==true;
+  }catch(_){return null;}
+}
+function view_(p,ticket,ready,publicMode){
+  const t=HtmlService.createTemplateFromFile('View');
+  t.ticket=ticket||'';
+  t.ready=ready===true;
+  t.publicMode=publicMode===true;
+  t.brochure=brochureLinks_(p);
+  t.auditEnabled=!publicMode&&p.ACCESS_AUDIT_ENABLED==='true';
+  return t.evaluate().setTitle('Rosehaven').addMetaTag('viewport','width=device-width, initial-scale=1');
+}
 function doGet(e){
   try{
     const p=config_(), q=e.parameter;
     if(q.error)throw Error();
     if(!q.code&&!q.state){
-      const requested=q.resource||'appeal';
+      const requested=q.resource||'brochure';
+      if(requested==='brochure')return view_(p,'',false,true);
       const route=requested==='handbook'?'appeal':requested;
       if(!Object.prototype.hasOwnProperty.call(RULES_,route))throw Error();
       const state=id_();
       CacheService.getScriptCache().put('s'+state,route,600);
-      const url='https://discord.com/oauth2/authorize?response_type=code&amp;client_id='+p.CLIENT_ID+'&amp;redirect_uri='+encodeURIComponent(p.URL)+'&amp;scope=identify&amp;state='+state;
+      const scope=RULES_[route]==='member'?'identify guilds.members.read':'identify';
+      const url='https://discord.com/oauth2/authorize?response_type=code&amp;client_id='+p.CLIENT_ID+'&amp;redirect_uri='+encodeURIComponent(p.URL)+'&amp;scope='+encodeURIComponent(scope)+'&amp;state='+state;
       const title={policy:'Member policies',handbook:'Handbook for banned users',staff:'Staff application',appeal:'Ban appeal'}[route];
       return page_('<h3>'+title+'</h3><p>Rosy checks your Discord ID against Rosehaven’s '+(RULES_[route]==='ban'?'ban list':'current membership')+'.</p>'+(p.ACCESS_AUDIT_ENABLED==='true'?'<p>For security, Rosehaven records your verified Discord ID, access decision, browser, language, timezone and a site-specific browser identifier; when enabled, the security endpoint also receives your network IP address and stores a keyed hash.</p>':'')+'<a target="_top" rel="noreferrer" href="'+url+'">Continue with Discord</a>');
     }
@@ -102,10 +134,15 @@ function doGet(e){
     const user=discord_('users/@me',{headers:{Authorization:'Bearer '+token.access_token}});
     const uid=user.id;
     if(typeof uid!=='string'||!/^\d{15,20}$/.test(uid))throw Error();
-    const t=HtmlService.createTemplateFromFile('View');
-    t.ticket=enqueue_({uid,route,username:user.username});
-    t.auditEnabled=p.ACCESS_AUDIT_ENABLED==='true';
-    return t.evaluate().setTitle('Rosehaven').addMetaTag('viewport','width=device-width, initial-scale=1');
+    const job={uid,route,username:user.username};
+    const direct=RULES_[route]==='member'?oauthMembership_(token.access_token,user):null;
+    if(direct===true||direct===false){
+      const ticket=id_();
+      locked_(c=>c.put('r'+ticket,JSON.stringify(direct?job:{...job,denied:true}),120));
+      console.info('Rosehaven: direct OAuth membership verification complete');
+      return view_(p,ticket,true,false);
+    }
+    return view_(p,enqueue_(job),false,false);
   }catch(_){return page_('Verification unavailable. Reopen the original link to try again.');}
 }
 function readResult(ticket,clientInfo){
@@ -127,9 +164,8 @@ function readResult_(ticket,clientInfo){
   const withSecurity=result=>security?{...result,security}:result;
   if(j.unavailable)return withSecurity({unavailable:true});
   if(j.denied){
-    const invite=p.ROSEHAVEN_INVITE||'https://discord.gg/UyAn8W5gtQ';
-    if(!/^https:\/\/(discord\.gg\/|discord\.com\/invite\/)[\w-]+$/.test(invite))throw Error('Invalid invite');
-    return withSecurity({deny:true,invite,retry:p.URL+'?resource='+j.route,banOnly:RULES_[j.route]==='ban',memberPolicy:p.URL+'?resource=policy'});
+    const links=brochureLinks_(p);
+    return withSecurity({deny:true,invite:links.invite,retry:p.URL+'?resource='+j.route,banOnly:RULES_[j.route]==='ban',memberPolicy:links.policy,brochure:links.home});
   }
   if(j.route==='policy'||j.route==='handbook'){
     return withSecurity({document:privateDocument_(j.route,p)});
