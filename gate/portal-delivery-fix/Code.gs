@@ -111,7 +111,7 @@ function doGet(e){
 function readResult(ticket,clientInfo){
   try{return readResult_(ticket,clientInfo);}catch(err){
     const reference=String(err && err.message || '');
-    if(/^RH-FORM-(?:OPEN|CONFIG|SCHEMA|TYPE-[A-Z_]+|REDACTION|CACHE|INTAKE|CHANGED)$/.test(reference)){
+    if(/^RH-FORM-(?:OPEN|CONFIG|SCHEMA|ROLEMAP|TYPE-[A-Z_]+|REDACTION|CACHE|INTAKE|CHANGED)$/.test(reference)){
       console.warn('Rosehaven form error: '+reference);
       return {unavailable:true,reference};
     }
@@ -141,7 +141,29 @@ function form_(route,p){
   if(!id)throw Error('Form unavailable');
   return FormApp.openById(id);
 }
-function schema_(form){
+// Recruitment's existing role/section mapping, independent of Google page routing.
+const STAFF_ROUTES_=[
+  {id:'knight',choice:/^knight\b/i,section:/moderator questions|knights? questions/i},
+  {id:'emissary',choice:/^emissary\b/i,section:/partner manager questions|emissar(y|ies) questions/i},
+  {id:'steward',choice:/^steward\b/i,section:/event host questions|stewards? questions/i},
+  {id:'advocate',choice:/^common advocate\b/i,section:/union representative questions|common advocates? questions/i},
+  {id:'freeform',choice:/^(magister|freeform rp|freeform roleplay)\b/i,section:/freeform roleplay staff|freeform rp staff/i},
+  {id:'aevernaught',choice:/^(aevermagi|aevernaught)\b/i,section:/aevernaught roleplay staff|aevernaught rp staff/i}
+];
+function staffNormalize_(v){return String(v||'').toLowerCase().replace(/æ/g,'ae').trim();}
+function staffChoiceRole_(v){const r=STAFF_ROUTES_.find(r=>r.choice.test(staffNormalize_(v)));return r?r.id:'';}
+function staffSectionRole_(v){const r=STAFF_ROUTES_.find(r=>r.section.test(staffNormalize_(v)));return r?r.id:'';}
+function staffSelectedRoles_(sections,answers){
+  const roles=new Set();
+  for(const f of sections[0].fields){
+    if(!f.staffRolePicker)continue;
+    const v=answers[f.id], selected=Array.isArray(v)?v:[v];
+    for(const c of f.choices)if(c.staffRole&&selected.includes(c.value))roles.add(c.staffRole);
+  }
+  return roles;
+}
+function schema_(form,route){
+  const staff=route==='staff';
   const sections=[{id:'start',title:form.getTitle(),help:form.getDescription(),fields:[],next:'next'}];
   const T=FormApp.ItemType;
   function destination(item){
@@ -160,8 +182,8 @@ function schema_(form){
     let section=sections[sections.length-1];
     if(type===T.PAGE_BREAK){
       const b=item.asPageBreakItem();
-      section.next=destination(b);
-      sections.push({id:String(item.getId()),title,help:item.getHelpText(),fields:[],next:'next'});
+      section.next=staff?'next':destination(b);
+      sections.push({id:String(item.getId()),title,help:item.getHelpText(),fields:[],next:'next',...(staff?{staffRole:staffSectionRole_(title)}:{})});
       continue;
     }
     if(type===T.SECTION_HEADER){
@@ -175,20 +197,32 @@ function schema_(form){
     if(/discord.*(username|user name|handle|tag|user.?id|name|id)/i.test(title)||/^(your )?(discord )?(user ?id|user ?name)$/i.test(title)){
       f.kind='identity';f.identity=/\bid\b|userid/i.test(title)?'uid':'username';
     }else if(['MULTIPLE_CHOICE','LIST','CHECKBOX'].includes(kind)){
-      f.choices=a.getChoices().map(c=>({value:c.getValue(),next:kind==='MULTIPLE_CHOICE'||kind==='LIST'?destination(c):'next'}));
+      f.choices=a.getChoices().map(c=>({value:c.getValue(),next:!staff&&(kind==='MULTIPLE_CHOICE'||kind==='LIST')?destination(c):'next'}));
       f.other=typeof a.hasOtherOption==='function'&&a.hasOtherOption();
     }else if(kind==='SCALE'){
       f.choices=Array.from({length:a.getUpperBound()-a.getLowerBound()+1},(_,i)=>({value:String(i+a.getLowerBound()),next:'next'}));
     }
+    if(staff&&section===sections[0]&&f.choices&&/^apply for the position below/i.test(staffNormalize_(title))){
+      f.choices.forEach(c=>{c.staffRole=staffChoiceRole_(c.value);});
+      const count=f.choices.filter(c=>c.staffRole).length;
+      if(count){
+        f.staffRolePicker=true;
+        if(count>1&&count===f.choices.length)f.kind='CHECKBOX';
+      }
+    }
     section.fields.push(f);
+  }
+  if(staff){
+    if(!sections[0].fields.some(f=>f.staffRolePicker))throw Error('RH-FORM-ROLEMAP');
+    sections[0].staffRouting=true;
   }
   return sections;
 }
 function formResult_(j,p){
   let form,sections;
   try{form=form_(j.route,p);}catch(_){throw Error('RH-FORM-OPEN');}
-  try{sections=schema_(form);}catch(err){
-    if(/^RH-FORM-TYPE-[A-Z_]+$/.test(String(err.message)))throw err;
+  try{sections=schema_(form,j.route);}catch(err){
+    if(/^RH-FORM-(?:TYPE-[A-Z_]+|ROLEMAP)$/.test(String(err.message)))throw err;
     throw Error('RH-FORM-SCHEMA');
   }
   if(j.answers){
@@ -218,6 +252,14 @@ function formResult_(j,p){
   if(!p.INTAKE_SHEET_ID||!p[j.route.toUpperCase()+'_WEBHOOK_URL'])throw Error('RH-FORM-CONFIG');
   const token=id_();
   const publicSections=publicSchema_(sections,p);
+  if(j.route==='staff'){
+    publicSections.forEach((section,i)=>section.fields.forEach((f,k)=>{
+      const original=sections[i].fields[k];
+      if(original.staffRolePicker&&f.choices){
+        f.choices.forEach((c,n)=>{c.staffRole=original.choices[n].staffRole||'';});
+      }
+    }));
+  }
   if(containsPrivateReference_(JSON.stringify(publicSections),privateIds_(p)))throw Error('RH-FORM-REDACTION');
   const payload=JSON.stringify({...j,schema:JSON.stringify(sections)});
   if(Utilities.newBlob(payload).getBytes().length>90000)throw Error('RH-FORM-CACHE');
@@ -245,11 +287,16 @@ function appealPolicy_(p){
 function validated_(sections,j,answers){
   if(!answers||typeof answers!=='object'||Array.isArray(answers))throw Error('Invalid');
   const out={}, scanned=new Set();
+  const staff=j.route==='staff'&&sections[0].staffRouting;
+  const roles=staff?staffSelectedRoles_(sections,answers):null;
+  if(staff&&!roles.size)throw Error('Select at least one staff position');
   let idx=0;
   while(idx<sections.length){
     if(idx<0||scanned.has(idx))throw Error('Form navigation');
     scanned.add(idx);
-    const section=sections[idx];let next=section.next;
+    const section=sections[idx];
+    if(staff&&section.staffRole&&!roles.has(section.staffRole)){idx++;continue;}
+    let next=staff?'next':section.next;
     for(const f of section.fields){
       if(f.kind==='heading')continue;
       const v=f.kind==='identity'?j[f.identity]:answers[f.id], choice=f.choices;
