@@ -37,6 +37,7 @@ form button{margin:10px 10px 0 0}
 .toc{border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:20px}
 .toc ul{padding-left:22px}.toc li{margin:4px 0}
 @media(max-width:520px){body{padding-top:22px}.portal-mark{font-size:31px}.document-toolbar button{flex:1 1 45%}.portal-header{gap:10px}}
+.appeal-policy{margin:0 0 26px}.appeal-policy summary{cursor:pointer;font:500 23px Georgia,serif;color:var(--rose-light);padding:12px 0}.appeal-policy section{margin-bottom:20px}
 </style>
 <header class="portal-header"><span class="portal-mark" aria-hidden="true">🌹</span><h1 class="portal-title">Rosehaven</h1></header>
 <p id="status">Rosy is checking your Discord account…</p><main></main>
@@ -102,7 +103,7 @@ function poll(id,left=36){
 }
 function renderResult(r){
   reportNetwork(r.security);
-  if(r.unavailable)return fail('RH-RESOURCE-UNAVAILABLE');
+  if(r.unavailable)return fail(/^RH-FORM-[A-Z_-]+$/.test(r.reference||'')?r.reference:'RH-RESOURCE-UNAVAILABLE');
   if(r.deny){
     main.replaceChildren();
     msg.textContent=r.banOnly?'This resource is reserved for currently banned accounts. Join Rosehaven to access member resources, or retry with the Discord account that was banned.':'Access requires Rosehaven membership. Join Rosehaven, complete its membership screening if prompted, and retry to gain access.';
@@ -114,12 +115,12 @@ function renderResult(r){
   }
   if(r.saved){main.replaceChildren();msg.textContent=r.review?'Your response was recorded, but Discord delivery could not be confirmed. Staff can recover it from the private intake log.':'Your response has been recorded and sent to staff.';return}
   if(r.document){showDocument(r.document);return;}
-  if(r.sections){showForm(r);return;}
+  if(r.sections){if(r.appeal)showAppeal(r);else showForm(r);return;}
   fail('RH-RESULT-INVALID');
 }
-function showDocument(doc){
-  msg.textContent='Access verified. '+doc.title;
-  main.replaceChildren();
+function showDocument(doc,target=main,updateMessage=true){
+  if(updateMessage)msg.textContent='Access verified. '+doc.title;
+  target.replaceChildren();
   const nav=document.createElement('nav');nav.className='document-toolbar';nav.setAttribute('aria-label','Document tabs');
   const article=document.createElement('article');article.className='policy';
   const buttons=[];
@@ -180,14 +181,35 @@ function showDocument(doc){
     const b=document.createElement('button');b.type='button';b.textContent='  '.repeat(Math.min(tab.depth,6))+tab.title;
     b.onclick=()=>select(i);buttons.push(b);nav.append(b);
   });
-  if(doc.tabs.length>1)main.append(nav);
-  main.append(article);select(0);
+  if(doc.tabs.length>1)target.append(nav);
+  target.append(article);select(0);
 }
-function showForm(r){
+function showAppeal(r){
+  main.replaceChildren();
+  const policy=document.createElement('details');
+  policy.open=true;
+  policy.className='appeal-policy';
+  const label=document.createElement('summary');
+  label.textContent='Rosehaven Policies';
+  const content=document.createElement('section');
+  policy.append(label,content);
+  main.append(policy);
+  if(r.appealPolicy){
+    showDocument(r.appealPolicy,content,false);
+  }else{
+    const notice=document.createElement('p');
+    notice.textContent='The policy document is currently unavailable. You can still complete your appeal.';
+    content.append(notice);
+  }
+  const formContainer=document.createElement('section');
+  main.append(formContainer);
+  showForm(r,formContainer);
+}
+function showForm(r,target=main){
   msg.textContent='Verified Discord account: '+r.username+' ('+r.uid+'). Complete within one hour.';
   const values={}, sections=r.sections, visited=[];
   let idx=0;
-  const form=document.createElement('form');main.replaceChildren(form);
+  const form=document.createElement('form');target.replaceChildren(form);
   function render(){
     form.replaceChildren();
     const section=sections[idx], title=document.createElement('h3'), help=document.createElement('p');
