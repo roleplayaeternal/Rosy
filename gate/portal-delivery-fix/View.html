@@ -209,6 +209,16 @@ function showForm(r,target=main){
   msg.textContent='Verified Discord account: '+r.username+' ('+r.uid+'). Complete within one hour.';
   const values={}, sections=r.sections, visited=[];
   let idx=0;
+  const staff=sections[0].staffRouting===true;
+  function selectedStaffRoles(){
+    const roles=new Set();
+    for(const f of sections[0].fields){
+      if(!f.staffRolePicker)continue;
+      const v=values[f.id], chosen=Array.isArray(v)?v:[v];
+      for(const c of f.choices||[])if(c.staffRole&&chosen.includes(c.value))roles.add(c.staffRole);
+    }
+    return roles;
+  }
   const form=document.createElement('form');target.replaceChildren(form);
   function render(){
     form.replaceChildren();
@@ -255,7 +265,13 @@ function showForm(r,target=main){
         values[f.id]=v;
         const c=f.choices&&f.choices.find(x=>x.value===v);if(c&&c.next!=='next')next=c.next;
       }
-      const dest=next==='submit'?sections.length:next==='next'?idx+1:sections.findIndex(s=>s.id===next);
+      let dest=next==='submit'?sections.length:next==='next'?idx+1:sections.findIndex(s=>s.id===next);
+      if(staff){
+        const roles=selectedStaffRoles();
+        if(!roles.size){msg.textContent='Select at least one staff position.';return;}
+        dest=idx+1;
+        while(dest<sections.length&&sections[dest].staffRole&&!roles.has(sections[dest].staffRole))dest++;
+      }
       if(dest<0||dest===idx||visited.includes(dest)){fail();return;}
       if(dest<sections.length){visited.push(idx);idx=dest;render();return;}
       if(!confirm('Submit this response to Rosehaven staff?'))return;
