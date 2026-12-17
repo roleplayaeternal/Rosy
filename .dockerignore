@@ -11,3 +11,4 @@ publication_state
 amity_engagement/state/*.json
 amity_engagement/state/*.tmp
 *.zip
+rosehaven_security

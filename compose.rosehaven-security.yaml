@@ -1,0 +1,7 @@
+# Optional: only after a legitimate HTTPS reverse proxy is configured.
+services:
+  rosehaven-amity-bot:
+    environment:
+      ROSE_AUDIT_BIND: "0.0.0.0"
+    ports:
+      - "127.0.0.1:8788:8788"
