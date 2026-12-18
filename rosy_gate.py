@@ -84,6 +84,7 @@ async def worker(client, url, key):
         return
     results, ack = [], []
     store, runner = None, None
+    alerts = None
     last_prune = 0
     connected = False
     if os.getenv("ROSE_AUDIT_ENABLED", "").lower() == "true":
@@ -93,6 +94,14 @@ async def worker(client, url, key):
                 retention_days=int(os.getenv("ROSE_AUDIT_RETENTION_DAYS", "90")),
             )
             log.info("Rosehaven file-backed access audit enabled")
+            hook = os.getenv("ROSE_ALT_WEBHOOK_URL", "").strip()
+            if hook:
+                if re.fullmatch(r"https://discord\.com/api/webhooks/[0-9]{15,20}/[A-Za-z0-9._-]{30,200}", hook):
+                    store.alerts_enabled = True
+                    alerts = asyncio.create_task(alert_worker(store, hook))
+                    log.info("Rosehaven potential alt alerts enabled")
+                else:
+                    log.error("Invalid ROSE_ALT_WEBHOOK_URL; notifications disabled")
             proxy_key = os.getenv("ROSE_AUDIT_PROXY_KEY", "")
             if proxy_key:
                 if not re.fullmatch("[0-9a-f]{64}", proxy_key):
@@ -153,6 +162,9 @@ async def worker(client, url, key):
                     log.warning("Rosehaven bridge unavailable (%s)", type(exc).__name__)
                 await asyncio.sleep(5)
     finally:
+        if alerts is not None:
+            alerts.cancel()
+            await asyncio.gather(alerts, return_exceptions=True)
         if runner is not None:
             await runner.cleanup()
 
@@ -167,3 +179,46 @@ def start(client):
         return None
     log.info('Starting Rosehaven access checks')
     return asyncio.create_task(worker(client, url, key))
+
+async def deliver_alert(store, session, hook):
+    pending = await asyncio.to_thread(store.pending_alert)
+    if not pending:
+        return 0
+    (a, b), selected = pending
+    reasons = {"shared_ip": "Shared public IP", "shared_browser": "Shared portal browser identifier"}
+    signals = " and ".join(reasons[k] for k in reasons if k in selected.values())
+    payload = {
+        "allowed_mentions": {"parse": []},
+        "embeds": [{
+            "title": "🌹 Potential alternate account",
+            "color": 0xB54A70,
+            "description": f"<@{a}> · {a}\\n<@{b}> · {b}",
+            "fields": [{"name": "New match", "value": signals}],
+            "footer": {"text": "Review only. Shared networks or devices can link different people."},
+        }],
+    }
+    async with session.post(hook, params={"wait": "true"}, json=payload,
+                            allow_redirects=False) as response:
+        if response.status == 429:
+            return max(5, float((await response.json()).get("retry_after", 10)))
+        if response.status != 200 or not (await response.json()).get("id"):
+            log.warning("Rosehaven alert delivery failed (HTTP %d)", response.status)
+            return 600 if response.status in (400, 401, 403, 404) else 60
+    await asyncio.to_thread(store.finish_alert, selected)
+    log.info("Rosehaven potential alt alert delivered")
+    return 3
+
+
+async def alert_worker(store, hook):
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as session:
+        while True:
+            await asyncio.sleep(3)
+            while store.alert_work.is_set():
+                try:
+                    delay = await deliver_alert(store, session, hook)
+                except Exception as exc:
+                    # HTTP exception messages may contain the webhook secret.
+                    log.warning("Rosehaven notification delayed (%s)", type(exc).__name__)
+                    delay = 60
+                if delay:
+                    await asyncio.sleep(delay)
