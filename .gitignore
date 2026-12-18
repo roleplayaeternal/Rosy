@@ -10,3 +10,5 @@ publication_state/
 amity_engagement/state/*.json
 amity_engagement/state/*.tmp
 rosehaven_security/
+rosehaven_delivery/
+.rosy.lock

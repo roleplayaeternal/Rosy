@@ -63,6 +63,37 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(state["flags"], {})
             self.assertEqual(state["receipts"], {})
 
+    def test_rebuilt_portal_event_is_a_duplicate_not_a_conflict(self):
+        # The portal can rebuild a ticket's event later with a newer "at" when its
+        # short-lived dedup cache entry is evicted. That must be acknowledged as a
+        # duplicate, not rejected as malformed, and must not inflate counts.
+        with tempfile.TemporaryDirectory() as d:
+            store = AuditStore(d)
+            a = event("a")
+            store.record(a)
+            self.assertEqual(store.record(dict(a, at=a["at"] + 700), now=a["at"] + 700), a["id"])
+            p = json.loads(store.file.read_text())["profiles"][a["uid"]]
+            self.assertEqual(p["total_visits"], 1)
+            self.assertEqual(p["last_seen"], a["at"] + 700)
+            for change in (dict(decision="denied"), dict(action="submit"), dict(route="staff"),
+                           dict(uid="234567890123456789")):
+                with self.assertRaises(InvalidEvent):
+                    store.record(dict(a, **change))
+
+    def test_apps_script_event_shape(self):
+        # Exactly the fields PrivateDocument.gs auditAccess_ sends, including the
+        # empty browserId and blank browser details it uses when they are missing.
+        now = int(time.time())
+        for route in ("policy", "handbook", "staff", "appeal"):
+            for decision in ("approved", "denied", "unavailable"):
+                for action in ("view", "submit"):
+                    with tempfile.TemporaryDirectory() as d:
+                        e = {"id": "0123456789abcdef" * 4, "uid": "1234567890123456789",
+                             "username": "rosé ✿ user", "at": now, "route": route,
+                             "decision": decision, "action": action, "userAgent": "",
+                             "language": "", "timezone": "", "browserId": ""}
+                        self.assertEqual(AuditStore(d).record(e, now=now), e["id"])
+
     def test_corruption_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as d:
             store = AuditStore(d)

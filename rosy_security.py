@@ -153,7 +153,10 @@ class AuditStore:
             })
             existing = state["receipts"].get(eid)
             identity = [uid, e["route"], e["action"], e["decision"], at]
-            if existing and existing["identity"] != identity:
+            # A ticket is one visit. The portal may rebuild the same ticket's event
+            # later (cache eviction, page reload, duplicate RPC) with a newer "at".
+            # That is a duplicate, not a conflict: only the who/what/decision matter.
+            if existing and list(existing["identity"])[:4] != identity[:4]:
                 raise InvalidEvent("conflicting receipt")
             receipt = existing or {"at": at, "identity": identity, "signals": {}}
             if not existing:

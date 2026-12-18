@@ -19,3 +19,13 @@ The Rosy integration is built into the existing main.py access worker. After the
 Local files persist in rosehaven_security/. account_profiles.json contains unique profiles, per-resource counters, unique hashed network and browser identifiers, correlation flags, and temporary deduplication receipts. identifier.key is the secret that makes those hashes stable. Keep both files private. No SQL or external database server is required.
 
 A match is a review lead, not proof of an alternate account; no automatic ban or staff ping is generated.
+
+## Discord delivery handoff (staff applications and appeals)
+
+The portal saves every submission to the private intake sheet first. When the Apps Script property `DISCORD_DELIVERY_VIA_ROSY=true` is set, the portal hands the finished Discord payloads to Rosy in its signed bridge reply, and Rosy posts them from the VPS (`rosy_delivery.py`).
+
+- One checkpoint per submission in `rosehaven_delivery/` (ids, counters and Discord message ids only; no webhook URLs or answers). A re-sent submission never creates a second thread, message, poll or ping.
+- HTTP 429 (including Cloudflare HTML blocks) is retried. 5xx, timeouts and a step that was in flight when Rosy stopped become "manual" and are never resent. The portal marks those rows "Review delivery manually".
+- Set `ROSE_DELIVERY_ENABLED=false` in `.env` to switch the handoff off on the Rosy side. `ROSE_DELIVERY_DIR` overrides the checkpoint folder.
+
+Rosy refuses to start a second copy from the same folder (`.rosy.lock`). Synthetic tests: `python gate/test_delivery.py`.

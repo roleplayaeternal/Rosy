@@ -60,9 +60,12 @@ def sign(key, body):
     return hmac.new(key.encode(), body.encode(), hashlib.sha256).hexdigest()
 
 
-async def exchange(session, url, key, results, audit_ack=()):
+async def exchange(session, url, key, results, audit_ack=(), deliveries=None):
     nonce = secrets.token_hex(16)
-    body = json.dumps(dict(time=int(time.time()), nonce=nonce, results=results, audit_ack=list(audit_ack)))
+    request = dict(time=int(time.time()), nonce=nonce, results=results, audit_ack=list(audit_ack))
+    if deliveries is not None:
+        request['deliveries'] = deliveries
+    body = json.dumps(request)
     async with session.post(url, json=dict(body=body, mac=sign(key, body))) as response:
         response.raise_for_status()
         data = await response.json(content_type=None)
@@ -71,7 +74,7 @@ async def exchange(session, url, key, results, audit_ack=()):
     batch = json.loads(data['body'])
     if batch['nonce'] != nonce:
         raise ValueError('nonce')
-    return batch['jobs'], batch.get('audits', [])
+    return batch['jobs'], batch.get('audits', []), batch.get('deliveries', [])
 
 
 async def worker(client, url, key):
@@ -85,7 +88,9 @@ async def worker(client, url, key):
     results, ack = [], []
     store, runner = None, None
     alerts = None
+    delivery, delivery_task = None, None
     last_prune = 0
+    rejected, rejected_logged = {}, float("-inf")
     connected = False
     if os.getenv("ROSE_AUDIT_ENABLED", "").lower() == "true":
         try:
@@ -116,18 +121,36 @@ async def worker(client, url, key):
                 log.info("Rosehaven IP receipt listener started on port %d", port)
         except Exception as exc:
             log.error("Rosehaven audit setup failed (%s); membership checks remain available", type(exc).__name__)
+    if os.getenv("ROSE_DELIVERY_ENABLED", "true").lower() != "false":
+        try:
+            import rosy_delivery
+            delivery = rosy_delivery.Manager(rosy_delivery.DeliveryStore(Path(os.getenv(
+                "ROSE_DELIVERY_DIR", str(Path(__file__).resolve().parent / "rosehaven_delivery")))))
+            delivery_task = asyncio.create_task(delivery.run())
+            log.info("Rosehaven Discord delivery handoff enabled")
+        except Exception as exc:
+            delivery = None
+            log.error("Rosehaven delivery setup failed (%s); the portal keeps delivering itself", type(exc).__name__)
     try:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as session:
             while not client.is_closed():
                 try:
                     submitted = len(results)
-                    jobs, audits = await exchange(session, url, key, results, ack)
+                    reports = delivery.take_reports() if delivery is not None else None
+                    try:
+                        jobs, audits, handoffs = await exchange(session, url, key, results, ack, reports)
+                    except BaseException:
+                        if reports:
+                            delivery.restore_reports(reports)
+                        raise
                     if not connected:
                         log.info("Rosehaven access bridge connected (direct Discord ID lookup)")
                         connected = True
                     if submitted:
                         log.info("Rosehaven verification responses submitted: %d", submitted)
                     results, ack = [], []
+                    if delivery is not None and handoffs:
+                        delivery.accept(handoffs)
                     if jobs:
                         log.info("Rosehaven verification requests: %d", len(jobs))
                     for job in jobs[:8]:
@@ -145,23 +168,33 @@ async def worker(client, url, key):
                                 ack.append(receipt)
                             except security.InvalidEvent as exc:
                                 # A malformed event must never block the real access checks.
-                                log.warning("Rejected malformed Rosehaven audit event (%s)", type(exc).__name__)
+                                # Acknowledge it so the portal drops it, and log the reason
+                                # (a fixed word, never event contents) once per minute.
+                                reason = exc.args[0] if exc.args else "invalid"
+                                rejected[reason] = rejected.get(reason, 0) + 1
                                 if isinstance(event, dict) and isinstance(event.get("id"), str):
                                     ack.append(event["id"])
                             except Exception as exc:
                                 log.warning("Rosehaven audit write failed (%s); will retry", type(exc).__name__)
+                        if rejected and time.monotonic() - rejected_logged >= 60:
+                            log.warning("Rejected Rosehaven audit events (acknowledged): %s",
+                                        ", ".join("%s=%d" % kv for kv in sorted(rejected.items())))
+                            rejected, rejected_logged = {}, time.monotonic()
                         if time.monotonic() - last_prune >= 3600:
                             try:
                                 await asyncio.to_thread(store.prune)
                                 last_prune = time.monotonic()
                             except Exception as exc:
                                 log.warning("Rosehaven audit retention check failed (%s)", type(exc).__name__)
-                    if results or ack:
+                    if results or ack or (delivery is not None and delivery.has_final_reports()):
                         continue
                 except Exception as exc:
                     log.warning("Rosehaven bridge unavailable (%s)", type(exc).__name__)
                 await asyncio.sleep(5)
     finally:
+        if delivery_task is not None:
+            delivery_task.cancel()
+            await asyncio.gather(delivery_task, return_exceptions=True)
         if alerts is not None:
             alerts.cancel()
             await asyncio.gather(alerts, return_exceptions=True)
@@ -173,12 +206,19 @@ def start(client):
     url = os.getenv('ROSE_GATE_URL', '')
     key = os.getenv('ROSE_GATE_KEY', '')
     if not url and not key:
+        log.warning('Rosehaven access checks are OFF: ROSE_GATE_URL and ROSE_GATE_KEY are not set')
         return None
     if not re.fullmatch(r'https://script\.google\.com/macros/s/[\w-]+/exec', url) or not re.fullmatch('[0-9a-f]{64}', key):
         log.error('Rosehaven bridge disabled. Check ROSE_GATE_URL and ROSE_GATE_KEY.')
         return None
     log.info('Starting Rosehaven access checks')
-    return asyncio.create_task(worker(client, url, key))
+    task = asyncio.create_task(worker(client, url, key))
+
+    def stopped(t):
+        if not t.cancelled() and t.exception() is not None:
+            log.error('Rosehaven access worker stopped (%s); restart Rosy', type(t.exception()).__name__)
+    task.add_done_callback(stopped)
+    return task
 
 async def deliver_alert(store, session, hook):
     pending = await asyncio.to_thread(store.pending_alert)

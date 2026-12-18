@@ -1204,7 +1204,25 @@ register_rosehaven(client, GUILD_ID)
 from amity_engagement.integration import register_amity
 client.amity_service = register_amity(client, GUILD_ID)
 
+def _single_instance_lock():
+    """Refuse to start a second Rosy from this folder (two bots on one token
+    double every command, QOTD post and Rosehaven delivery)."""
+    import fcntl
+    handle = open(Path(__file__).resolve().parent / ".rosy.lock", "a+")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        logger.error("Another Rosy is already running from this folder. Not starting a second one.")
+        raise SystemExit(1)
+    handle.seek(0)
+    handle.truncate()
+    handle.write(str(os.getpid()))
+    handle.flush()
+    return handle
+
+
 if __name__ == "__main__":
+    _instance_lock = _single_instance_lock()
     try:
         client.run(TOKEN, log_handler=None)
     except KeyboardInterrupt:
