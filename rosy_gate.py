@@ -100,8 +100,11 @@ async def worker(client, url, key):
                 bind = os.getenv("ROSE_AUDIT_BIND", "127.0.0.1")
                 if bind not in {"127.0.0.1", "0.0.0.0"}:
                     raise ValueError("invalid IP listener bind")
-                runner = await security.start_ip_listener(store, key, proxy_key, 8788, bind=bind)
-                log.info("Rosehaven optional IP receipt endpoint enabled")
+                port = int(os.getenv("ROSE_AUDIT_PORT", "8791"))
+                if not 1024 <= port <= 65535:
+                    raise ValueError("invalid audit port")
+                runner = await security.start_ip_listener(store, key, proxy_key, port, bind=bind)
+                log.info("Rosehaven IP receipt listener started on port %d", port)
         except Exception as exc:
             log.error("Rosehaven audit setup failed (%s); membership checks remain available", type(exc).__name__)
     try:
