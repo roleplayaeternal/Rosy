@@ -1,6 +1,8 @@
 """File-backed security observations for Rosehaven's authenticated access portal."""
 import hashlib
 import hmac
+import contextlib
+import fcntl
 import ipaddress
 import json
 import os
@@ -65,7 +67,7 @@ def validate_event(event, now):
 
 
 class AuditStore:
-    def __init__(self, directory, retention_days=90):
+    def __init__(self, directory, retention_days=None):
         self.directory = Path(directory)
         self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.directory.chmod(0o700)
@@ -75,7 +77,10 @@ class AuditStore:
         self.alert_work = threading.Event()
         self.alert_work.set()
         self.lock = threading.Lock()
-        self.retention = max(1, int(retention_days)) * 86400
+        # None keeps security records until someone asks for removal (forget()).
+        # Short-lived deduplication receipts are always cleared after a day.
+        self.retention = None if not retention_days else max(1, int(retention_days)) * 86400
+        self.lock_path = self.directory / ".state.lock"
         if self.file.exists() and not self.key_path.exists():
             raise ValueError("Security identifier key missing; restore it from backup")
         if not self.key_path.exists():
@@ -105,9 +110,22 @@ class AuditStore:
     def _hash(self, kind, value):
         return hmac.new(self.key, (kind + ":" + value).encode(), hashlib.sha256).hexdigest()
 
+    @contextlib.contextmanager
+    def _locked(self):
+        """Thread lock plus a file lock, so the removal tool can run while Rosy runs."""
+        with self.lock:
+            fd = os.open(self.lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX)
+                yield
+            finally:
+                os.close(fd)
+
     def _prune(self, state, now):
-        cutoff = now - self.retention
         state["receipts"] = {k: v for k, v in state["receipts"].items() if v["at"] > now - RECEIPT_TTL}
+        if self.retention is None:
+            return
+        cutoff = now - self.retention
         for uid, profile in list(state["profiles"].items()):
             if profile["last_seen"] < cutoff:
                 del state["profiles"][uid]
@@ -121,7 +139,7 @@ class AuditStore:
 
     def prune(self, now=None):
         now = int(time.time()) if now is None else now
-        with self.lock:
+        with self._locked():
             if not self.file.exists():
                 return
             state = self._load()
@@ -143,7 +161,7 @@ class AuditStore:
             if isinstance(parsed, ipaddress.IPv6Address) and parsed.ipv4_mapped:
                 parsed = parsed.ipv4_mapped
             signals["ips"] = self._hash("ip", str(parsed))
-        with self.lock:
+        with self._locked():
             state = self._load()
             self._prune(state, now)
             profile = state["profiles"].setdefault(uid, {
@@ -211,7 +229,7 @@ class AuditStore:
 
 
     def pending_alert(self):
-        with self.lock:
+        with self._locked():
             state = self._load()
             self._prune(state, int(time.time()))
             pair, selected = None, {}
@@ -233,12 +251,52 @@ class AuditStore:
             return pair, selected
 
     def finish_alert(self, selected):
-        with self.lock:
+        with self._locked():
             state = self._load()
             for key in selected:
                 if key in state["flags"]:
                     state["flags"][key]["notify"] = False
             atomic_json(self.file, state)
+
+
+    def lookup(self, uid):
+        """Summary of what is stored for one Discord ID (counts only, no hashes)."""
+        if not USER_RE.fullmatch(uid):
+            raise ValueError("Discord ID must be 15-20 digits")
+        with self._locked():
+            state = self._load()
+            profile = state["profiles"].get(uid)
+            return dict(
+                profile=profile is not None,
+                usernames=list(profile["usernames"]) if profile else [],
+                first_seen=profile["first_seen"] if profile else None,
+                last_seen=profile["last_seen"] if profile else None,
+                visits=profile["total_visits"] if profile else 0,
+                submissions=profile["total_submissions"] if profile else 0,
+                flags=sum(1 for f in state["flags"].values() if uid in f["accounts"]),
+                receipts=sum(1 for r in state["receipts"].values() if r["identity"][0] == uid),
+            )
+
+    def forget(self, uid):
+        """Remove every security record for one Discord ID: its profile (usernames,
+        counters, hashed network and browser identifiers, browser details), every
+        potential-alt flag that names it, and its pending deduplication receipts."""
+        if not USER_RE.fullmatch(uid):
+            raise ValueError("Discord ID must be 15-20 digits")
+        with self._locked():
+            state = self._load()
+            removed = dict(
+                profile=state["profiles"].pop(uid, None) is not None,
+                flags=0, receipts=0)
+            for key in [k for k, f in state["flags"].items() if uid in f["accounts"]]:
+                del state["flags"][key]
+                removed["flags"] += 1
+            for key in [k for k, r in state["receipts"].items() if r["identity"][0] == uid]:
+                del state["receipts"][key]
+                removed["receipts"] += 1
+            if any(removed.values()):
+                atomic_json(self.file, state)
+            return removed
 
 
 def proxy_ip(request, proxy_key):

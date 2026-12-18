@@ -96,8 +96,7 @@ async def worker(client, url, key):
         try:
             store = security.AuditStore(
                 Path(os.getenv("ROSE_AUDIT_DIR", str(Path(__file__).resolve().parent / "rosehaven_security"))),
-                retention_days=int(os.getenv("ROSE_AUDIT_RETENTION_DAYS", "90")),
-            )
+            )  # Records are kept until removed on request with rose_forget.py.
             log.info("Rosehaven file-backed access audit enabled")
             hook = os.getenv("ROSE_ALT_WEBHOOK_URL", "").strip()
             if hook:
