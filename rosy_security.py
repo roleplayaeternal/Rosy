@@ -71,6 +71,9 @@ class AuditStore:
         self.directory.chmod(0o700)
         self.file = self.directory / "account_profiles.json"
         self.key_path = self.directory / "identifier.key"
+        self.alerts_enabled = False
+        self.alert_work = threading.Event()
+        self.alert_work.set()
         self.lock = threading.Lock()
         self.retention = max(1, int(retention_days)) * 86400
         if self.file.exists() and not self.key_path.exists():
@@ -189,7 +192,10 @@ class AuditStore:
                         continue
                     accounts = sorted([uid, other])
                     flag_id = self._hash("flag", "|".join(accounts + [kind]))
+                    if self.alerts_enabled and flag_id not in state["flags"]:
+                        self.alert_work.set()
                     flag = state["flags"].setdefault(flag_id, {
+                        "notify": self.alerts_enabled,
                         "accounts": accounts, "type": "shared_ip" if kind == "ips" else "shared_browser",
                         "first_seen": at, "last_seen": at, "occurrences": 0, "status": "review"
                     })
@@ -199,6 +205,37 @@ class AuditStore:
             state["receipts"][eid] = receipt
             atomic_json(self.file, state)
         return eid
+
+
+    def pending_alert(self):
+        with self.lock:
+            state = self._load()
+            self._prune(state, int(time.time()))
+            pair, selected = None, {}
+            for key, flag in state["flags"].items():
+                if flag.get("notify") is not True or flag.get("status") != "review":
+                    continue
+                if flag["type"] not in ("shared_browser", "shared_ip"):
+                    continue
+                ids = tuple(flag["accounts"])
+                if len(ids) != 2 or not all(USER_RE.fullmatch(uid) for uid in ids):
+                    continue
+                if pair is None:
+                    pair = ids
+                if ids == pair:
+                    selected[key] = flag["type"]
+            if not selected:
+                self.alert_work.clear()
+                return None
+            return pair, selected
+
+    def finish_alert(self, selected):
+        with self.lock:
+            state = self._load()
+            for key in selected:
+                if key in state["flags"]:
+                    state["flags"][key]["notify"] = False
+            atomic_json(self.file, state)
 
 
 def proxy_ip(request, proxy_key):
