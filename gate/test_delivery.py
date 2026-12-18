@@ -253,7 +253,7 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
         rd.WEBHOOK_RE = re.compile(r"http://127\.0\.0\.1:[0-9]+/api/webhooks/[0-9]+/x+")
         tmp = tempfile.TemporaryDirectory()
         env = dict(DISCORD_BOT_TOKEN="t", ROSE_AUDIT_ENABLED="true", ROSE_AUDIT_DIR=tmp.name + "/sec",
-                   ROSE_DELIVERY_DIR=tmp.name + "/del", ROSE_AUDIT_PROXY_KEY="", ROSE_ALT_WEBHOOK_URL="")
+                   ROSE_DELIVERY_DIR=tmp.name + "/del", ROSE_DELIVERY_ENABLED="true", ROSE_AUDIT_PROXY_KEY="", ROSE_ALT_WEBHOOK_URL="")
         saved = {k: os.environ.get(k) for k in env}
         os.environ.update(env)
 

@@ -121,7 +121,8 @@ async def worker(client, url, key):
                 log.info("Rosehaven IP receipt listener started on port %d", port)
         except Exception as exc:
             log.error("Rosehaven audit setup failed (%s); membership checks remain available", type(exc).__name__)
-    if os.getenv("ROSE_DELIVERY_ENABLED", "true").lower() != "false":
+    # Off by default: the portal (Apps Script) delivers to Discord itself.
+    if os.getenv("ROSE_DELIVERY_ENABLED", "false").lower() == "true":
         try:
             import rosy_delivery
             delivery = rosy_delivery.Manager(rosy_delivery.DeliveryStore(Path(os.getenv(
@@ -232,8 +233,11 @@ async def deliver_alert(store, session, hook):
         "embeds": [{
             "title": "🌹 Potential alternate account",
             "color": 0xB54A70,
-            "description": f"<@{a}> · {a}\\n<@{b}> · {b}",
-            "fields": [{"name": "New match", "value": signals}],
+            "fields": [
+                {"name": "Account 1", "value": f"<@{a}>\n`{a}`", "inline": True},
+                {"name": "Account 2", "value": f"<@{b}>\n`{b}`", "inline": True},
+                {"name": "Shared signal", "value": signals, "inline": False},
+            ],
             "footer": {"text": "Review only. Shared networks or devices can link different people."},
         }],
     }

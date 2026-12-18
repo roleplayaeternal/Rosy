@@ -26,6 +26,6 @@ The portal saves every submission to the private intake sheet first. When the Ap
 
 - One checkpoint per submission in `rosehaven_delivery/` (ids, counters and Discord message ids only; no webhook URLs or answers). A re-sent submission never creates a second thread, message, poll or ping.
 - HTTP 429 (including Cloudflare HTML blocks) is retried. 5xx, timeouts and a step that was in flight when Rosy stopped become "manual" and are never resent. The portal marks those rows "Review delivery manually".
-- Set `ROSE_DELIVERY_ENABLED=false` in `.env` to switch the handoff off on the Rosy side. `ROSE_DELIVERY_DIR` overrides the checkpoint folder.
+- The handoff is OFF by default; Apps Script delivers to Discord itself. To use it, set `ROSE_DELIVERY_ENABLED=true` in `.env` and `DISCORD_DELIVERY_VIA_ROSY=true` in Script Properties. `ROSE_DELIVERY_DIR` overrides the checkpoint folder.
 
 Rosy refuses to start a second copy from the same folder (`.rosy.lock`). Synthetic tests: `python gate/test_delivery.py`.

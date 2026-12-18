@@ -14,6 +14,10 @@ class MockDiscord:
         assert opts["json"]["allowed_mentions"] == {"parse": []}
         self.calls += 1
         self.body = json.dumps(opts["json"])
+        embed = opts["json"]["embeds"][0]
+        # Real line breaks only; a literal backslash-n used to show in Discord.
+        assert not any("\\n" in f["value"] for f in embed["fields"]), embed
+        assert [f["name"] for f in embed["fields"]] == ["Account 1", "Account 2", "Shared signal"]
         return self
 
     async def __aenter__(self):
