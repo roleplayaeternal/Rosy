@@ -1,7 +1,6 @@
 """Offline tests for the pre-publish overwrite prompt, ledger and patcher."""
 import asyncio
 import json
-import subprocess
 import sys
 import types
 from datetime import datetime, timezone
@@ -315,15 +314,15 @@ def test_reset_archives_and_clears_the_ledger(env):
     assert safety.get_ledger(srv).data["passes"] == {}
 
 
-def test_patcher_inserts_hooks_once(tmp_path):
+def test_patcher_inserts_hooks_once():
     import apply_publish_safety as patcher
-    original = subprocess.run(["git", "show", "HEAD:rosehaven_extension.py"], cwd=ROOT_DIR,
-                              capture_output=True, text=True, check=True).stdout
-    if patcher.MARK in original:
-        pytest.skip("HEAD already contains the hooks")
+    current = (ROOT_DIR / "rosehaven_extension.py").read_text(encoding="utf-8")
+    original = current.replace(patcher.HOOK_PUBLISH.format(i=" " * 12, mark=patcher.MARK), "")
+    original = original.replace(patcher.HOOK_INSTALL.format(mark=patcher.MARK), "")
+    assert patcher.MARK not in original
     patched = patcher.patch(original)
+    assert patched == current
     assert patched.count("rosy_publish_safety.confirm_publish") == 1
     assert patched.count("rosy_publish_safety.install") == 1
-    compile(patched, "rosehaven_extension.py", "exec")
     with pytest.raises(SystemExit):
         patcher.patch(patched)
