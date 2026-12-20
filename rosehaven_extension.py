@@ -2705,6 +2705,12 @@ def register_rosehaven(client: discord.Client, guild_id: int) -> PublicationServ
             if phase != "all" and mode != "manifest":
                 raise PublicationError("Choose phase: all for the new publication modes")
             plan, full = service.prepare_plan(doc, channel=channel, phase=phase)
+            # ROSY-PUBLISH-SAFETY: ask before reusing or overwriting earlier posts for this pass.
+            import rosy_publish_safety
+            if not await rosy_publish_safety.confirm_publish(service, interaction, doc, plan,
+                    file_name=getattr(file, "filename", ""), channel=channel, phase=phase):
+                return
+            plan, full = service.prepare_plan(doc, channel=channel, phase=phase)
             plan = await service.pace_plan(doc, plan, mode)
             targets = selected_destinations(doc, channel)
             resources = {r["id"] for r in doc.get("resources", [])
@@ -3283,6 +3289,9 @@ def register_rosehaven(client: discord.Client, guild_id: int) -> PublicationServ
             await send_file_or_path(interaction, f"Channel operations processed: {len(logs)}; "
                                     f"deferred: {max(0, len(todo)-max_ops)}. See report for created IDs.", path)
 
+    # ROSY-PUBLISH-SAFETY: posted-links ledger, reset archiving and /publish_export.
+    import rosy_publish_safety
+    rosy_publish_safety.install(client, guild_id, service)
     # Rosy server manager extension hook
     from rosy_server_manager import register_server_manager
     register_server_manager(client, guild_id, service)

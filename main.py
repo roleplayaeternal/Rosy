@@ -1015,6 +1015,11 @@ class ExportClient(discord.Client):
     def __init__(self) -> None:
         intents = discord.Intents.default()
         setattr(intents, "members", True)
+        # Opt-in: lets /server_export_everything save other people's message text.
+        # Turn on "Message Content Intent" in the Discord Developer Portal (Bot tab) first,
+        # or Discord refuses the connection.
+        if os.getenv("ROSY_MESSAGE_CONTENT_INTENT", "").strip().lower() in {"1", "true", "yes", "on"}:
+            intents.message_content = True
         super().__init__(intents=intents)
         self.tree = app_commands.CommandTree(self)
         self.export_lock = asyncio.Lock()

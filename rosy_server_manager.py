@@ -995,6 +995,123 @@ async def apply_plan(project, api, plan_id, *, max_ops=10, allow_access=False):
     return plan
 
 
+TYPE_NAMES = {0: "text", 2: "voice", 4: "category", 5: "announcement", 10: "announcement_thread",
+              11: "public_thread", 12: "private_thread", 13: "stage", 15: "forum", 16: "media"}
+
+
+def _excerpt(text, limit=300):
+    text = re.sub(r"\s+", " ", text or "").strip()
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def build_content_index(gid, guild, channels, threads, starters=None, message_counts=None):
+    """Readable map of the export: categories > channels (with descriptions and
+    forum settings) > threads/forum posts (with tags, state and starter text)."""
+    starters = starters or {}
+    message_counts = message_counts or {}
+    url = lambda cid: f"https://discord.com/channels/{gid}/{cid}"
+    by_id = {str(c["id"]): c for c in channels}
+    kids = {}
+    for t in threads:
+        kids.setdefault(str(t.get("parent_id")), []).append(t)
+
+    def thread_entry(t, parent):
+        meta = t.get("thread_metadata") or {}
+        tag_names = {str(x.get("id")): x.get("name") for x in (parent or {}).get("available_tags") or []}
+        kind = "forum_post" if (parent or {}).get("type") in FORUM_TYPES else TYPE_NAMES.get(t.get("type"), str(t.get("type")))
+        entry = {"id": str(t["id"]), "name": t.get("name"), "type": kind, "url": url(t["id"]),
+                 "owner_id": str(t.get("owner_id") or ""), "created": meta.get("create_timestamp"),
+                 "archived": meta.get("archived"), "locked": meta.get("locked"),
+                 "invitable": meta.get("invitable") if t.get("type") == 12 else None,
+                 "message_count": t.get("message_count"), "member_count": t.get("member_count"),
+                 "applied_tags": [tag_names.get(str(x), str(x)) for x in t.get("applied_tags") or []],
+                 "messages_saved": message_counts.get(str(t["id"]), 0)}
+        st = starters.get(str(t["id"]))
+        if st:
+            entry["starter"] = {"author_id": str((st.get("author") or {}).get("id", "")),
+                                "content": st.get("content", ""),
+                                "embeds": len(st.get("embeds") or []), "attachments": len(st.get("attachments") or [])}
+        return entry
+
+    def channel_entry(c):
+        e = {"id": str(c["id"]), "name": c.get("name"), "type": TYPE_NAMES.get(c.get("type"), str(c.get("type"))),
+             "url": url(c["id"]), "description": c.get("topic") or "", "nsfw": bool(c.get("nsfw")),
+             "slowmode_seconds": c.get("rate_limit_per_user") or 0, "position": c.get("position"),
+             "messages_saved": message_counts.get(str(c["id"]), 0)}
+        if c.get("type") in FORUM_TYPES:
+            e["forum"] = {"guidelines": c.get("topic") or "",
+                          "tags": [{"id": str(x.get("id")), "name": x.get("name"), "moderated": x.get("moderated"),
+                                    "emoji": x.get("emoji_name") or x.get("emoji_id")} for x in c.get("available_tags") or []],
+                          "require_tag": bool(int(c.get("flags") or 0) & (1 << 4)),
+                          "default_reaction": c.get("default_reaction_emoji"),
+                          "default_sort_order": c.get("default_sort_order"),
+                          "default_layout": c.get("default_forum_layout"),
+                          "default_post_slowmode": c.get("default_thread_rate_limit_per_user"),
+                          "default_auto_archive_minutes": c.get("default_auto_archive_duration")}
+        posts = sorted(kids.get(str(c["id"]), []), key=lambda t: int(t["id"]))
+        e["threads"] = [thread_entry(t, c) for t in posts]
+        return e
+
+    cats = sorted((c for c in channels if c.get("type") == 4), key=lambda c: (c.get("position", 0), int(c["id"])))
+    order = lambda c: (1 if c.get("type") in (2, 13) else 0, c.get("position", 0), int(c["id"]))
+    out_cats = []
+    for cat in cats:
+        members = sorted((c for c in channels if str(c.get("parent_id")) == str(cat["id"]) and c.get("type") != 4), key=order)
+        out_cats.append({"id": str(cat["id"]), "name": cat.get("name"), "channels": [channel_entry(c) for c in members]})
+    cat_ids = {str(c["id"]) for c in cats}
+    loose = sorted((c for c in channels if c.get("type") != 4 and str(c.get("parent_id")) not in cat_ids), key=order)
+    orphans = [t for t in threads if str(t.get("parent_id")) not in by_id]
+    all_threads = [t for t in threads]
+    return {"format": "rosy-content-index-v1", "guild": {"id": str(gid), "name": (guild or {}).get("name"),
+                                                         "description": (guild or {}).get("description")},
+            "counts": {"categories": len(cats), "channels": sum(1 for c in channels if c.get("type") != 4),
+                       "forums": sum(1 for c in channels if c.get("type") in FORUM_TYPES),
+                       "threads": len(all_threads),
+                       "forum_posts": sum(1 for t in all_threads if (by_id.get(str(t.get("parent_id"))) or {}).get("type") in FORUM_TYPES),
+                       "private_threads": sum(1 for t in all_threads if t.get("type") == 12),
+                       "archived_threads": sum(1 for t in all_threads if (t.get("thread_metadata") or {}).get("archived")),
+                       "messages_saved": sum(message_counts.values())},
+            "categories": out_cats, "uncategorized": [channel_entry(c) for c in loose],
+            "threads_with_unknown_parent": [thread_entry(t, None) for t in orphans]}
+
+
+def content_index_markdown(index):
+    lines = [f"# {index['guild'].get('name') or 'Server'} content index", ""]
+    if index["guild"].get("description"):
+        lines += [index["guild"]["description"], ""]
+    c = index["counts"]
+    lines += [f"{c['channels']} channels in {c['categories']} categories, {c['forums']} forums, {c['threads']} threads "
+              f"({c['forum_posts']} forum posts, {c['private_threads']} private, {c['archived_threads']} archived), "
+              f"{c['messages_saved']} messages saved.", ""]
+
+    def channel(ch):
+        out = [f"### #{ch['name']} ({ch['type']}) {ch['url']}"]
+        if ch.get("description"):
+            out += ["", ch["description"]]
+        if ch.get("forum"):
+            tags = ", ".join(t["name"] for t in ch["forum"]["tags"]) or "none"
+            out += ["", f"Tags: {tags}" + (" (a tag is required)" if ch["forum"]["require_tag"] else "")]
+        if ch["threads"]:
+            out += ["", f"Threads/posts ({len(ch['threads'])}):"]
+            for t in ch["threads"]:
+                flags = [t["type"]] + (["archived"] if t.get("archived") else []) + (["locked"] if t.get("locked") else [])
+                tags = f" [{', '.join(t['applied_tags'])}]" if t.get("applied_tags") else ""
+                out.append(f"- {t['name']}{tags} ({', '.join(flags)}) {t['url']}")
+                if t.get("starter", {}).get("content"):
+                    out.append(f"  > {_excerpt(t['starter']['content'], 200)}")
+        return out + [""]
+
+    for cat in index["categories"]:
+        lines += [f"## {cat['name']}", ""]
+        for ch in cat["channels"]:
+            lines += channel(ch)
+    if index["uncategorized"]:
+        lines += ["## (no category)", ""]
+        for ch in index["uncategorized"]:
+            lines += channel(ch)
+    return "\n".join(lines) + "\n"
+
+
 class ExportJob:
     """Durable page-by-page archive. A repeated GET is safe after interruption."""
     def __init__(self, root, gid, job_id):
@@ -1118,6 +1235,28 @@ class ExportJob:
             return len(data) < p["limit"] or (self.state["message_limit"] >= 0 and q["count"] >= self.state["message_limit"])
         raise ManagerError("Unknown export step")
 
+    def content_index(self):
+        archive = self.path / "archive"
+        starters = {}
+        for p in (archive / "starters").glob("*.json"):
+            starters[p.stem] = load(p)
+        counts = {}
+        for folder in (archive / "messages").glob("*"):
+            pages = sorted(folder.glob("*.json"))
+            counts[folder.name] = sum(len(load(p)) for p in pages)
+            if pages and folder.name not in starters:
+                # Forum post starters are the oldest message in the thread (same ID as the thread).
+                for m in load(pages[-1]):
+                    if str(m.get("id")) == folder.name:
+                        starters[folder.name] = m
+        channels = self.read_raw("channels.json")
+        if self.state.get("scope"):
+            keep = set(self.state.get("parents") or [])
+            keep |= {str(c.get("parent_id")) for c in channels if str(c["id"]) in keep}
+            channels = [c for c in channels if str(c["id"]) in keep]
+        return build_content_index(self.gid, self.read_raw("guild.json"), channels,
+                                   self.collect_threads(), starters, counts)
+
     def collect_threads(self):
         return [load(p) for p in sorted((self.path / "archive" / "threads").glob("*.json"))]
 
@@ -1182,6 +1321,13 @@ class ExportJob:
                     continue
                 z.write(p, rel)
             z.writestr("export-report.json", json.dumps(doc["export_report"], indent=2))
+            try:
+                index = self.content_index()
+                z.writestr("content-index.json", json.dumps(index, indent=2, ensure_ascii=False))
+                z.writestr("content-index.md", content_index_markdown(index))
+            except Exception as exc:  # the raw archive is still complete
+                LOG.exception("Content index failed")
+                z.writestr("content-index-error.txt", f"{type(exc).__name__}: {exc}")
         os.replace(tmp, target)
         return target
 
@@ -1496,7 +1642,7 @@ def register_server_manager(client, guild_id, publisher):
         except Exception as exc:
             await fail(i, exc)
 
-    def launch(e, pages, requester):
+    def launch(e, pages, requester, notify=None):
         if e.id in tasks and not tasks[e.id].done():
             raise ManagerError("Export already running")
         paused.discard(e.id)
@@ -1510,6 +1656,11 @@ def register_server_manager(client, guild_id, publisher):
                 if e.state:
                     e.state.update(status="failed", error=str(exc)[:2000])
                     e.save()
+            if notify is not None:
+                try:
+                    await notify(e)
+                except Exception:
+                    LOG.exception("Export %s finished but the notice could not be sent", e.id)
         tasks[e.id] = asyncio.create_task(runner(), name="rosy-export-" + e.id)
 
     @command("server_export", "Export server or channel/category/thread metadata, with optional paginated history.")
@@ -1527,6 +1678,47 @@ def register_server_manager(client, guild_id, publisher):
             e.start(channel_id, threads, include_private, message_limit, emoji_images, portable_starters)
             launch(e, pages, i.user.id)
             await report(i, f"Export `{e.id}` started on Rosy's computer. /server_export_status export_id:{e.id} retrieves progress/package. Limit {pages} pages per run; resume with /server_export_resume.")
+        except Exception as exc:
+            await fail(i, exc)
+
+    @command("server_export_everything", "Export ALL server data: channels, descriptions, forums, every thread incl. private, and messages.")
+    @app_commands.describe(message_limit="Messages per channel/thread: -1 = all (default), 0 = none",
+                           include_private="Include private threads (default yes)")
+    async def server_export_everything(i: discord.Interaction, message_limit: app_commands.Range[int, -1, 1000000] = -1,
+                                       include_private: bool = True):
+        if not await guard(i):
+            return
+        try:
+            e = ExportJob(root, gid, uuid4().hex[:12])
+            e.start("", True, include_private, message_limit, True, True)
+            requester = i.user
+            followup = i.followup
+
+            async def notify(job):
+                s = job.state or {}
+                if s.get("status") == "complete":
+                    text = (f"Server export `{job.id}` is complete ({s.get('pages', 0)} pages, {len(s.get('warnings', []))} warnings). "
+                            f"Run `/server_export_status export_id:{job.id}` to download it. The ZIP has content-index.md "
+                            "(channels, descriptions, forum posts and threads) plus the raw JSON.")
+                elif s.get("status") == "paused":
+                    text = f"Server export `{job.id}` paused. Run `/server_export_resume export_id:{job.id}` to continue."
+                else:
+                    text = f"Server export `{job.id}` stopped: {str(s.get('error', 'unknown error'))[:900]}. `/server_export_resume export_id:{job.id}` retries from the last saved page."
+                try:
+                    await followup.send(text, ephemeral=True)
+                except discord.HTTPException:
+                    await requester.send(text)
+
+            launch(e, 1000000, i.user.id, notify=notify)
+            text = (f"Full export `{e.id}` started on the VPS: every channel and category with descriptions, forum settings and tags, "
+                    "all active and archived threads" + (" (private threads too)" if include_private else "") +
+                    ", forum post starters, and " + ("all messages" if message_limit < 0 else f"up to {message_limit} messages per channel/thread" if message_limit else "no message history") +
+                    ". You'll get a private note here (or a DM if this expires) when it finishes. "
+                    f"Check anytime with `/server_export_status export_id:{e.id}`.")
+            if not client.intents.message_content and message_limit:
+                text += ("\n**Note:** Message Content intent is off, so other people's message text will be blank "
+                         "(Rosy's own posts are still saved in full). Turn it on to get everything; see SERVER-EXPORT.md.")
+            await report(i, text)
         except Exception as exc:
             await fail(i, exc)
 
