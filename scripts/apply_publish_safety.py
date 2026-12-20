@@ -27,6 +27,14 @@ HOOK_PUBLISH = (
     "{i}plan, full = service.prepare_plan(doc, channel=channel, phase=phase)\n"
 )
 INSTALL_ANCHORS = ("    # Rosy server manager extension hook\n", "    return service\n")
+RESUME_DEF = "    async def publish_resume(interaction: discord.Interaction"
+MISSING_LINE = "missing = [key for key in job.get(\"required_bindings\", [])\n"
+AUTO_MARK = "ROSY-AUTO-BIND"
+HOOK_RESUME = (
+    "{i}# {mark}: link the YAGPDB message posted at this checkpoint automatically.\n"
+    "{i}import rosy_publish_safety\n"
+    "{i}job = await rosy_publish_safety.auto_bind(service, job)\n"
+)
 HOOK_INSTALL = (
     "    # {mark}: posted-links ledger, reset archiving and /publish_export.\n"
     "    import rosy_publish_safety\n"
@@ -34,9 +42,28 @@ HOOK_INSTALL = (
 )
 
 
+def patch_resume(text: str) -> str:
+    start = text.find(RESUME_DEF)
+    if start < 0:
+        raise SystemExit("Could not find the /publish_resume command; no changes made.")
+    at = text.find(MISSING_LINE, start)
+    nxt = text.find("\n    async def ", start + len(RESUME_DEF))
+    if at < 0 or (nxt >= 0 and at > nxt):
+        raise SystemExit("Could not find the binding check inside /publish_resume; no changes made.")
+    line_start = text.rfind("\n", 0, at) + 1
+    indent = text[line_start:at]
+    if indent.strip():
+        raise SystemExit("Unexpected layout in /publish_resume; no changes made.")
+    return text[:line_start] + HOOK_RESUME.format(i=indent, mark=AUTO_MARK) + text[line_start:]
+
+
 def patch(text: str) -> str:
-    if MARK in text:
+    """Add whichever hooks are missing (each has its own marker)."""
+    if MARK in text and AUTO_MARK in text:
         raise SystemExit("Hooks already present; nothing to do.")
+    if MARK in text:
+        return patch_resume(text)
+    text = patch_resume(text) if AUTO_MARK not in text else text
     start = text.find(PUBLISH_DEF)
     if start < 0:
         raise SystemExit("Could not find the /publish command definition; no changes made.")

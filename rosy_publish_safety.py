@@ -973,3 +973,60 @@ def install(client: discord.Client, guild_id: int, service: Any) -> None:
             await interaction.edit_original_response(content=f"Export failed: {rx.short_error(exc)}")
 
     LOGGER.info("Publish safety installed: ledger %s (%d passes)", ledger.path, len(ledger.data["passes"]))
+
+
+# --------------------------------------------------------------------------------------
+# Auto-bind: find the YAGPDB message posted at a checkpoint instead of /publish_bind
+# --------------------------------------------------------------------------------------
+AUTO_BIND_LOOKAHEAD = 25
+
+
+def missing_bindings(service: Any, job: dict[str, Any]) -> list[str]:
+    return [key for key in job.get("required_bindings", [])
+            if key not in job.get("manual_links", {})
+            or job["manual_links"][key] != service.registry["manual_links"].get(key)]
+
+
+async def find_checkpoint_message(service: Any, job: dict[str, Any]) -> Any | None:
+    """The single bot message (e.g. YAGPDB) posted after Rosy's last post in the
+    paused document's channel. None when there is no clear single answer."""
+    if job.get("status") != "paused":
+        return None
+    cursor = int(job.get("cursor", 0))
+    steps = job.get("plan_steps") or []
+    if not 0 < cursor <= len(steps) or (steps[cursor - 1] or {}).get("kind") != "pause":
+        return None
+    resource = steps[cursor - 1].get("resource")
+    own = [r for r in service.registry["messages"].values()
+           if isinstance(r, dict) and r.get("resource") == resource and r.get("message_id") and r.get("channel_id")]
+    if not own:
+        return None
+    channel_id = max(own, key=lambda r: int(r["message_id"]))["channel_id"]
+    last_id = max(int(r["message_id"]) for r in service.registry["messages"].values()
+                  if isinstance(r, dict) and str(r.get("channel_id")) == str(channel_id) and r.get("message_id"))
+    channel = await service.fetch_channel(int(channel_id))
+    bot_id = getattr(getattr(service.client, "user", None), "id", None)
+    later = [m async for m in channel.history(limit=AUTO_BIND_LOOKAHEAD, after=discord.Object(id=last_id),
+                                               oldest_first=True)]
+    if any(m.author.id == bot_id for m in later):
+        return None  # Rosy posted after its last record; not a clean checkpoint
+    candidates = [m for m in later if getattr(m.author, "bot", False)]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+async def auto_bind(service: Any, job: dict[str, Any], timeout: float = 2.0) -> dict[str, Any]:
+    """Called by /publish_resume. Binds the checkpoint's one required link to the
+    YAGPDB message posted there; otherwise leaves the job for /publish_bind."""
+    keys = missing_bindings(service, job)
+    if len(keys) != 1:
+        return job
+    try:
+        message = await asyncio.wait_for(find_checkpoint_message(service, job), timeout)
+        if message is None:
+            return job
+        await asyncio.wait_for(service.bind_manual_link(job, keys[0], message.jump_url), timeout)
+    except (asyncio.TimeoutError, discord.HTTPException, ValueError) as exc:
+        LOGGER.warning("Auto-bind for %s skipped: %s", keys[0], exc)
+        return job
+    LOGGER.info("Auto-bound %s to %s for job %s", keys[0], message.jump_url, job.get("job_id"))
+    return service.load_job(job["job_id"])

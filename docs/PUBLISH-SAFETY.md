@@ -68,3 +68,11 @@ Discord only gives bots the text of other people's messages with the privileged
 2. Add `ROSY_MESSAGE_CONTENT_INTENT=true` to Rosy's `.env` and restart Rosy.
 
 Do step 1 before step 2, or Discord refuses Rosy's connection.
+
+## Checkpoint links are found automatically
+
+At a checkpoint that needs a message link (for example the YAGPDB age
+verification button in Server Info), post the YAGPDB message and run
+`/publish_resume`. Rosy looks in that channel for the one bot message posted
+after its own last post and links it for you. `/publish_bind` is only needed if
+there is no such message or more than one.

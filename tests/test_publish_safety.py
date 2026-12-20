@@ -319,10 +319,76 @@ def test_patcher_inserts_hooks_once():
     current = (ROOT_DIR / "rosehaven_extension.py").read_text(encoding="utf-8")
     original = current.replace(patcher.HOOK_PUBLISH.format(i=" " * 12, mark=patcher.MARK), "")
     original = original.replace(patcher.HOOK_INSTALL.format(mark=patcher.MARK), "")
-    assert patcher.MARK not in original
+    without_auto = current.replace(patcher.HOOK_RESUME.format(i=" " * 12, mark=patcher.AUTO_MARK), "")
+    original = original.replace(patcher.HOOK_RESUME.format(i=" " * 12, mark=patcher.AUTO_MARK), "")
+    assert patcher.MARK not in original and patcher.AUTO_MARK not in original
     patched = patcher.patch(original)
     assert patched == current
+    # A VPS that already has the first two hooks only gets the auto-bind hook.
+    assert patcher.patch(without_auto) == current
     assert patched.count("rosy_publish_safety.confirm_publish") == 1
     assert patched.count("rosy_publish_safety.install") == 1
     with pytest.raises(SystemExit):
         patcher.patch(patched)
+
+
+class BotAuthor(Author):
+    def __init__(self, uid, bot=True):
+        super().__init__(uid)
+        self.bot = bot
+
+
+def paused_job(srv, binds=("age-verification-message",)):
+    job = {"job_id": "abcdef0123456789", "guild_id": str(GUILD), "status": "paused", "cursor": 2,
+           "plan_steps": [{"kind": "send", "key": "server-info.body.0", "stage": "substantive",
+                           "resource": "server-info", "destination": "server_info"},
+                          {"kind": "pause", "key": "server-info.yagpdb-age", "stage": "substantive",
+                           "resource": "server-info", "destination": "server_info", "bindings": list(binds)}],
+           "required_bindings": list(binds), "manual_links": {}}
+    srv.save_job(job)
+    return job
+
+
+def setup_checkpoint(srv, client, extra):
+    info = Chan(800)
+    client.channels[800] = info
+    a = snowflake(10)
+    info.messages = [Msg(a, info, "Info A")] + extra(info)
+    srv.registry["messages"]["server-info.body.0"] = rec("server-info.body.0", 800, a, "server-info", "server_info")
+    return info
+
+
+def test_resume_auto_binds_the_single_yagpdb_message(env):
+    srv, client = env
+    yag_id = snowflake(12)
+
+    def extra(info):
+        human = Msg(snowflake(11), info, "-ageverifysetup", author=7)
+        human.author = BotAuthor(7, bot=False)
+        yag = Msg(yag_id, info, "")
+        yag.author = BotAuthor(204255221017214977)
+        return [human, yag]
+    setup_checkpoint(srv, client, extra)
+    job = asyncio.run(safety.auto_bind(srv, paused_job(srv)))
+    url = f"https://discord.com/channels/{GUILD}/800/{yag_id}"
+    assert job["manual_links"]["age-verification-message"] == url
+    assert srv.registry["manual_links"]["age-verification-message"] == url
+    assert safety.missing_bindings(srv, job) == []
+
+
+def test_resume_leaves_binding_when_ambiguous_or_absent(env):
+    srv, client = env
+    def two(info):
+        out = []
+        for n in (11, 12):
+            m = Msg(snowflake(n), info, "")
+            m.author = BotAuthor(9000 + n)
+            out.append(m)
+        return out
+    setup_checkpoint(srv, client, two)
+    job = asyncio.run(safety.auto_bind(srv, paused_job(srv)))
+    assert job["manual_links"] == {}
+    srv2, client2 = srv, client
+    client2.channels[800].messages = client2.channels[800].messages[:1]
+    job = asyncio.run(safety.auto_bind(srv2, paused_job(srv2)))
+    assert job["manual_links"] == {}

@@ -2825,6 +2825,9 @@ def register_rosehaven(client: discord.Client, guild_id: int) -> PublicationServ
                 raise PublicationError("A publication is already running")
             # A pending send after a power loss is reconciled by the runner first.
             # If it cannot be reconciled automatically, /publish_reconcile is required.
+            # ROSY-AUTO-BIND: link the YAGPDB message posted at this checkpoint automatically.
+            import rosy_publish_safety
+            job = await rosy_publish_safety.auto_bind(service, job)
             missing = [key for key in job.get("required_bindings", [])
                        if key not in job.get("manual_links", {}) or
                        job["manual_links"][key] != service.registry["manual_links"].get(key)]
