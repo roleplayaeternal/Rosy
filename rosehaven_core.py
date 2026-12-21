@@ -19,8 +19,10 @@ ANY_TEMPLATE = re.compile(r"\{\{[^{}]+\}\}")
 EMPTY_LINK = re.compile(r"\[[^\]\n]+\]\(\s*\)")
 EXAMPLE_REFS = ("PASTE", "REPLACE", "YOUR_")
 # Guild-specific custom emojis are not interpreted from :name: in bot messages.
-# Resolve these Rosehaven names to Discord's <:name:id> or <a:name:id> markup.
-CUSTOM_EMOJI = re.compile(r"(?<![<\w]):(rh[a-z0-9_]+):")
+# Resolve these names to Discord's <:name:id> or <a:name:id> markup.
+# ROSY-ANY-EMOJI: any Discord emoji name (2-32 letters, digits, underscores), not only
+# rh... names. Write \:name: to keep plain colon text.
+CUSTOM_EMOJI = re.compile(r"(?<![<\w\\]):([A-Za-z0-9_]{2,32}):")
 
 
 def custom_emoji_names(text: str) -> set[str]:

@@ -915,7 +915,7 @@ class PublicationService:
         return channel
 
     async def resolve_custom_emojis(self, plan: Plan) -> tuple[dict[str, str], list[str]]:
-        """Resolve guild-local emoji shortcodes; never publish raw :rh...: text.
+        """Resolve custom emoji shortcodes; never publish raw :name: text.
 
         This uses cached guild emojis first and, when necessary, Discord's
         emoji-list endpoint. Preview and publish share the same validation.
@@ -927,6 +927,7 @@ class PublicationService:
         guild = self.client.get_guild(self.guild_id)
         if guild is None:
             return {}, ["Cannot inspect Rosehaven emojis: guild unavailable to bot"]
+        # ROSY-ANY-EMOJI: any emoji name; Rosehaven first, then other servers Rosy is in.
         available = {item.name: item for item in getattr(guild, "emojis", [])}
         missing = required - set(available)
         if missing:
@@ -935,14 +936,33 @@ class PublicationService:
                 available.update({item.name: item for item in fetched})
             except (discord.HTTPException, AttributeError) as exc:
                 LOGGER.warning("Could not refresh guild emojis: %s", exc)
-        missing = sorted(required - set(available))
+        external: dict[str, Any] = {}
+        for item in getattr(self.client, "emojis", None) or []:
+            if getattr(item, "available", True) and item.name not in available:
+                external.setdefault(item.name, item)
+
+        def find_emoji(name: str) -> Any:
+            for pool in (available, external):
+                if name in pool:
+                    return pool[name]
+            folded = name.lower()
+            for pool in (available, external):
+                hits = [item for key, item in pool.items() if key.lower() == folded]
+                if len(hits) == 1:
+                    return hits[0]
+            return None
+
+        found = {name: find_emoji(name) for name in required}
+        missing = sorted(name for name, item in found.items() if item is None)
         if missing:
-            return {}, ["Unrecognized Rosehaven custom emoji(s): " +
+            return {}, ["Unrecognized custom emoji(s): " +
                         ", ".join(f":{name}:" for name in missing) +
-                        ". Create/restore these emojis on the server, or update their names in the JSON."]
+                        ". Rosy checked Rosehaven and every other server it is in. Add the emoji, "
+                        "fix its name in the JSON, paste its full <:name:id> markup, or write "
+                        "\\:name: if it is meant to be plain text."]
         result = {}
         for name in sorted(required):
-            emoji = available[name]
+            emoji = found[name]
             flag = "a" if getattr(emoji, "animated", False) else ""
             result[name] = f"<{flag}:{emoji.name}:{emoji.id}>"
         return result, []
